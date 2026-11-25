@@ -3,8 +3,8 @@
    ========================================================== */
 
 /* ===== VCT 2027: temporada em etapas (Kickoff, Masters 1, Cup 1, Masters 2, Cup 2, Champions) ===== */
-const ASCENSAO_STAGE_SEQ = ["kickoff","masters1","cup1","masters2","cup2","champions"];
-const ASCENSAO_STAGE_NAMES = {kickoff:"Kickoff", masters1:"Masters 1", cup1:"Cup 1", masters2:"Masters 2", cup2:"Cup 2", champions:"Champions", q_kickoff:"Open Qualifier · Kickoff", ql_kickoff:"Última chance · Kickoff", ql_cup1:"Última chance · Cup 1", ql_cup2:"Última chance · Cup 2", q_cup1:"Open Qualifier · Cup 1", q_cup2:"Open Qualifier · Cup 2"};
+const ASCENSAO_STAGE_SEQ = ["kickoff","masters1","cup1","masters2","ewc","cup2","champions"];
+const ASCENSAO_STAGE_NAMES = {kickoff:"Kickoff", masters1:"Masters 1", cup1:"Cup 1", masters2:"Masters 2", cup2:"Cup 2", champions:"Champions", ewc:"EWC", q_ewc:"Qualificatória · EWC", q_kickoff:"Open Qualifier · Kickoff", ql_kickoff:"Última chance · Kickoff", ql_cup1:"Última chance · Cup 1", ql_cup2:"Última chance · Cup 2", q_cup1:"Open Qualifier · Cup 1", q_cup2:"Open Qualifier · Cup 2"};
 const ASCENSAO_TERRITORY_POINTS = [10,7,5,4,3,2,1,1,0,0,0,0];
 const ASCENSAO_MASTERS_POINTS = [20,14,10,8,5,5,3,3,1,1,1,1];
 function ascensaoStageName(key){ return ASCENSAO_STAGE_NAMES[key] || key; }
@@ -12,6 +12,14 @@ function L3(pt,en,es){ return state.lang==="en" ? en : state.lang==="es" ? es : 
 function ascensaoRegionalTitleCount(h){
   if(h.stages) return h.stages.filter(s=>["kickoff","cup1","cup2"].includes(s.key) && s.placement && s.placement.type==="champion").length;
   return (h.regionalPlacement && h.regionalPlacement.type==="champion") ? 1 : 0;
+}
+// Títulos MUNDIAIS = Masters + EWC + Champions + ENC (Copa do Mundo).
+function ascensaoWorldTitleCount(h){
+  let n = 0;
+  if(h.mundialResultado==="champion") n++;
+  if(h.copaResultado==="champion") n++;
+  if(h.stages) n += h.stages.filter(s=>["masters1","masters2","ewc"].includes(s.key) && s.placement && s.placement.type==="champion").length;
+  return n;
 }
 function ascensaoKickoffLabel(h){
   const k = (h.stages||[]).find(s=>s.key==="kickoff");
@@ -33,13 +41,15 @@ function ascensaoJourneyPrefix(){
   if(tr.ascensaoPhase==="qualifier") return ascensaoStageName("q_"+tr.ascensaoStageKey) + " · ";
   if(tr.ascensaoPhase==="qualifierLC") return ascensaoStageName("ql_"+tr.ascensaoStageKey) + " · ";
   if(tr.ascensaoPhase==="mundial") return "Champions · ";
+  if(tr.ascensaoPhase==="ewc") return ascensaoStageName("ewc") + " · ";
+  if(tr.ascensaoPhase==="ewcQualifier") return ascensaoStageName("q_ewc") + " · ";
   if(tr.ascensaoPhase==="worldcup") return t("ascensaoWorldCupLabel") + " · ";
   if(tr.ascensaoPhase==="encQualifier") return t("ascensaoWorldCupLabel") + " · ";
   return "";
 }
 function ascensaoInitSeason(){
   const c = state.carreira;
-  c.seasonPoints = {}; c.seasonStages = []; c.eventRanking = {}; c.mastersField = {}; c.championsOrgs = null; c.championsQualified = false; c.qualifiers = {}; c.qualRank = {};
+  c.seasonPoints = {}; c.seasonStages = []; c.eventRanking = {}; c.mastersField = {}; c.championsOrgs = null; c.championsQualified = false; c.qualifiers = {}; c.qualRank = {}; c.ewc = null;
 }
 function ascensaoAddPoints(org, pts){
   const c = state.carreira;
@@ -206,6 +216,12 @@ function ascensaoNextAction(currentKey){
       if(c.mastersField[k].includes(c.time)) return {type:"stage", key:k};
       ascensaoRunMastersAI(k);
       c.seasonStages.push({key:k, notQualified:true});
+    } else if(k==="ewc"){
+      ascensaoEwcPrepare();
+      if(c.ewc.guaranteedAll.includes(c.time)){ ascensaoEwcResolveAll(); return {type:"stage", key:"ewc"}; }
+      if((c.ewc.qualField[c.regiao]||[]).includes(c.time)) return {type:"stage", key:"q_ewc"};
+      ascensaoEwcResolveAll();
+      c.seasonStages.push({key:"ewc", notQualified:true});
     } else if(k==="champions"){
       c.championsOrgs = ascensaoChampionsOrgs();
       c.championsQualified = c.championsOrgs.includes(c.time);
@@ -217,6 +233,63 @@ function ascensaoNextAction(currentKey){
     i++;
   }
   return ascensaoSeasonEndAction();
+}
+/* ===== EWC (Esports World Cup): entre o Masters 2 e a Cup 2 — 16 times, 4 vagas por território =====
+   Vaga garantida: campeão do Kickoff e campeão da Cup 1 de cada território. As vagas que sobram
+   (2, ou 3 se o mesmo time ganhou os dois) saem de uma qualificatória de 8 times por território
+   (os 8 melhores em pontos da temporada que ainda não estão garantidos). */
+function ascensaoEwcPrepare(){
+  const c = state.carreira;
+  if(c.ewc && c.ewc.qualField) return c.ewc;
+  const e = {guaranteed:{}, qualField:{}, slots:{}, qualified:{}, guaranteedAll:[], field:null};
+  Object.keys(TEAM_REGIONS).forEach(r=>{
+    const er = c.eventRanking || {};
+    const kick = er.kickoff && er.kickoff[r] && er.kickoff[r][0];
+    const cup1 = er.cup1 && er.cup1[r] && er.cup1[r][0];
+    const g = []; [kick, cup1].forEach(o=>{ if(o && !g.includes(o)) g.push(o); });
+    e.guaranteed[r] = g;
+    e.slots[r] = 4 - g.length;
+    const m = c.marketNow[r];
+    const cand = territoryAllOrgs(r).filter(o=>!g.includes(o)).sort((a,b)=>
+      ((c.seasonPoints[b]||0)-(c.seasonPoints[a]||0)) || (ascensaoOrgStrength(b, m.transferencias)-ascensaoOrgStrength(a, m.transferencias)));
+    e.qualField[r] = cand.slice(0, 8);
+    e.guaranteedAll.push(...g);
+  });
+  c.ewc = e;
+  return e;
+}
+// Fecha a qualificatória dos territórios que ainda não rolaram (só IA) e monta os 16 do EWC.
+function ascensaoEwcResolveAll(){
+  const c = state.carreira, e = ascensaoEwcPrepare();
+  Object.keys(TEAM_REGIONS).forEach(r=>{
+    if(e.qualified[r]) return;
+    const teams = e.qualField[r].map(o=>ascensaoTeamForOrg(o, r));
+    e.qualified[r] = ascensaoSimQualifier(teams).map(t=>t.name).slice(0, e.slots[r]);
+  });
+  e.field = Object.keys(TEAM_REGIONS).flatMap(r=>[...e.guaranteed[r], ...e.qualified[r]]);
+}
+function setupAscensaoEwcQualifierStage(){
+  const c = state.carreira, e = ascensaoEwcPrepare();
+  state.difficulty = "ascensao";
+  state.screen = "match";
+  state.journeyStageStart = state.journey.length;
+  const playerOrgTeam = ascensaoBuildPlayerTeam();
+  state.roster = playerOrgTeam.roster; state.teamName = c.time; state.headCoach = playerOrgTeam.coach; state.assistantCoach = playerOrgTeam.ac || null;
+  state.campaignStats = { us: state.roster.map((p,i)=>({name:p.name, role:SLOT_ORDER[i], isCharacter:p.isCharacter, country:p.country, k:0, d:0, a:0})) };
+  const others = e.qualField[c.regiao].filter(o=>o!==c.time).map(o=>ascensaoTeamForOrg(o, c.regiao));
+  state.tournament = {stage:"groups_skip", playerTeam:playerOrgTeam, ascensaoPhase:"ewcQualifier", ascensaoStageKey:"ewc"};
+  buildPlayoffBracketSeeded(shuffle([playerOrgTeam, ...others]), BRACKET_DEF);
+  advanceTournament();
+}
+// Resultado da qualificatória ao vivo do jogador: encaixa a colocação dele no ranking simulado.
+function ascensaoFinishEwcQualifier(endInfo){
+  const c = state.carreira, e = ascensaoEwcPrepare();
+  const teams = e.qualField[c.regiao].map(o=> o===c.time ? ascensaoBuildPlayerTeam() : ascensaoTeamForOrg(o, c.regiao));
+  const ranking = ascensaoSimQualifier(teams).map(t=>t.name).filter(n=>n!==c.time);
+  ranking.splice(Math.min(ascensaoPlacementIndex(endInfo), ranking.length), 0, c.time);
+  e.qualified[c.regiao] = ranking.slice(0, e.slots[c.regiao]);
+  ascensaoEwcResolveAll();
+  return e.qualified[c.regiao].includes(c.time);
 }
 function ascensaoSeasonEndAction(){
   const c = state.carreira;
@@ -265,6 +338,8 @@ function ascensaoStartStage(key){
   const c = state.carreira;
   if(key==="masters1" || key==="masters2") return setupAscensaoMastersStage(key);
   if(key==="champions") return setupAscensaoMundialStage();
+  if(key==="ewc") return setupAscensaoMundialStage({orgs: c.ewc.field, phase:"ewc", stageKey:"ewc"});
+  if(key==="q_ewc") return setupAscensaoEwcQualifierStage();
   if(key.startsWith("ql_")) return setupAscensaoQualifierLCStage(key.slice(3));
   const m = c.marketNow[c.regiao];
   return setupAscensaoRegionalStage({transferencias: m.transferencias, transferenciasCoach: m.transferenciasCoach}, key);

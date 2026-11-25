@@ -46,6 +46,8 @@ function ascensaoContextPrefix(){
   const nomeCompeticao = fase==="qualifierLC" ? ascensaoStageName("ql_"+state.tournament.ascensaoStageKey) : fase==="qualifier" ? ascensaoStageName("q_"+state.tournament.ascensaoStageKey)
     : (fase==="regional" || fase==="masters") ? ascensaoStageName(state.tournament.ascensaoStageKey)
     : fase==='mundial' ? 'Champions'
+    : fase==='ewc' ? ascensaoStageName('ewc')
+    : fase==='ewcQualifier' ? ascensaoStageName('q_ewc')
     : fase==="worldcup" ? t("ascensaoWorldCupLabel")
     : fase==="encQualifier" ? t("ascensaoWorldCupLabel")
     : "";

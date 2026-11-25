@@ -6,18 +6,18 @@ function ascensaoCreateHTML(){
   const c = state.carreira || {nome:"", funcao:null, funcoesSecundarias:[], qualidades:[], regiao:null, nacao:null, nacionalidade:null};
   const roleOptionsHTML = SLOT_ORDER.map(rk=>`
     <button class="diff-card angle-sm ${c.funcao===rk?'selected':''}" data-ascfuncao="${rk}" style="padding:12px 6px;">
-      <h3 style="font-size:13px;">${roleLabel(rk)}</h3>
+      <span class="card-title" style="font-size:13px;">${roleLabel(rk)}</span>
     </button>
   `).join("");
   const secondaryOptionsHTML = SLOT_ORDER.filter(rk=>rk!==c.funcao).map(rk=>`
     <button class="diff-card angle-sm ${c.funcoesSecundarias.includes(rk)?'selected':''}" data-ascfuncaosecundaria="${rk}" style="padding:12px 6px;">
-      <h3 style="font-size:13px;">${roleLabel(rk)}</h3>
+      <span class="card-title" style="font-size:13px;">${roleLabel(rk)}</span>
     </button>
   `).join("");
   const qualityTags = ["mm","entry","operator","clutch","igl","lurker","utility"];
   const qualityOptionsHTML = qualityTags.map(tag=>`
     <button class="diff-card angle-sm ${c.qualidades.includes(tag)?'selected':''}" data-ascqualidade="${tag}" style="padding:10px 6px;">
-      <h3 style="font-size:12px;">${tagLabel(tag)}</h3>
+      <span class="card-title" style="font-size:12px;">${tagLabel(tag)}</span>
     </button>
   `).join("");
   const regionOptionsHTML = Object.keys(TEAM_REGIONS).map(r=>`
@@ -36,28 +36,30 @@ function ascensaoCreateHTML(){
     <h1 class="hero" style="font-size:22px;">${t("ascensaoCreateTitle")}</h1>
     <p class="lead">${t("ascensaoCreateLead")}</p>
 
-    <label class="test-slot-label" style="display:block;margin:14px 0 6px;">${t("ascensaoNameLabel")}</label>
+    <label class="test-slot-label" for="ascensao-name-input" style="display:block;margin:14px 0 6px;">${t("ascensaoNameLabel")}</label>
     <input type="text" id="ascensao-name-input" value="${c.nome.replace(/"/g,'&quot;')}" maxlength="20"
       placeholder="${t("ascensaoNamePlaceholder")}"
-      style="width:100%;box-sizing:border-box;background:var(--bg-panel-2);border:1px solid var(--line);color:var(--text);font-family:'IBM Plex Sans';font-size:14px;padding:10px;border-radius:2px;"/>
+      aria-describedby="ascensao-name-hint" autocomplete="off"
+      style="width:100%;box-sizing:border-box;background:var(--bg-panel-2);border:1px solid var(--line);color:var(--text);font-family:var(--font-body);font-size:14px;padding:10px;border-radius:2px;"/>
+    <p class="field-hint" id="ascensao-name-hint">${LG("Fica salvo só no seu aparelho, nunca é enviado.","Saved only on your device, never sent.","Se guarda solo en tu dispositivo, nunca se envía.")} <button type="button" class="inline-link" data-legal="privacy">${LG("Política de Privacidade","Privacy Policy","Política de Privacidad")}</button></p>
 
-    <label class="test-slot-label" style="display:block;margin:16px 0 6px;">${t("ascensaoRoleLabel")}</label>
+    <p class="test-slot-label" style="display:block;margin:16px 0 6px;">${t("ascensaoRoleLabel")}</p>
     <div class="diff-grid" style="grid-template-columns:repeat(3,1fr);">${roleOptionsHTML}</div>
 
     ${c.funcao ? `
-    <label class="test-slot-label" style="display:block;margin:16px 0 6px;">${t("ascensaoSecondaryRoleLabel")}</label>
+    <p class="test-slot-label" style="display:block;margin:16px 0 6px;">${t("ascensaoSecondaryRoleLabel")}</p>
     <div class="diff-grid" style="grid-template-columns:repeat(3,1fr);">${secondaryOptionsHTML}</div>
     ` : ''}
 
-    <label class="test-slot-label" style="display:block;margin:16px 0 6px;">${t("ascensaoQualityLabel")}(${c.qualidades.length}/3)</label>
+    <p class="test-slot-label" style="display:block;margin:16px 0 6px;">${t("ascensaoQualityLabel")}(${c.qualidades.length}/3)</p>
     <div class="diff-grid" style="grid-template-columns:repeat(3,1fr);">${qualityOptionsHTML}</div>
 
-    <label class="test-slot-label" style="display:block;margin:16px 0 6px;">${t("ascensaoRegionLabel")}</label>
+    <p class="test-slot-label" style="display:block;margin:16px 0 6px;">${t("ascensaoRegionLabel")}</p>
     <div class="selecao-grid">${regionOptionsHTML}</div>
-    ${subOptionsHTML ? `<label class="test-slot-label" style="display:block;margin:16px 0 6px;">${L3("Sub-região (Open Qualifier)","Sub-region (Open Qualifier)","Subregión (Open Qualifier)")}</label>
+    ${subOptionsHTML ? `<p class="test-slot-label" style="display:block;margin:16px 0 6px;">${L3("Sub-região (Open Qualifier)","Sub-region (Open Qualifier)","Subregión (Open Qualifier)")}</p>
     <div class="selecao-grid">${subOptionsHTML}</div>` : ''}
 
-    <label class="test-slot-label" style="display:block;margin:16px 0 6px;">${t("ascensaoNationLabel")}</label>
+    <p class="test-slot-label" style="display:block;margin:16px 0 6px;">${t("ascensaoNationLabel")}</p>
     <p class="lead" style="margin-top:0;">${t("ascensaoNationLead")}</p>
     <div class="selecao-grid">${countryOptionsHTML}</div>
 
@@ -153,15 +155,24 @@ function ascensaoRoleSwitchHTML(){
 function ascensaoOfferHTML(){
   const c = state.carreira;
   const ofertasHTML = c.ofertas.map((oferta, i)=>{
-    const jogadoresHTML = oferta.jogadores.map(nome=>{
+    // prévia EXATA de como o time fica se aceitar: os 5 titulares por função (com você),
+    // técnico principal e auxiliar — é o mesmo elenco que vai entrar em campo.
+    const jogadoresHTML = (oferta.elenco ? oferta.elenco.map(e=>{
+      const p = e.isCharacter ? null : poolGet(e.nome);
+      const flag = e.isCharacter ? (e.country?countryFlag(e.country):'') : (p?playerFlag(p):'');
+      return `<div class="test-stat-row"><span${e.isCharacter?' style="color:var(--gold);font-weight:700;"':''}>${e.isCharacter?'★ ':''}${e.nome} ${flag}</span><span class="mono">${roleLabel(e.role)}${e.overall?' · '+e.overall:''}</span></div>`;
+    }) : oferta.jogadores.map(nome=>{
       const p = poolGet(nome);
       return `<div class="test-stat-row"><span>${nome} ${p?playerFlag(p):''}</span><span class="mono">${p?roleLabel(p.roles[0]):''}</span></div>`;
-    }).join("");
+    })).join("");
+    const acHTML = oferta.ac ? `<p style="font-family:var(--font-display);color:var(--text);margin:-4px 0 10px;font-size:13px;">${t("ascensaoOfferAcLabel")}: ${oferta.ac} ${countryFlag(COACH_COUNTRY[oferta.ac.toLowerCase()])}</p>` : '';
+    const ratingHTML = oferta.rating ? `<p class="mono" style="color:var(--muted);font-size:12px;margin:0 0 8px;">${t("ascensaoOfferRatingLabel")}: ${Math.round(oferta.rating)}</p>` : '';
     return `
     <div class="history-item" style="margin-bottom:14px;text-align:left;">
-      <h3 style="font-family:'Chakra Petch';margin:0 0 6px;">${oferta.org} <span class="mono" style="color:var(--muted);font-size:12px;">(${oferta.regiao})</span></h3>
-      <p style="font-family:'Chakra Petch';font-weight:700;color:var(--crimson);margin:0 0 8px;font-size:13px;">${t("ascensaoOfferRoleLabel")}: ${roleLabel(oferta.funcao)}</p>
-      <p style="font-family:'Chakra Petch';color:var(--text);margin:0 0 10px;font-size:13px;">${t("ascensaoOfferCoachLabel")}: ${oferta.coach||"—"} ${oferta.coach?countryFlag(COACH_COUNTRY[oferta.coach.toLowerCase()]):''}</p>
+      <h2 style="font-family:var(--font-display);margin:0 0 6px;">${oferta.org} <span class="mono" style="color:var(--muted);font-size:12px;">(${oferta.regiao})</span></h2>
+      <p style="font-family:var(--font-display);font-weight:700;color:var(--crimson);margin:0 0 8px;font-size:13px;">${t("ascensaoOfferRoleLabel")}: ${roleLabel(oferta.funcao)}</p>
+      <p style="font-family:var(--font-display);color:var(--text);margin:0 0 10px;font-size:13px;">${t("ascensaoOfferCoachLabel")}: ${oferta.coach||"—"} ${oferta.coach?countryFlag(COACH_COUNTRY[oferta.coach.toLowerCase()]):''}</p>
+      ${acHTML}${ratingHTML}
       <div class="test-stats">${jogadoresHTML}</div>
       <div class="btn-row" style="margin-top:10px;">
         <button class="btn" data-ascoferta="${i}">${t("ascensaoOfferAcceptBtn")}</button>
@@ -196,8 +207,8 @@ function ascensaoStageSummaryHTML(){
   return `
   <div class="panel angle" style="text-align:center;">
     <h1 class="hero" style="font-size:22px;">${s.nomeCompeticao}</h1>
-    <p style="font-family:'Chakra Petch';font-weight:700;font-size:20px;color:var(--gold);margin:14px 0;">${s.label}</p>
-    ${s.qualificadoLabel ? `<p style="font-family:'Chakra Petch';font-weight:700;font-size:15px;color:var(--muted);margin:-8px 0 14px;">${s.qualificadoLabel}</p>` : ''}
+    <p style="font-family:var(--font-display);font-weight:700;font-size:20px;color:var(--gold);margin:14px 0;">${s.label}</p>
+    ${s.qualificadoLabel ? `<p style="font-family:var(--font-display);font-weight:700;font-size:15px;color:var(--muted);margin:-8px 0 14px;">${s.qualificadoLabel}</p>` : ''}
     ${s.mvp ? `
     <div class="mvp-card angle-sm">
       <div class="mvp-eyebrow">${t("mvpLabel")}</div>
@@ -243,6 +254,12 @@ function ascensaoSeasonHTML(){
   <div class="panel angle" style="text-align:center;">
     <h1 class="hero" style="font-size:22px;">${t("ascensaoSeasonLabel")(lastEntry.temporada)}</h1>
     <p class="lead" style="margin-top:8px;">${c.nome} ${countryFlag(c.nacionalidade)} — ${lastEntry.time}</p>
+    <div class="kpis" style="text-align:left;">
+      <div class="kpi"><div class="kpi-l mono">${t("kpiSeason")}</div><div class="kpi-v">${Math.min(c.temporada-1,16)}/16</div></div>
+      <div class="kpi"><div class="kpi-l mono">${t("kpiTeam")}</div><div class="kpi-v" style="font-size:15px;">${lastEntry.time}</div></div>
+      <div class="kpi"><div class="kpi-l mono">${t("kpiRegionalTitles")}</div><div class="kpi-v gold">${c.historico.reduce((n,h)=>n+ascensaoRegionalTitleCount(h),0)}</div></div>
+      <div class="kpi"><div class="kpi-l mono">${t("kpiWorldTitles")}</div><div class="kpi-v teal">${c.historico.reduce((n,h)=>n+ascensaoWorldTitleCount(h),0)}</div></div>
+    </div>
     <div class="test-stats" style="margin:14px 0;text-align:left;">
       ${lastEntry.stages ? '' : `<div class="test-stat-row"><span>${ascensaoStageName("kickoff")}</span><span class="mono" style="color:var(--gold);">${ascensaoKickoffLabel(lastEntry)}</span></div>`}
       ${ascensaoStagesRows(lastEntry, "row")}
@@ -251,7 +268,7 @@ function ascensaoSeasonHTML(){
     </div>
     ${partidasHTML}
     <div class="history-list" style="text-align:left;margin-top:18px;max-height:220px;overflow-y:auto;">${historicoHTML}</div>
-    <div class="btn-row" style="justify-content:center;margin-top:18px;flex-wrap:wrap;">
+    <div class="btn-row sticky-back" style="flex-wrap:wrap;">
       ${isOver ? `
         <button class="btn" id="ascensao-finish-btn">${t("ascensaoSeeFinalBtn")}</button>
       ` : `
@@ -287,7 +304,7 @@ function regionalStandingsHTML(){
     <h1 class="hero" style="font-size:22px;">${t("regionalStandingsTitle")}</h1>
     <p class="lead">${t("regionalStandingsLead")(n)}</p>
 
-    <h3 style="font-family:'Chakra Petch';margin:16px 0 6px;">${t("groupWord")} ${myLetter} ${myLetter===tr.myGroupLetter?'':''}</h3>
+    <h2 style="font-family:var(--font-display);margin:16px 0 6px;">${t("groupWord")} ${myLetter} ${myLetter===tr.myGroupLetter?'':''}</h2>
     <div class="standings-table">
       <div class="standings-row standings-header mono">
         <span class="standings-pos">#</span>
@@ -299,7 +316,7 @@ function regionalStandingsHTML(){
       ${tableRows(tr.regionalGroups.myGroup.finalRanking, true)}
     </div>
 
-    <h3 style="font-family:'Chakra Petch';margin:16px 0 6px;">${t("groupWord")} ${otherLetter}</h3>
+    <h2 style="font-family:var(--font-display);margin:16px 0 6px;">${t("groupWord")} ${otherLetter}</h2>
     <div class="standings-table">
       <div class="standings-row standings-header mono">
         <span class="standings-pos">#</span>
@@ -321,7 +338,7 @@ function regionalStandingsHTML(){
 function ascensaoFinalHTML(){
   const c = state.carreira;
   const regionalTitles = c.historico.reduce((n,h)=>n+ascensaoRegionalTitleCount(h),0);
-  const mundialTitles = c.historico.filter(h=>h.mundialResultado==="champion").length;
+  const mundialTitles = c.historico.reduce((n,h)=>n+ascensaoWorldTitleCount(h),0);
   const copaTitles = c.historico.filter(h=>h.copaResultado==="champion").length;
   const historicoHTML = c.historico.map(h=>`
     <div class="history-item" style="margin-bottom:8px;">

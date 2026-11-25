@@ -4,28 +4,39 @@
 
 function introHTML(){
   return `
-  <div class="panel angle">
+  <div class="panel angle hero-panel">
+    <div class="eyebrow mono">${LX("VALX, DA ZART JOGOS","VALX, BY ZART JOGOS","VALX, DE ZART JOGOS")} · ${t("introEyebrow")}</div>
     <h1 class="hero">${t("hero")}</h1>
+    <p class="intro-stats mono">${t("introStats")(new Set(POOL.map(p=>p.name.toLowerCase())).size.toLocaleString(state.lang==="en"?"en-US":state.lang==="es"?"es":"pt-BR"), Object.keys(ASCENSAO_TEAM_ROSTERS).length, COACHES.length)}</p>
     <p class="lead">${t("lead")}</p>
+    ${ascensaoSaveMeta ? `<div class="resume"><button class="resume-btn season-resume" id="ascensao-resume-btn">${t("resumeCareerBtn")(ascensaoSaveMeta.nome, ascensaoSaveMeta.time, ascensaoSaveMeta.temporada)}</button></div>` : ""}
     <div class="mode-grid">
       <button class="mode-card angle-sm" data-mode="classico">
-        <div class="mode-text"><h3>${t("diffClassicoTitle")}</h3><p>${t("diffClassicoDesc")}</p></div>
+        <div class="mode-text"><span class="card-title">${t("diffClassicoTitle")}</span><p>${t("diffClassicoDesc")}</p></div>
         <div class="mode-arrow">›</div>
       </button>
       <button class="mode-card angle-sm" data-mode="regional">
-        <div class="mode-text"><h3>${t("regionalModeBtn")}</h3><p>${t("regionalModeDesc")}</p></div>
+        <div class="mode-text"><span class="card-title">${t("regionalModeBtn")}</span><p>${t("regionalModeDesc")}</p></div>
         <div class="mode-arrow">›</div>
       </button>
       <button class="mode-card angle-sm" data-mode="selva">
-        <div class="mode-text"><h3>${t("diffSelvaTitle")}</h3><p>${t("diffSelvaDesc")}</p></div>
+        <div class="mode-text"><span class="card-title">${t("diffSelvaTitle")}</span><p>${t("diffSelvaDesc")}</p></div>
         <div class="mode-arrow">›</div>
       </button>
       <button class="mode-card angle-sm" data-mode="copa">
-        <div class="mode-text"><h3>${t("diffCopaTitle")}</h3><p>${t("diffCopaDesc")}</p></div>
+        <div class="mode-text"><span class="card-title">${t("diffCopaTitle")}</span><p>${t("diffCopaDesc")}</p></div>
+        <div class="mode-arrow">›</div>
+      </button>
+      <button class="mode-card angle-sm" data-mode="reconstrucao">
+        <div class="mode-text"><span class="card-title">${t("reconModeBtn")}</span><p>${t("reconModeDesc")}</p></div>
+        <div class="mode-arrow">›</div>
+      </button>
+      <button class="mode-card angle-sm" data-mode="leilao">
+        <div class="mode-text"><span class="card-title">${LX("Leilão","Auction","Subasta")}</span><p>${LX("Dê lances contra 3 a 15 bots e monte seu time","Bid against 3 to 15 bots and build your team","Puja contra 3 a 15 bots y arma tu equipo")}</p></div>
         <div class="mode-arrow">›</div>
       </button>
       <button class="mode-card angle-sm" data-mode="ascensao">
-        <div class="mode-text"><h3>${t("ascensaoModeBtn")}</h3><p>${t("ascensaoModeDesc")}</p></div>
+        <div class="mode-text"><span class="card-title">${t("ascensaoModeBtn")}</span><p>${t("ascensaoModeDesc")}</p></div>
         <div class="mode-arrow">›</div>
       </button>
     </div>
@@ -33,6 +44,10 @@ function introHTML(){
       <button class="rules-link" id="rules-btn">${t("rulesLink")}</button>
       <button class="rules-link" id="history-btn">${t("historyLink")}</button>
     </div>
+  </div>
+  <div class="panel how">
+    <div class="eyebrow mono" style="margin-bottom:0;">${t("howTitle").toUpperCase()}</div>
+    ${t("howSteps").map((x,i)=>`<div class="how-step"><b>${i+1}</b><span>${x}</span></div>`).join("")}
   </div>
   <p class="disclaimer">${t("disclaimer")}</p>
   <div class="footer-social">
@@ -49,7 +64,7 @@ function introHTML(){
 function rulesHTML(){
   const sectionsHTML = t("rulesSections").map(sec=>`
     <div class="rules-section">
-      <h3>${sec.title}</h3>
+      <h2>${sec.title}</h2>
       ${sec.body}
     </div>
   `).join("");
@@ -67,7 +82,7 @@ function rulesHTML(){
 function changelogHTML(){
   const sectionsHTML = t("changelogSections").map(sec=>`
     <div class="rules-section">
-      <h3>${sec.title}</h3>
+      <h2>${sec.title}</h2>
       ${sec.body}
     </div>
   `).join("");

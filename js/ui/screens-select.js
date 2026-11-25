@@ -52,7 +52,7 @@ const WC_SELECAO_FLAGS = {
 Object.entries(WC_SELECAO_FLAGS).forEach(([selecao, codes])=>{
   codes.forEach(code=>{ WC_COUNTRY_TO_SELECAO[code] = selecao; });
 });
-// Nomes das seleções de qualificatório da Esports Nations Cup (chave inglesa -> [pt, en, es]).
+// Nomes das seleções de qualificatório da ENC (chave inglesa -> [pt, en, es]).
 const ENC_NATION_NAMES = {
   "Bahamas":["Bahamas","Bahamas","Bahamas"],
   "Colombia":["Colômbia","Colombia","Colombia"],
@@ -171,14 +171,14 @@ function selecaoSelectHTML(){
   const qualHTML = Object.keys(ENC_QUALIFIER_NATIONS).map(r=>{
     const lista = Object.keys(ENC_QUALIFIER_NATIONS[r]).filter(n=>canCompleteRoster(roles2, selecaoPlayerObjects(n)))
       .sort((a,b)=>selecaoLabel(a).localeCompare(selecaoLabel(b)));
-    return `<label class="test-slot-label" style="display:block;margin:14px 0 6px;">${regioesNomes[r]} · ${L3("qualificatório","qualifier","clasificatorio")} (${ENC_QUALIFIER_SLOTS[r]} ${L3("vagas","spots","cupos")})</label>
+    return `<p class="test-slot-label" style="display:block;margin:14px 0 6px;">${regioesNomes[r]} · ${L3("qualificatório","qualifier","clasificatorio")} (${ENC_QUALIFIER_SLOTS[r]} ${L3("vagas","spots","cupos")})</p>
     <div class="selecao-grid">${lista.map(optBtn).join("")}</div>`;
   }).join("");
   return `
   <div class="panel angle">
     <h1 class="hero" style="font-size:24px;">${t("selecaoSelectTitle")}</h1>
     <p class="lead">${t("selecaoSelectLead")}</p>
-    <label class="test-slot-label" style="display:block;margin:10px 0 6px;">${L3("Convidadas (direto na fase de grupos)","Invited (straight to the group stage)","Invitadas (directo a la fase de grupos)")}</label>
+    <p class="test-slot-label" style="display:block;margin:10px 0 6px;">${L3("Convidadas (direto na fase de grupos)","Invited (straight to the group stage)","Invitadas (directo a la fase de grupos)")}</p>
     <div class="selecao-grid">${convidadas.map(optBtn).join("")}</div>
     ${qualHTML}
     <div class="btn-row">
@@ -195,11 +195,11 @@ function selvaModeSelectHTML(){
     <p class="lead">${t("selvaModeSelectLead")}</p>
     <div class="mode-grid">
       <button class="mode-card angle-sm" data-selvamode="classico">
-        <div class="mode-text"><h3>${t("selvaModeClassicoTitle")}</h3><p>${t("selvaModeClassicoDesc")}</p></div>
+        <div class="mode-text"><span class="card-title">${t("selvaModeClassicoTitle")}</span><p>${t("selvaModeClassicoDesc")}</p></div>
         <div class="mode-arrow">›</div>
       </button>
       <button class="mode-card angle-sm" data-selvamode="regional">
-        <div class="mode-text"><h3>${t("selvaModeRegionalTitle")}</h3><p>${t("selvaModeRegionalDesc")}</p></div>
+        <div class="mode-text"><span class="card-title">${t("selvaModeRegionalTitle")}</span><p>${t("selvaModeRegionalDesc")}</p></div>
         <div class="mode-arrow">›</div>
       </button>
     </div>

@@ -284,7 +284,7 @@ function endHTML(){
   } else if(info.type==="notQualified"){
     icon = "🗺️";
     title = L3("Não classificou nos qualificatórios","Did not qualify","No clasificó en los clasificatorios");
-    lead = L3("Sua seleção ficou fora das vagas do qualificatório da região na Esports Nations Cup.","Your national team missed the regional qualifier spots for the Esports Nations Cup.","Tu selección quedó fuera de los cupos del clasificatorio regional de la Esports Nations Cup.");
+    lead = L3("Sua seleção ficou fora das vagas do qualificatório da região na ENC.","Your national team missed the regional qualifier spots for the ENC.","Tu selección quedó fuera de los cupos del clasificatorio regional de la ENC.");
   } else if(info.type==="playoffs"){
     icon = "🗺️";
     title = t("playoffsEliminatedTitle"); lead = t("playoffsEliminatedLead")(bracketLabel(info.stageLabelKey));

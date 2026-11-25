@@ -271,7 +271,7 @@ function buildGroupQualifiersAI(teams){
   ];
 }
 
-// Esports Nations Cup: 32 seleções — 17 convidadas (já nos grupos) + 15 classificadas dos
+// ENC: 32 seleções — 17 convidadas (já nos grupos) + 15 classificadas dos
 // qualificatórios regionais —, 8 grupos de 4 (estilo GSL) e playoffs de 16 em dupla eliminação.
 const WC_SELECAO_BYE_TEAMS = [];  // sem byes: todas as convidadas começam na fase de grupos
 const ENC_GROUP_LETTERS = ["A","B","C","D","E","F","G","H"];
@@ -364,7 +364,7 @@ function setupCopaTournament(){
   }
   encStartCopaGroups(playerTeam, encOpponentNations(state.selecao).opponents);
 }
-// ===== Qualificatório regional ao vivo (seleções não convidadas da Esports Nations Cup) =====
+// ===== Qualificatório regional ao vivo (seleções não convidadas da ENC) =====
 // O jogador enfrenta outras seleções da própria região numa chave de dupla eliminação (4 ou 8
 // times); as vagas da região (2 ou 3) vão pra quem terminar nas primeiras colocações.
 function encStartLiveQualifier(playerTeam, ctx){

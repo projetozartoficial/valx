@@ -255,12 +255,23 @@ function ascensaoForceRoster(players){
     return extra ? {...extra, overall: Math.max(60, extra.overall-3), outOfRole:true} : null;
   });
 }
+// Todos os HCs em atividade agora: os do snapshot da carreira + os escolhidos no mercado desta temporada.
+function ascensaoHcSet(){
+  const c = state.carreira;
+  const s = new Set();
+  const snap = (c && c.orgRostersSnapshot) || ASCENSAO_TEAM_ROSTERS;
+  Object.values(snap).forEach(d=>{ if(d.coach) s.add(d.coach.toLowerCase()); });
+  if(c && c.marketNow) Object.values(c.marketNow).forEach(m=>Object.values((m && m.transferenciasCoach)||{}).forEach(n=>{ if(n) s.add(n.toLowerCase()); }));
+  return s;
+}
 function buildAscensaoOrgTeam(name, insertCharacter, overridePlayers, overrideCoach){
   const baseRosters = (state.carreira && state.carreira.orgRostersSnapshot) || ASCENSAO_TEAM_ROSTERS;
   const real = baseRosters[name];
   const playerNames = overridePlayers || (real && real.players);
   const coachFinal = overrideCoach!==undefined ? overrideCoach : (real && real.coach);
-  const acFinal = (real && real.ac) || null;
+  // Técnico que virou HC de algum time no mercado deixa de ser AC (não atua nos dois lugares).
+  let acFinal = (real && real.ac) || null;
+  if(acFinal && ascensaoHcSet().has(acFinal.toLowerCase())) acFinal = null;
   if(playerNames){
     const roster = playerNames.filter(Boolean).map(n=>poolGet(n)).filter(Boolean);
     if(roster.length>=5){
@@ -293,9 +304,12 @@ function simulateRegionalCoachTransfers(regiao, excludeOrg, transferenciasDeJoga
   function buffDe(nomeCoach){ return nomeCoach ? coachBuff(nomeCoach) : -1; }
   // Pontua um técnico candidato pra um time: o buff é a base, mas pesa também se o país dele
   // bate com a região do time (ou é vizinho), e sinergia com o elenco de jogadores do time.
+  // Quem hoje é AC de algum time (e não HC) tem prioridade pra aceitar ser HC de um time que está sem.
+  const acsDoJogo = new Set(Object.values(baseRosters).filter(d=>d.ac).map(d=>d.ac.toLowerCase()));
   function pontuaCandidatoCoach(nomeCoach, orgAlvo){
     if(!nomeCoach) return -1;
     let pontos = buffDe(nomeCoach);
+    if(!coachCopies[orgAlvo] && acsDoJogo.has(nomeCoach.toLowerCase())) pontos += 16;
     const paisCoach = COACH_COUNTRY[nomeCoach.toLowerCase()];
     if(paisCoach){
       const regiaoDoPais = COUNTRY_TO_REGION[paisCoach];
@@ -322,11 +336,20 @@ function simulateRegionalCoachTransfers(regiao, excludeOrg, transferenciasDeJoga
     // todo time, sem depender de ninguém trocar primeiro. Só uma parte dos times participa
     // de fato a cada temporada, igual o mercado de jogadores — reduz o volume de trocas.
     const CHANCE_PARTICIPAR_DO_MERCADO_COACH = 0.17;
-    const orgsParticipandoCoach = orgs.filter(()=>Math.random()<CHANCE_PARTICIPAR_DO_MERCADO_COACH);
+    // Time sem nenhum HC sempre participa (e escolhe primeiro) — a prioridade é todo time ter pelo menos 1 HC.
+    const orgsSemHC = orgs.filter(o=>!coachCopies[o]);
+    const orgsParticipandoCoach = orgs.filter(o=>!coachCopies[o] || Math.random()<CHANCE_PARTICIPAR_DO_MERCADO_COACH);
     const meuOriginal = {};
     orgsParticipandoCoach.forEach(org=>{ meuOriginal[org] = coachCopies[org]; });
     let mercado = [...orgsParticipandoCoach.map(org=>meuOriginal[org]).filter(Boolean), ...agentesLivres];
-    shuffle(orgsParticipandoCoach).forEach(org=>{
+    // Ordem de escolha: parceiros primeiro (ficam com os melhores técnicos), sem HC antes de quem já tem;
+    // depois os não parceiros, também com os sem HC na frente. Todo time sem HC ainda é atendido (AC aceita virar HC).
+    const ordemCoach = [];
+    [true,false].forEach(parceiro=>{
+      ordemCoach.push(...shuffle(orgsSemHC.filter(o=>orgIsPartner(o)===parceiro)));
+      ordemCoach.push(...shuffle(orgsParticipandoCoach.filter(o=>coachCopies[o] && orgIsPartner(o)===parceiro)));
+    });
+    ordemCoach.forEach(org=>{
       const meuAntigo = meuOriginal[org];
       const opcoes = shuffle(mercado.filter(c=>c!==meuAntigo)).sort((a,b)=>pontuaCandidatoCoach(b,org)-pontuaCandidatoCoach(a,org));
       const qualificados = opcoes.filter(c=>pontuaCandidatoCoach(c,org) > pontuaCandidatoCoach(meuAntigo,org)).slice(0,10);
@@ -370,6 +393,24 @@ function simulateRegionalTransfers(regiao, excludeOrg, usadosGlobalmente){
   }
   // Pontua um candidato pra uma vaga: overall é a base, mas pesa também se o país dele bate
   // com a região do time (ou é vizinho), e sinergia com quem já tá no elenco (mesmo país).
+  // Transferência "sem nada a ver": o circuito/região do time não bate com a nacionalidade/residência
+  // do craque (nem é vizinho). Esses casos são fortemente evitados.
+  const SUB_VIZINHOS = {NA:["LATAM_N"], LATAM_N:["NA","LATAM_S"], LATAM_S:["BR","LATAM_N"], BR:["LATAM_S"], EU:["TR"], TR:["EU"], KR:["JP","SEA","CN"], JP:["KR","SEA","CN"], SEA:["KR","JP","CN"], CN:["KR","JP","SEA"]};
+  // 0 = circuito certo/sem info, 1 = circuito vizinho (aceitável), 2 = sem sentido
+  function transferNivel(nome, orgAlvo){
+    if(!nome || !orgAlvo) return 0;
+    const lc = nome.toLowerCase();
+    const prefs = playerTransferPrefs(lc);
+    const fit = orgTransferFit(prefs, orgAlvo);
+    if(fit!==null){
+      if(fit>0) return 0;
+      const sub = ORG_SUB[orgAlvo];
+      return prefs.some(pf=>(SUB_VIZINHOS[pf]||[]).includes(sub)) ? 1 : 2;
+    }
+    const r = freeAgentRegion(lc);
+    return (!!r && r!==regiao && !(ASCENSAO_REGION_PROXIMITY[regiao]||[]).includes(r)) ? 2 : 0;
+  }
+  function transferSemSentido(nome, orgAlvo){ return transferNivel(nome, orgAlvo)===2; }
   function pontuaCandidato(nomeCandidato, restanteDoElenco, orgAlvo){
     const p = poolGet(nomeCandidato);
     let pontos = overallDe(nomeCandidato);
@@ -388,6 +429,7 @@ function simulateRegionalTransfers(regiao, excludeOrg, usadosGlobalmente){
       return pColega && playerCountries(pColega.name).some(pc=>paisesCandidato.includes(pc));
     }).length;
     pontos += sinergia * 1.5;
+    { const nv = transferNivel(nomeCandidato, orgAlvo); if(nv===2) pontos -= 30; else if(nv===1) pontos += 5; }
     return pontos;
   }
   // Preenche vagas em aberto (time com "null" no elenco fixo do banco) ANTES do mercado normal
@@ -437,7 +479,9 @@ function simulateRegionalTransfers(regiao, excludeOrg, usadosGlobalmente){
       if(todosOsEscaladosNoJogo.has(p.name.toLowerCase())) return false;
       if(jaEmAlgumTimeAgora.has(p.name.toLowerCase())) return false;
       if(ASCENSAO_EXCLUDED_PLAYERS.has(p.name.toLowerCase())) return false;
-      return freeAgentRegion(p.name.toLowerCase()) === regiao;
+      const rf = freeAgentRegion(p.name.toLowerCase());
+      // China e Pacífico (Coreia, Japão, Sudeste Asiático) são o mesmo mercado: agentes livres circulam entre eles
+      return rf === regiao || (!!rf && (ASCENSAO_REGION_PROXIMITY[regiao]||[]).includes(rf));
     }).map(p=>p.name);
     // Passo 1: TODO time tira o craque mais fraco do próprio elenco ao mesmo tempo — fica uma
     // vaga temporária, e o craque vai pro mercado compartilhado (isso já resolve o "ninguém
@@ -489,6 +533,8 @@ function simulateRegionalTransfers(regiao, excludeOrg, usadosGlobalmente){
       // não troca um craque do circuito certo por alguém de fora da preferência de circuito dele
       const fitLiberado = orgTransferFit(playerTransferPrefs(vaga[org].nome.toLowerCase()), org);
       for(const candidato of opcoes){
+        // jogadores priorizam times da própria região/circuito ou vizinhos: transferência sem sentido quase nunca rola
+        if(transferSemSentido(candidato, org) && Math.random()<0.95) continue;
         if(fitLiberado>0 && Math.random()<0.7 && orgTransferFit(playerTransferPrefs(candidato.toLowerCase()), org)===0) continue;
         const tentativa = [...rosterCopies[org]];
         tentativa[vaga[org].idx] = candidato;

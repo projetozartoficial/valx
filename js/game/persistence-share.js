@@ -38,7 +38,7 @@ async function saveAscensaoCareerRecord(){
   try{
     const c = state.carreira;
     const regionalTitles = c.historico.reduce((n,h)=>n+ascensaoRegionalTitleCount(h),0);
-    const mundialTitles = c.historico.filter(h=>h.mundialResultado==="champion").length;
+    const mundialTitles = c.historico.reduce((n,h)=>n+ascensaoWorldTitleCount(h),0);
     const copaTitles = c.historico.filter(h=>h.copaResultado==="champion").length;
     const record = {
       date: new Date().toISOString(),
@@ -76,7 +76,7 @@ async function loadCampaignHistory(){
 function buildAscensaoShareText(){
   const c = state.carreira;
   const regionalTitles = c.historico.reduce((n,h)=>n+ascensaoRegionalTitleCount(h),0);
-  const mundialTitles = c.historico.filter(h=>h.mundialResultado==="champion").length;
+  const mundialTitles = c.historico.reduce((n,h)=>n+ascensaoWorldTitleCount(h),0);
   const copaTitles = c.historico.filter(h=>h.copaResultado==="champion").length;
   const funcoes = [c.funcao, ...c.funcoesSecundarias].map(roleLabel).join(", ");
   const lines = [t("ascensaoShareHeadline")(c.nome), ""];
@@ -135,4 +135,46 @@ function buildShareText(){
     if(/^https?:\/\//.test(href)) lines.push(href);
   }catch(e){}
   return lines.join("\n");
+}
+
+
+// ===== Carreira do Rumo à Ascensão: salva no fim de cada temporada e permite continuar depois =====
+const ASCENSAO_SAVE_KEY = "valx_ascensao_save_v1";
+let ascensaoSaveMeta = null; // {nome, time, temporada, nacionalidade} — só o resumo, pra mostrar no início
+let ascensaoLastSavedTemp = null;
+async function ascensaoSaveCareer(){
+  try{
+    const c = state.carreira;
+    if(!c || !c.historico || c.temporada === ascensaoLastSavedTemp) return;
+    ascensaoLastSavedTemp = c.temporada;
+    const meta = {nome:c.nome, time:c.time, temporada:Math.min(c.temporada,16), nacionalidade:c.nacionalidade};
+    await storageSetValue(ASCENSAO_SAVE_KEY, JSON.stringify({meta, carreira:c, lang:state.lang}));
+    ascensaoSaveMeta = meta;
+  } catch(e){ /* sem espaço ou armazenamento indisponível — segue o jogo */ }
+}
+async function ascensaoClearSave(){
+  ascensaoSaveMeta = null; ascensaoLastSavedTemp = null;
+  try{ await storageSetValue(ASCENSAO_SAVE_KEY, ""); }catch(e){}
+}
+async function ascensaoLoadSaveMeta(){
+  try{
+    const raw = await storageGetValue(ASCENSAO_SAVE_KEY);
+    if(!raw) return;
+    ascensaoSaveMeta = JSON.parse(raw).meta || null;
+    if(state.screen==="intro") render();
+  } catch(e){ ascensaoSaveMeta = null; }
+}
+async function ascensaoResumeCareer(){
+  try{
+    const raw = await storageGetValue(ASCENSAO_SAVE_KEY);
+    if(!raw) return false;
+    const d = JSON.parse(raw);
+    state.carreira = d.carreira;
+    state.difficulty = null;
+    state.journey = (d.carreira.historico[d.carreira.historico.length-1] || {}).journey || [];
+    ascensaoLastSavedTemp = d.carreira.temporada;
+    state.screen = "ascensaoSeason";
+    render();
+    return true;
+  } catch(e){ return false; }
 }

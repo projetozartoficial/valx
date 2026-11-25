@@ -89,7 +89,7 @@ const BRACKET_DEF = [
   {id:"m13", round:5, aFrom:{m:"m11",res:"l"}, bFrom:{m:"m12",res:"w"}, labelKey:"lbFinal"},
   {id:"m14", round:6, aFrom:{m:"m11",res:"w"}, bFrom:{m:"m13",res:"w"}, labelKey:"grandFinal"},
 ];
-// Chaveamento de eliminação dupla com 16 times (playoffs da Esports Nations Cup): os 8 vencedores
+// Chaveamento de eliminação dupla com 16 times (playoffs da ENC): os 8 vencedores
 // de grupo (seeds 0-7) enfrentam os 8 vice-campeões (seeds 8-15) na 1ª rodada.
 const ENC_BRACKET16_DEF = [
   {id:"m1",  round:1, aFrom:{seed:0},  bFrom:{seed:15}, labelKey:"ubR1"},

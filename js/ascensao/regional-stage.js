@@ -10,14 +10,20 @@ function setupAscensaoRegionalStage(precomputado, stageKey){
   const format = ASCENSAO_TERRITORY_FORMAT;
   state.difficulty = "ascensao";
   let transferencias, transferenciasCoach;
-  if(precomputado){
+  if(precomputado && !precomputado.fromOffer){
     transferencias = precomputado.transferencias;
     transferenciasCoach = precomputado.transferenciasCoach;
   } else {
+    if(precomputado){
+      // veio de uma oferta aceita: usa exatamente o mercado que a prévia da oferta mostrou
+      transferencias = precomputado.transferencias;
+      transferenciasCoach = precomputado.transferenciasCoach;
+    } else {
     // simula o mercado da região inteira ANTES, incluindo o time do próprio jogador — craques
     // bons recebem ofertas de fora mesmo em time campeão, então ninguém fica de fora do mercado.
     transferencias = simulateRegionalTransfers(regiao, null);
     transferenciasCoach = simulateRegionalCoachTransfers(regiao, null, transferencias);
+    }
     // salva o resultado dessa temporada no snapshot da carreira — a próxima temporada continua
     // dessas escalações, em vez de recalcular sempre a partir do banco original do zero.
     territoryAllOrgs(regiao).forEach(org=>{
@@ -29,7 +35,7 @@ function setupAscensaoRegionalStage(precomputado, stageKey){
     // Antes de fechar o time, verifica se essa contratação nova deixaria melhor jogar em outra
     // das funções escolhidas — se sim, pergunta antes de continuar, em vez de trocar sozinho.
     const realPlayersDoMeuTime = (transferencias[c.time]||[]).map(n=>poolGet(n)).filter(Boolean);
-    const oportunidade = ascensaoCheckRoleSwitchOpportunity(realPlayersDoMeuTime);
+    const oportunidade = (precomputado && precomputado.fromOffer) ? null : ascensaoCheckRoleSwitchOpportunity(realPlayersDoMeuTime);
     if(oportunidade){
       c.pendingRoleSwitchData = {transferencias, transferenciasCoach, novaFuncao: oportunidade.funcao};
       state.screen = "ascensaoRoleSwitch";

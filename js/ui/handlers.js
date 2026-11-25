@@ -5,11 +5,13 @@
 /* ---------------- HANDLERS ---------------- */
 function attachHandlers(){
   document.querySelectorAll(".lang-btn").forEach(el=>{
-    el.onclick = ()=>{ state.lang = el.dataset.lang; render(); };
+    el.onclick = ()=>{ state.lang = el.dataset.lang; try{ localStorage.setItem("valx_lang", state.lang); }catch(e){} render(); };
   });
   document.querySelectorAll("[data-mode]").forEach(el=>{
     el.onclick = ()=>{
       const mode = el.dataset.mode;
+      if(mode==="reconstrucao"){ openReconstrucao(); return; }
+      if(mode==="leilao"){ state.screen = "leilaoSetup"; render(); return; }
       if(mode==="classico"){
         state.difficulty = "classico";
         state.regionalSelva = false;
@@ -66,6 +68,9 @@ function attachHandlers(){
     state.screen = "changelog";
     render();
   };
+  if(state.screen && state.screen.startsWith("leilao")) leilaoAttachHandlers();
+  if(state.screen==="legal") legalAttachHandlers();
+  else document.querySelectorAll("#app [data-legal]").forEach(b=>b.onclick = ()=>openLegal(b.dataset.legal));
   const changelogBackBtn = document.getElementById("changelog-back-btn");
   if(changelogBackBtn) changelogBackBtn.onclick = ()=>{
     state.screen = "intro";
@@ -208,6 +213,8 @@ function attachHandlers(){
     setupAscensaoRegionalStage();
     render();
   };
+  const ascensaoResumeBtn = document.getElementById("ascensao-resume-btn");
+  if(ascensaoResumeBtn) ascensaoResumeBtn.onclick = ()=>{ ascensaoResumeCareer(); };
   const ascensaoContinueSameBtn = document.getElementById("ascensao-continue-same-btn");
   if(ascensaoContinueSameBtn) ascensaoContinueSameBtn.onclick = ()=>{
     if(ascensaoRollTransferOffer()){
@@ -241,7 +248,7 @@ function attachHandlers(){
       state.carreira.regiao = oferta.regiao;
       state.carreira.funcaoAtual = oferta.funcao;
       state.carreira.ofertas = null;
-      setupAscensaoRegionalStage();
+      setupAscensaoRegionalStage({fromOffer:true, transferencias: oferta.transferencias, transferenciasCoach: oferta.transferenciasCoach});
       render();
     };
   });

@@ -82,12 +82,37 @@ function ascensaoHandleStageEnd(endInfo){
     const key = tr.ascensaoStageKey || "kickoff";
     const placement = {type: endInfo.type, stageLabelKey: endInfo.stageLabelKey};
     const mvp = endInfo.type==="champion" ? getMVP() : null;
-    if(endInfo.type==="champion") ascensaoRegisterRegionalChampions(mvp);
+    // Masters conta como título MUNDIAL; Kickoff, Cup 1 e Cup 2 contam como título REGIONAL.
+    if(endInfo.type==="champion"){ if(phase==="masters") ascensaoRegisterChampions(mvp); else ascensaoRegisterRegionalChampions(mvp); }
     if(phase==="regional") ascensaoFinishTerritoryEvent(key, endInfo);
     else ascensaoFinishMasters(key, endInfo);
     c.seasonStages.push({key, placement});
     const proxima = ascensaoNextAction(key);
     ascensaoShowStageSummary(ascensaoStageName(key), placement, null, proxima, ascensaoQualifyNote(key), mvp);
+    return;
+  }
+  if(phase==="ewcQualifier"){
+    const placement = {type: endInfo.type, stageLabelKey: endInfo.stageLabelKey};
+    const ok = ascensaoFinishEwcQualifier(endInfo);
+    c.seasonStages.push({key:"q_ewc", placement});
+    let proxima, nota;
+    if(ok){
+      proxima = {type:"stage", key:"ewc"};
+      nota = L3("Classificado para o EWC","Qualified for the EWC","Clasificado al EWC");
+    } else {
+      c.seasonStages.push({key:"ewc", notQualified:true});
+      proxima = ascensaoNextAction("ewc");
+      nota = L3("Eliminado na qualificatória: fora do EWC","Out of the qualifier: not in the EWC","Eliminado en la clasificatoria: fuera del EWC");
+    }
+    ascensaoShowStageSummary(ascensaoStageName("q_ewc"), placement, null, proxima, nota, null);
+    return;
+  }
+  if(phase==="ewc"){
+    const placement = {type: endInfo.type, stageLabelKey: endInfo.stageLabelKey};
+    const mvp = endInfo.type==="champion" ? getMVP() : null;
+    if(endInfo.type==="champion") ascensaoRegisterChampions(mvp); // EWC conta como título mundial
+    c.seasonStages.push({key:"ewc", placement});
+    ascensaoShowStageSummary(ascensaoStageName("ewc"), placement, null, ascensaoNextAction("ewc"), undefined, mvp);
     return;
   }
   if(phase==="mundial"){
@@ -146,7 +171,8 @@ function ascensaoAdvanceFromSummary(){
   }
 }
 // Monta e começa a fase Mundial ao vivo (16 times, os classificados de todas as 6 regiões).
-function setupAscensaoMundialStage(){
+function setupAscensaoMundialStage(opts){
+  opts = opts || {};
   const c = state.carreira;
   state.difficulty = "ascensao";
   state.screen = "match";
@@ -156,7 +182,7 @@ function setupAscensaoMundialStage(){
   const regionalPlacementSalvo = kick && kick.placement;
   state.campaignStats = { us: playerOrgTeam.roster.map((p,i)=>({name:p.name, role:SLOT_ORDER[i], isCharacter:p.isCharacter, country:p.country, k:0, d:0, a:0})) };
   const worldQualifiers = [playerOrgTeam];
-  (c.championsOrgs||[]).filter(o=>o!==c.time).forEach(org=>worldQualifiers.push(ascensaoTeamForOrg(org, ORG_TERRITORY[org])));
+  (opts.orgs || c.championsOrgs || []).filter(o=>o!==c.time).forEach(org=>worldQualifiers.push(ascensaoTeamForOrg(org, ORG_TERRITORY[org])));
   state.roster = playerOrgTeam.roster;
   state.teamName = playerOrgTeam.name;
   state.headCoach = playerOrgTeam.coach;
@@ -183,7 +209,8 @@ function setupAscensaoMundialStage(){
     stage: "groups",
     playerTeam: playerOrgTeam,
     otherGroupsTop2,
-    ascensaoPhase: "mundial",
+    ascensaoPhase: opts.phase || "mundial",
+    ascensaoStageKey: opts.stageKey,
     ascensaoRegionalPlacement: regionalPlacementSalvo,
     groupBracket: { seeds: shuffle(myGroup), matches: {}, pointerIdx:0, pending:null },
   };
@@ -215,7 +242,7 @@ function setupAscensaoWorldCupStage(regionalPlacement, qualificou, mundialResult
   }
   encStartAscensaoGroups(playerTeam, encOpponentNations(c.nacao).opponents, asc);
 }
-// Monta os 8 grupos da Esports Nations Cup no Ascensão, com as 31 adversárias já definidas.
+// Monta os 8 grupos da ENC no Ascensão, com as 31 adversárias já definidas.
 function encStartAscensaoGroups(playerTeam, opponentNames, asc){
   const montaTimeNacao = nacao=>{
     const roster = ascensaoApplyChampionBonus(buildBestRoster(ascensaoSelecaoPlayerObjects(nacao)));
@@ -257,7 +284,7 @@ const COUNTRY_TO_REGION = {
   PT:"EMEA", RS:"EMEA", BG:"EMEA", IE:"EMEA", KZ:"EMEA", EG:"EMEA", SA:"EMEA", LB:"EMEA", KG:"EMEA", RO:"EMEA", ZA:"EMEA", IT:"EMEA", AT:"EMEA", NO:"EMEA",
 };
 // ---- Preferência de circuito (sub-região) por nacionalidade — usada no mercado de transferências ----
-// Cada nação do Esports Nations Cup pertence a um grupo regional; esse grupo diz em quais circuitos
+// Cada nação do ENC pertence a um grupo regional; esse grupo diz em quais circuitos
 // (ORG_SUB) o craque tende a jogar. O primeiro da lista é o preferido; os demais também servem.
 const ENC_GROUP_TRANSFER_PREFS = {
   NA:["LATAM_N"],
@@ -265,15 +292,15 @@ const ENC_GROUP_TRANSFER_PREFS = {
   SSA:["EU","TR"],
   MENA:["EU","TR"],
   EU:["EU"],
-  SEA:["KR","JP","SEA"],
-  AS:["KR","JP","SEA"],
+  SEA:["KR","JP","SEA","CN"],
+  AS:["KR","JP","SEA","CN"],
 };
 const ENC_GROUP_TERRITORY = {NA:"AMERICAS", SA:"AMERICAS", SSA:"EMEA", MENA:"EMEA", EU:"EMEA", SEA:"PACIFIC", AS:"PACIFIC"};
 // Países fora dos grupos de qualificatório (convidados) ou que fogem da regra do grupo.
 const COUNTRY_TRANSFER_PREFS_OVERRIDE = {
   US:["NA"], CA:["NA"], BR:["BR","LATAM_S"], CL:["LATAM_S","BR"], BO:["LATAM_S","BR"],
-  TR:["TR","EU"], KR:["KR","JP","SEA"], JP:["JP","KR","SEA"],
-  CN:["CN"], TW:["CN"], HK:["CN"],
+  TR:["TR","EU"], KR:["KR","JP","SEA","CN"], JP:["JP","KR","SEA","CN"],
+  CN:["CN","KR","JP","SEA"], TW:["CN","KR","JP","SEA"], HK:["CN","KR","JP","SEA"],
 };
 (function(){
   Object.entries(ENC_QUALIFIER_NATIONS).forEach(([g,nations])=>{
@@ -281,7 +308,9 @@ const COUNTRY_TRANSFER_PREFS_OVERRIDE = {
       if(!COUNTRY_TO_REGION[n.code]) COUNTRY_TO_REGION[n.code] = ENC_GROUP_TERRITORY[g];
     });
   });
-  COUNTRY_TO_REGION.HK = "CN"; COUNTRY_TO_REGION.TW = "CN";
+  COUNTRY_TO_REGION.SX = "AMERICAS"; COUNTRY_TO_REGION.SV = COUNTRY_TO_REGION.GT || "AMERICAS"; COUNTRY_TO_REGION.HK = "CN"; COUNTRY_TO_REGION.TW = "CN";
+  ["HU","HR","SK","SI","RO","RS","XK","IL","CH","CZ","BG","MD"].forEach(c=>{ if(!COUNTRY_TO_REGION[c]) COUNTRY_TO_REGION[c]="EMEA"; });
+  if(!COUNTRY_TO_REGION.BM) COUNTRY_TO_REGION.BM = "AMERICAS";
 })();
 const _countryPrefsCache = {};
 function countryTransferPrefs(code){
@@ -295,7 +324,7 @@ function countryTransferPrefs(code){
   }
   if(!prefs){
     const terr = COUNTRY_TO_REGION[code];
-    prefs = terr==="EMEA" ? ["EU"] : terr==="PACIFIC" ? ["KR","JP","SEA"] : terr==="CN" ? ["CN"] : null;
+    prefs = terr==="EMEA" ? ["EU"] : terr==="PACIFIC" ? ["KR","JP","SEA","CN"] : terr==="CN" ? ["CN","KR","JP","SEA"] : null;
   }
   return (_countryPrefsCache[code] = prefs);
 }
@@ -384,7 +413,11 @@ function ascensaoRollTransferOffer(){
     const personagemNoTime = rosterComPersonagem.find(p=>p && p.isCharacter);
     if(!personagemNoTime) continue; // não coube em nenhuma função que o craque escolheu — não oferece
     const funcaoNaOferta = SLOT_ORDER[rosterComPersonagem.indexOf(personagemNoTime)];
-    ofertasComFuncao.push({ org: o.org, regiao: o.regiao, jogadores, coach, funcao: funcaoNaOferta });
+    // guarda a simulação exata do mercado dessa região: se o jogador aceitar, o time fica
+    // EXATAMENTE como a prévia mostrou (mesmo elenco, mesmo técnico), sem sortear de novo.
+    const elenco = rosterComPersonagem.map((p,i)=>({role:SLOT_ORDER[i], nome:p.name, isCharacter:!!p.isCharacter, country:p.country||PLAYER_COUNTRY[(p.name||'').toLowerCase()]||null, overall:p.overall}));
+    ofertasComFuncao.push({ org: o.org, regiao: o.regiao, jogadores, coach, ac: (baseRosters[o.org] && baseRosters[o.org].ac) || null, funcao: funcaoNaOferta, elenco, rating: teamOverall(rosterComPersonagem),
+      transferencias: transferenciasPorRegiao[o.regiao], transferenciasCoach: transferenciasCoachPorRegiao[o.regiao] });
   }
   if(ofertasComFuncao.length===0) return false;
   c.ofertas = ofertasComFuncao;

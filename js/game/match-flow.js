@@ -64,7 +64,7 @@ function handleContinue(){
           const gs = [top2, ...Object.values(tr.otherGroupsTop2)];
           buildPlayoffBracketSeeded(ascensaoMastersSeeds(gs.map(g=>g[0]), gs.map(g=>g[1])), SIX_TEAM_BRACKET_DEF);
         } else if(state.difficulty==="copa" || tr.ascensaoPhase==="worldcup"){
-          buildPlayoffBracket(qualifiers, ENC_BRACKET16_DEF); // Esports Nations Cup: 16 times
+          buildPlayoffBracket(qualifiers, ENC_BRACKET16_DEF); // ENC: 16 times
         } else {
           buildPlayoffBracket(qualifiers);
         }

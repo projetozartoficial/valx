@@ -4,7 +4,7 @@
 Uso:  python3 tools/build.py
 Útil para publicar subindo só um arquivo (ex.: pelo celular, no GitHub).
 """
-import base64, re, pathlib
+import base64, json, re, pathlib
 
 raiz = pathlib.Path(__file__).resolve().parent.parent
 html = (raiz / "index.html").read_text(encoding="utf8")
@@ -21,6 +21,11 @@ html = html.replace('href="img/favicon.png"', f'href="data:image/png;base64,{fav
 srcs = re.findall(r'<script src="([^"]+)" defer></script>\n?', html)
 js = "\n".join((raiz / s).read_text(encoding="utf8") for s in srcs)
 html = re.sub(r'(?:[ \t]*<script src="[^"]+" defer></script>\n?)+', "", html)
+recon = (raiz / "reconstrucao" / "index.html").read_text(encoding="utf8")
+i18n = (raiz / "reconstrucao" / "i18n.js").read_text(encoding="utf8")
+recon = recon.replace("<!--I18N-->", "<script>\n" + i18n + "\n</script>")
+recon_js = json.dumps(recon, ensure_ascii=False).replace("</", "<\\/")
+js = js.replace('"__RECONSTRUCAO__"', recon_js)
 html = html.replace("</body>", f"<script>\n{js}\n</script>\n</body>")
 
 saida = raiz / "dist" / "index.html"

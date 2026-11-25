@@ -6,10 +6,12 @@
 const REGIONAL_MUNDIAL_QUALIFY_COUNT = {AMERICAS:4, EMEA:4, PACIFIC:4, CN:4};
 
 // Head coaches disponíveis — 1 escolhido pelo jogador, os outros 15 vão pras equipes adversárias.
-const COACHES = ["Benkai","yaotziN","KUNDIKUNDI","MYM","Rojo","Nbs","bzkA","Potter","frod","mini","Chet","d00mbros","Kaplan","alecks","Romanilly","Bati","bonzitt","Sacy","Stk","Onur","JoshRT","bonkar","shaW","Kamino","SilKanoN","NaThanD","Stunner","KEY","WKN","Ewok","Engh","PatronW","gaabxx","Veer","phonics","ZONYK","solo","neilzinho","ANGE1","peu","DragziKW","Carlao","ryotzz","Negaral","Itopata","pule","Autumn","alexRr","LEGIJA","LohaN","Vlad","ZE1SH","Scuttt","glow","KDG","GUNTER","mitch","Happy","SLK","Desmo","Bambino","Sungmin","hsk","Faded","ryota-","XQQ","Crws","Vorz","JeXeN","pipsoN","hypnotizing","bail","Fayde","destroyeR","AfteR","steady","Milan","Senny","Lefiedot","mltdwn","RBTX","meowvlrt","Persia","effys","Oderus","Immi","monSi","FNS","Tanizhq","Valadao","Luck","slowiscool","Branchies","Godspeed","jovi","Fame","panique","Cyyy","Nearley","ED101","Sunshine","York","DaJ","Anaks","heav1n","meisoN","xikii_gg","Larsson","SKAZZ","Andreas","GAIS","Bromas","hvoya","finalmoment","Johnta","Celo","Viento"];
+const COACHES = ["shhhack","Theeluvfamily","Benkai","yaotziN","KUNDIKUNDI","MYM","Rojo","Nbs","bzkA","Potter","frod","mini","Chet","d00mbros","Kaplan","alecks","Romanilly","Bati","bonzitt","Sacy","Stk","Onur","JoshRT","bonkar","shaW","Kamino","SilKanoN","NaThanD","Stunner","KEY","WKN","Ewok","Engh","PatronW","gaabxx","Veer","phonics","ZONYK","solo","neilzinho","ANGE1","peu","DragziKW","Carlao","ryotzz","Negaral","Itopata","pule","Autumn","alexRr","LEGIJA","LohaN","Vlad","ZE1SH","Scuttt","glow","KDG","GUNTER","mitch","Happy","SLK","Desmo","Bambino","Sungmin","hsk","Faded","ryota-","XQQ","Crws","Vorz","JeXeN","pipsoN","hypnotizing","bail","Fayde","destroyeR","AfteR","steady","Milan","Senny","Lefiedot","mltdwn","RBTX","meowvlrt","Persia","effys","Oderus","Immi","monSi","FNS","Tanizhq","Valadao","Luck","slowiscool","Branchies","Godspeed","jovi","Fame","panique","Cyyy","Nearley","ED101","Sunshine","York","DaJ","Anaks","heav1n","meisoN","xikii_gg","Larsson","SKAZZ","Andreas","GAIS","Bromas","hvoya","finalmoment","Johnta","Celo","Viento","24K","Spin","TK9","afr0nfire","FrosT","Platoon","eternal"];
 // Buff de cada Head Coach: bônus fixo aplicado ao rating do time em todo cálculo de vitória
 // de rodada/partida — vale pra qualquer equipe (sua ou adversária) que tiver esse técnico.
 const COACH_BUFFS = {
+  "shhhack":5,
+  "Theeluvfamily":5,
   "Benkai":4,
   "yaotziN":4,
   "KUNDIKUNDI":4,
@@ -98,11 +100,11 @@ const WC_SELECOES = {
     coaches: ["SilKanoN"],
   },
   "China": {
-    players: ["CHICHOO","Haodong","Jieni7","Lysoar","ZmjjKK","happywei","nobody","ZmjKK","Knight","slowly","K1ra"],
+    players: ["CHICHOO","Haodong","Jieni7","Lysoar","ZmjjKK","happywei","nobody","Knight","slowly","K1ra"],
     coaches: ["NaThanD"],
   },
   "Canada": {
-    players: ["Tenz","FNS","Asuna","JonahP","Kyu","Timotino","Vora","eeiu","koalanoob","mada","moose","zander","Marved"],
+    players: ["Tenz","Asuna","JonahP","Kyu","Timotino","Vora","eeiu","koalanoob","mada","moose","zander","Marved"],
     coaches: ["Stunner"],
   },
   "Turkey": {
@@ -142,7 +144,7 @@ const WC_SELECOES = {
     coaches: ["KUNDIKUNDI","finalmoment"],
   },
   "Lithuania": {
-    players: ["Boo","MiniBoo","koshmaras","roxie","Kajuks","Destrian","vakk"],
+    players: ["Boo","MiniBoo","koshmaras","roxie","Destrian","vakk"],
     coaches: ["Nbs"],
   },
   "Thailand": {
@@ -158,7 +160,7 @@ const WC_SELECOES = {
     coaches: ["steady","engh"],
   },
 };
-// Esports Nations Cup — Qualificatórios da América do Norte, América do Sul, África, Oriente Médio, Europa, Ásia e Sudeste Asiático/Oceania (seleções NÃO convidadas).
+// ENC — Qualificatórios da América do Norte, América do Sul, África, Oriente Médio, Europa, Ásia e Sudeste Asiático/Oceania (seleções NÃO convidadas).
 // Elencos reais da ENC; ainda não entram no jogo até o formato de 32 seleções ficar completo.
 const ENC_QUALIFIER_NATIONS = {
   NA: {
@@ -185,7 +187,7 @@ const ENC_QUALIFIER_NATIONS = {
     "Cote d'Ivoire": {code:"CI", players:["Funkaku","OptimusPrime","Nevevra","Trelone King","Franckem"], coaches:[]},
     "Ethiopia": {code:"ET", players:["Saibot","Kuro","Hale","Azazel","Kira"], coaches:[]},
     "Ghana": {code:"GH", players:["Mufasa","Dessy","Viron","Classicle","Renny"], coaches:[]},
-    "Malawi": {code:"MW", players:["Godspeed","Comrade","Fish","Megumi (MW)","GmanTheGreat","Evo"], coaches:[]},
+    "Malawi": {code:"MW", players:["Comrade","Fish","Megumi (MW)","GmanTheGreat","Evo"], coaches:[]},
     "Mali": {code:"ML", players:["Human","BADMOHFA","MistgunAIN","Mei_huncho","SatsuiNoAdou"], coaches:[]},
     "Mauritius": {code:"MU", players:["Twin","Kagami","Sushi","Mikaa","Wrongway","Le Loup","Skayan"], coaches:[]},
     "Nigeria": {code:"NG", players:["Necro","zek","Zoltox","zeta","Digulous"], coaches:[]},
@@ -233,7 +235,7 @@ const ENC_QUALIFIER_NATIONS = {
     "Switzerland": {code:"CH", players:["Ayokz","Sucette","LuKksTt","quo","Glacenz"], coaches:[]},
   },
   SEA: {
-    "Australia": {code:"AU", players:["Autumn","LEW","SWERL","Minimise","KADIRI"], coaches:[]},
+    "Australia": {code:"AU", players:["WRONSKI","LEW","SWERL","Minimise","KADIRI"], coaches:[]},
     "Brunei Darussalam": {code:"BN", players:["Mojo","brat","Wyte","cearr","pia"], coaches:[]},
     "Cambodia": {code:"KH", players:["Spector","2ez4Ploy","angg","Park","Lazer (KH)"], coaches:[]},
     "Guam": {code:"GU", players:["Junho","sprunch","Leverage","Termulo","akaPD"], coaches:[]},
@@ -254,7 +256,7 @@ const ENC_QUALIFIER_NATIONS = {
     "Sri Lanka": {code:"LK", players:["1NSANE","GearZ","Toxii","Russel","R4ky"], coaches:[]},
   },
 };
-// Esports Nations Cup: 17 seleções convidadas (WC_SELECOES) + 15 vindas dos qualificatórios regionais.
+// ENC: 17 seleções convidadas (WC_SELECOES) + 15 vindas dos qualificatórios regionais.
 // Vagas por região (sem wildcards): América do Norte 2, América do Sul 2, África 2, MENA 2, Europa 3,
 // Sudeste Asiático/Oceania 2, Ásia 2.
 const ENC_QUALIFIER_SLOTS = {NA:2, SA:2, SSA:2, MENA:2, EU:3, SEA:2, AS:2};
