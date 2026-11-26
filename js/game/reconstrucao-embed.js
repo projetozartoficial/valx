@@ -4,7 +4,22 @@
    ========================================================== */
 const RECONSTRUCAO_HTML = "__RECONSTRUCAO__";
 
-function openReconstrucao(){
+// No build (dist/index.html) a página vem embutida. Na versão em pasta (GitHub Pages),
+// "__RECONSTRUCAO__" não foi substituído: aí a página e os textos são buscados dos arquivos.
+let _reconHTMLCache = null;
+async function loadReconstrucaoHTML(){
+  if(!RECONSTRUCAO_HTML.startsWith("__")) return RECONSTRUCAO_HTML;
+  if(_reconHTMLCache) return _reconHTMLCache;
+  const [page, i18n] = await Promise.all(["reconstrucao/index.html","reconstrucao/i18n.js"].map(u=>fetch(u,{cache:"no-cache"}).then(r=>{ if(!r.ok) throw new Error(u); return r.text(); })));
+  _reconHTMLCache = page.replace("<!--I18N-->", "<scr"+"ipt>\n"+i18n+"\n</scr"+"ipt>");
+  return _reconHTMLCache;
+}
+
+async function openReconstrucao(){
+  if(document.getElementById("recon-overlay")) return;
+  let html;
+  try{ html = await loadReconstrucaoHTML(); }
+  catch(e){ alert(state.lang==="en"?"Could not load Rebuild mode. Check your connection and try again.":state.lang==="es"?"No se pudo cargar el modo Reconstrucción. Revisa tu conexión e inténtalo de nuevo.":"Não deu pra carregar o modo Reconstrução. Confira sua conexão e tente de novo."); return; }
   if(document.getElementById("recon-overlay")) return;
   const ov = document.createElement("div");
   ov.id = "recon-overlay";
@@ -17,7 +32,7 @@ function openReconstrucao(){
   fr.title = "VALX Reconstrução";
   // Google Fonts só entra se a pessoa aceitou no aviso de cookies.
   const fontes = (typeof getConsent==="function" && getConsent()==="accepted") ? '<link rel="stylesheet" href="'+FONTS_URL+'">' : "";
-  fr.srcdoc = RECONSTRUCAO_HTML.replace("<head>", "<head><scr"+"ipt>window.VALX_LANG="+JSON.stringify(state.lang)+";</scr"+"ipt>"+fontes);
+  fr.srcdoc = html.replace("<head>", "<head><scr"+"ipt>window.VALX_LANG="+JSON.stringify(state.lang)+";</scr"+"ipt>"+fontes);
   ov.appendChild(fr);
   document.body.appendChild(ov);
   document.body.style.overflow = "hidden";
