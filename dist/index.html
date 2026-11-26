@@ -571,7 +571,7 @@ button:focus:not(:focus-visible){outline:none;}
       <button type="button" class="ft-link" id="cookie-prefs-btn">Preferências de cookies</button>
       <button class="version-badge" id="version-badge-btn" type="button">v 1.16</button>
     </nav>
-    <p class="ft-resp" id="ft-resp">Responsável: Grupo Zart</p>
+    <p class="ft-resp" id="ft-resp">Responsável: wasmorf (Grupo Zart) · e-mail: projetozart@gmail.com</p>
   </footer>
 
   <noscript>O VALX precisa de JavaScript ativado para funcionar.</noscript>
@@ -11738,16 +11738,16 @@ function leilaoAttachHandlers(){
 /* ==========================================================
    legal.js — Padrão Zart: rodapé, aviso de cookies, páginas legais e acessibilidade
    (Política de Privacidade, Termos de Uso, Política de Reembolso e Cookies),
-   em PT / EN / ES. Responsável: Grupo Zart.
+   em PT / EN / ES. Responsável: wasmorf (Grupo Zart).
    ========================================================== */
 
 function LG(pt,en,es){ return state.lang==="en" ? en : state.lang==="es" ? es : pt; }
 const LEGAL_UPDATED = "25/11/2026";
 const CONSENT_KEY = "zart_cookie_consent";
 const FONTS_URL = "https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap";
-// Dados da empresa: não há CPF/CNPJ informado, então o responsável aparece só como "Grupo Zart".
-// O e-mail de contato ainda não foi informado: fica marcado como "a preencher".
-const ZART_CONTACT_EMAIL = "";
+// Dados de contato do Grupo Zart. Não há CPF/CNPJ informado; o responsável aparece pelo nome usado online.
+const ZART_RESPONSIBLE = "wasmorf";
+const ZART_CONTACT_EMAIL = "projetozart@gmail.com";
 const ZART_X_URL = "https://x.com/wasmorf1";
 
 function lgToFill(){ return `<span class="to-fill">${LG("a preencher","to be filled in","por completar")}</span>`; }
@@ -11847,7 +11847,7 @@ document.addEventListener("keydown", e=>{
 function updateFooter(){
   const set = (id, html)=>{ const el = document.getElementById(id); if(el) el.innerHTML = html; };
   set("ft-zart", LG("Um projeto do grupo Zart.","A Grupo Zart project.","Un proyecto del grupo Zart."));
-  set("ft-resp", `${LG("Responsável","Responsible","Responsable")}: Grupo Zart · ${lgContactHTML()}`);
+  set("ft-resp", `${LG("Responsável","Responsible","Responsable")}: ${ZART_RESPONSIBLE} (Grupo Zart) · ${lgContactHTML()}`);
   const labels = {privacy:LG("Política de Privacidade","Privacy Policy","Política de Privacidad"), terms:LG("Termos de Uso","Terms of Use","Términos de Uso"), refund:LG("Política de Reembolso","Refund Policy","Política de Reembolso"), cookies:LG("Cookies","Cookies","Cookies")};
   document.querySelectorAll("#site-footer [data-legal]").forEach(b=>{ b.textContent = labels[b.dataset.legal]; b.onclick = ()=>openLegal(b.dataset.legal); });
   const prefs = document.getElementById("cookie-prefs-btn");
@@ -11883,9 +11883,9 @@ function legalPages(){
       title: LG("Política de Privacidade","Privacy Policy","Política de Privacidad"),
       sections:[
         [LG("Quem é o responsável","Who is responsible","Quién es el responsable"),
-         LG(`<p>O VALX, da Zart Jogos, é um projeto do <strong>Grupo Zart</strong>, que é o controlador dos dados tratados neste site, nos termos da Lei Geral de Proteção de Dados (LGPD, Lei 13.709/2018). Contato: e-mail ${E} · X ${X}.</p>`,
-            `<p>VALX, by Zart Jogos, is a project of <strong>Grupo Zart</strong>, the controller of the data processed on this site under Brazil's General Data Protection Law (LGPD, Law 13,709/2018). Contact: e-mail ${E} · X ${X}.</p>`,
-            `<p>VALX, de Zart Jogos, es un proyecto del <strong>Grupo Zart</strong>, responsable de los datos tratados en este sitio según la Ley General de Protección de Datos de Brasil (LGPD, Ley 13.709/2018). Contacto: correo ${E} · X ${X}.</p>`)],
+         LG(`<p>O VALX, da Zart Jogos, é um projeto do <strong>Grupo Zart</strong>, que é o controlador dos dados tratados neste site (responsável: ${ZART_RESPONSIBLE}), nos termos da Lei Geral de Proteção de Dados (LGPD, Lei 13.709/2018). Contato: e-mail ${E} · X ${X}.</p>`,
+            `<p>VALX, by Zart Jogos, is a project of <strong>Grupo Zart</strong>, the controller of the data processed on this site (responsible: ${ZART_RESPONSIBLE}) under Brazil's General Data Protection Law (LGPD, Law 13,709/2018). Contact: e-mail ${E} · X ${X}.</p>`,
+            `<p>VALX, de Zart Jogos, es un proyecto del <strong>Grupo Zart</strong>, responsable de los datos tratados en este sitio (responsable: ${ZART_RESPONSIBLE}) según la Ley General de Protección de Datos de Brasil (LGPD, Ley 13.709/2018). Contacto: correo ${E} · X ${X}.</p>`)],
         [LG("Quais dados são tratados e para quê","What data is processed and why","Qué datos se tratan y para qué"),
          LG(`<p><strong>Não pedimos cadastro, não temos formulários que enviam dados e não usamos analytics, pixels nem anúncios.</strong></p>
              <p><strong>1. Dados guardados só no seu aparelho.</strong> Para o jogo funcionar, salvamos no armazenamento local do seu navegador (localStorage):</p>${chaves}
@@ -11981,7 +11981,7 @@ function legalPages(){
             `<p>These terms may change, and the date at the top is updated when they do. Brazilian law applies. Any dispute goes to the courts of your place of residence, as the Consumer Protection Code provides.</p>`,
             `<p>Estos términos pueden cambiar y la fecha de arriba se actualiza cuando eso ocurra. Rige la ley brasileña. En caso de disputa, vale el fuero de tu domicilio, como prevé el Código de Defensa del Consumidor.</p>`)],
         [LG("Contato","Contact","Contacto"),
-         LG(`<p>Responsável: Grupo Zart · ${lgContactHTML()}</p>`, `<p>Responsible: Grupo Zart · ${lgContactHTML()}</p>`, `<p>Responsable: Grupo Zart · ${lgContactHTML()}</p>`)]
+         LG(`<p>Responsável: ${ZART_RESPONSIBLE} (Grupo Zart) · ${lgContactHTML()}</p>`, `<p>Responsible: ${ZART_RESPONSIBLE} (Grupo Zart) · ${lgContactHTML()}</p>`, `<p>Responsable: ${ZART_RESPONSIBLE} (Grupo Zart) · ${lgContactHTML()}</p>`)]
       ]
     },
     refund:{
@@ -12028,7 +12028,7 @@ function legalHTML(){
   <div class="panel angle">
     <nav class="legal-tabs" aria-label="${LG("Páginas legais","Legal pages","Páginas legales")}">${tabs}</nav>
     <h1 class="hero" style="font-size:24px;">${pg.title}</h1>
-    <p class="muted mono" style="font-size:11px;margin:-4px 0 14px;">${LG("Atualizada em","Updated on","Actualizada el")} ${LEGAL_UPDATED} · ${LG("Responsável: Grupo Zart","Responsible: Grupo Zart","Responsable: Grupo Zart")}</p>
+    <p class="muted mono" style="font-size:11px;margin:-4px 0 14px;">${LG("Atualizada em","Updated on","Actualizada el")} ${LEGAL_UPDATED} · ${LG("Responsável","Responsible","Responsable")}: ${ZART_RESPONSIBLE} (Grupo Zart)</p>
     ${pg.sections.map(([h,b])=>`<section class="rules-section legal-section"><h2>${h}</h2>${b}</section>`).join("")}
     <div class="btn-row" style="margin-top:6px;">
       <button class="btn" id="legal-back-btn">${t("rulesBackBtn")}</button>
