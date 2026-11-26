@@ -40,6 +40,7 @@ let state = {
   endInfo: null, // {type:'champion'|'runnerup'|'groups'|'playoffs', stageLabelKey?}
 };
 
+const DRAFT_MIN_OVERALL = 84; // piso de overall do sorteio no modo principal
 function overall(p){ return p.overall; }
 function teamOverall(roster){ return Math.round(roster.reduce((s,p)=>s+overall(p),0)/roster.length); }
 function shuffle(arr){ const a=[...arr]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; }

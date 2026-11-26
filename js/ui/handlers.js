@@ -311,7 +311,8 @@ function attachHandlers(){
       state.pool = weightedDrawOrder(state.poolSource);
     } else {
       state.remainingCoaches = shuffle(COACHES.filter(c=>c!==state.headCoach));
-      state.poolSource = POOL;
+      // Modo principal: só entram no sorteio craques com overall 84+ (os de 80–83 ficam de fora).
+      state.poolSource = POOL.filter(p=>p.overall>=DRAFT_MIN_OVERALL);
       state.pool = weightedDrawOrder(state.poolSource);
     }
     state.roster = SLOT_ORDER.map(()=>null);

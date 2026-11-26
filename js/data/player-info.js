@@ -488,7 +488,7 @@ const PLAYER_COUNTRY = {
   "canezerra":"US",
   "turkish":"BR",
   "kring":"BR",
-  "raised":"AR",
+  "raised":"BR",
   "minny":"CZ",
   "kachoww":"TR",
   "jamelinho213":"FR",
