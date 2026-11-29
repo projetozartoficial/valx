@@ -1,22 +1,21 @@
 /* ==========================================================
    legal.js — Padrão Zart: rodapé, aviso de cookies, páginas legais e acessibilidade
    (Política de Privacidade, Termos de Uso, Política de Reembolso e Cookies),
-   em PT / EN / ES. Responsável: wasmorf (Grupo Zart).
+   em PT / EN / ES. Responsável: Grupo Zart.
    ========================================================== */
 
 function LG(pt,en,es){ return state.lang==="en" ? en : state.lang==="es" ? es : pt; }
-const LEGAL_UPDATED = "25/11/2026";
+const LEGAL_UPDATED = "29/11/2026";
 const CONSENT_KEY = "zart_cookie_consent";
 const FONTS_URL = "https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap";
-// Dados de contato do Grupo Zart. Não há CPF/CNPJ informado; o responsável aparece pelo nome usado online.
-const ZART_RESPONSIBLE = "wasmorf";
+// Dados de contato do Grupo Zart. Sem CPF/CNPJ: o responsável aparece só como "Grupo Zart".
+const ZART_RESPONSIBLE = "Grupo Zart";
 const ZART_CONTACT_EMAIL = "projetozart@gmail.com";
-const ZART_X_URL = "https://x.com/wasmorf1";
 
 function lgToFill(){ return `<span class="to-fill">${LG("a preencher","to be filled in","por completar")}</span>`; }
 function lgEmailHTML(){ return ZART_CONTACT_EMAIL ? `<a href="mailto:${ZART_CONTACT_EMAIL}">${ZART_CONTACT_EMAIL}</a>` : lgToFill(); }
 function lgContactHTML(){
-  return `${LG("e-mail","e-mail","correo")}: ${lgEmailHTML()} · X: <a href="${ZART_X_URL}" target="_blank" rel="noopener noreferrer">@wasmorf1</a>`;
+  return `${LG("e-mail","e-mail","correo")}: ${lgEmailHTML()}`;
 }
 
 /* ---------------- CONSENTIMENTO (cookies e serviços de terceiros) ---------------- */
@@ -110,7 +109,7 @@ document.addEventListener("keydown", e=>{
 function updateFooter(){
   const set = (id, html)=>{ const el = document.getElementById(id); if(el) el.innerHTML = html; };
   set("ft-zart", LG("Um projeto do grupo Zart.","A Grupo Zart project.","Un proyecto del grupo Zart."));
-  set("ft-resp", `${LG("Responsável","Responsible","Responsable")}: ${ZART_RESPONSIBLE} (Grupo Zart) · ${lgContactHTML()}`);
+  set("ft-resp", `${LG("Responsável","Responsible","Responsable")}: ${ZART_RESPONSIBLE} · ${lgContactHTML()}`);
   const labels = {privacy:LG("Política de Privacidade","Privacy Policy","Política de Privacidad"), terms:LG("Termos de Uso","Terms of Use","Términos de Uso"), refund:LG("Política de Reembolso","Refund Policy","Política de Reembolso"), cookies:LG("Cookies","Cookies","Cookies")};
   document.querySelectorAll("#site-footer [data-legal]").forEach(b=>{ b.textContent = labels[b.dataset.legal]; b.onclick = ()=>openLegal(b.dataset.legal); });
   const prefs = document.getElementById("cookie-prefs-btn");
@@ -132,7 +131,6 @@ function openLegal(page){
 }
 
 function legalPages(){
-  const X = `<a href="${ZART_X_URL}" target="_blank" rel="noopener noreferrer">@wasmorf1</a>`;
   const E = lgEmailHTML();
   const chaves = `<ul>
       <li><code>valx_lang</code> — ${LG("idioma escolhido","chosen language","idioma elegido")}</li>
@@ -146,9 +144,9 @@ function legalPages(){
       title: LG("Política de Privacidade","Privacy Policy","Política de Privacidad"),
       sections:[
         [LG("Quem é o responsável","Who is responsible","Quién es el responsable"),
-         LG(`<p>O VALX, da Zart Jogos, é um projeto do <strong>Grupo Zart</strong>, que é o controlador dos dados tratados neste site (responsável: ${ZART_RESPONSIBLE}), nos termos da Lei Geral de Proteção de Dados (LGPD, Lei 13.709/2018). Contato: e-mail ${E} · X ${X}.</p>`,
-            `<p>VALX, by Zart Jogos, is a project of <strong>Grupo Zart</strong>, the controller of the data processed on this site (responsible: ${ZART_RESPONSIBLE}) under Brazil's General Data Protection Law (LGPD, Law 13,709/2018). Contact: e-mail ${E} · X ${X}.</p>`,
-            `<p>VALX, de Zart Jogos, es un proyecto del <strong>Grupo Zart</strong>, responsable de los datos tratados en este sitio (responsable: ${ZART_RESPONSIBLE}) según la Ley General de Protección de Datos de Brasil (LGPD, Ley 13.709/2018). Contacto: correo ${E} · X ${X}.</p>`)],
+         LG(`<p>O VALX, da Zart Jogos, é um projeto do <strong>Grupo Zart</strong>, que é o controlador dos dados tratados neste site, nos termos da Lei Geral de Proteção de Dados (LGPD, Lei 13.709/2018). Contato: e-mail ${E}.</p>`,
+            `<p>VALX, by Zart Jogos, is a project of <strong>Grupo Zart</strong>, the controller of the data processed on this site under Brazil's General Data Protection Law (LGPD, Law 13,709/2018). Contact: e-mail ${E}.</p>`,
+            `<p>VALX, de Zart Jogos, es un proyecto del <strong>Grupo Zart</strong>, responsable de los datos tratados en este sitio según la Ley General de Protección de Datos de Brasil (LGPD, Ley 13.709/2018). Contacto: correo ${E}.</p>`)],
         [LG("Quais dados são tratados e para quê","What data is processed and why","Qué datos se tratan y para qué"),
          LG(`<p><strong>Não pedimos cadastro, não temos formulários que enviam dados e não usamos analytics, pixels nem anúncios.</strong></p>
              <p><strong>1. Dados guardados só no seu aparelho.</strong> Para o jogo funcionar, salvamos no armazenamento local do seu navegador (localStorage):</p>${chaves}
@@ -187,17 +185,17 @@ function legalPages(){
          LG(`<p>Pela LGPD (art. 18) você pode pedir: confirmação de que tratamos seus dados, acesso, correção, anonimização, bloqueio ou eliminação, portabilidade, informação sobre com quem compartilhamos, e revogar o consentimento.</p>
              <ul><li><strong>Dados no seu aparelho:</strong> você mesmo acessa, corrige ou apaga, limpando os dados do site no navegador.</li>
              <li><strong>Consentimento do Google Fonts:</strong> mude quando quiser em "Preferências de cookies", no rodapé.</li>
-             <li><strong>Qualquer outro pedido:</strong> escreva para o e-mail ${E} ou pelo X ${X}. Respondemos em até 15 dias.</li></ul>
+             <li><strong>Qualquer outro pedido:</strong> escreva para o e-mail ${E}. Respondemos em até 15 dias.</li></ul>
              <p>Você também pode reclamar à Autoridade Nacional de Proteção de Dados (<a href="https://www.gov.br/anpd" target="_blank" rel="noopener noreferrer">ANPD</a>).</p>`,
             `<p>Under the LGPD (art. 18) you may request: confirmation that we process your data, access, correction, anonymization, blocking or deletion, portability, information on who we share with, and withdrawal of consent.</p>
              <ul><li><strong>Data on your device:</strong> you access, correct or delete it yourself by clearing the site data in your browser.</li>
              <li><strong>Google Fonts consent:</strong> change it anytime under "Cookie preferences" in the footer.</li>
-             <li><strong>Any other request:</strong> write to ${E} or on X ${X}. We reply within 15 days.</li></ul>
+             <li><strong>Any other request:</strong> write to ${E}. We reply within 15 days.</li></ul>
              <p>You may also file a complaint with Brazil's National Data Protection Authority (<a href="https://www.gov.br/anpd" target="_blank" rel="noopener noreferrer">ANPD</a>).</p>`,
             `<p>Según la LGPD (art. 18) puedes pedir: confirmación de que tratamos tus datos, acceso, corrección, anonimización, bloqueo o eliminación, portabilidad, información sobre con quién compartimos, y revocar el consentimiento.</p>
              <ul><li><strong>Datos en tu dispositivo:</strong> tú mismo los accedes, corriges o borras limpiando los datos del sitio en el navegador.</li>
              <li><strong>Consentimiento de Google Fonts:</strong> cámbialo cuando quieras en "Preferencias de cookies", en el pie de página.</li>
-             <li><strong>Cualquier otro pedido:</strong> escribe a ${E} o por X ${X}. Respondemos en hasta 15 días.</li></ul>
+             <li><strong>Cualquier otro pedido:</strong> escribe a ${E}. Respondemos en hasta 15 días.</li></ul>
              <p>También puedes reclamar ante la Autoridad Nacional de Protección de Datos de Brasil (<a href="https://www.gov.br/anpd" target="_blank" rel="noopener noreferrer">ANPD</a>).</p>`)],
         [LG("Crianças e adolescentes","Children and teens","Niños y adolescentes"),
          LG(`<p>O VALX não pede nem coleta dados de ninguém, de nenhuma idade. Os nomes digitados no jogo ficam só no aparelho.</p>`,
@@ -236,15 +234,15 @@ function legalPages(){
             `<p>The game is provided "as is". It may go offline, change or have bugs. Local saves may be lost if the browser clears site data. None of this limits the rights Brazil's Consumer Protection Code gives you.</p>`,
             `<p>El juego se ofrece "tal cual". Puede quedar fuera de línea, cambiar o tener errores. Las partidas guardadas pueden perderse si el navegador borra los datos del sitio. Nada de esto limita los derechos que te da el Código de Defensa del Consumidor de Brasil.</p>`)],
         [LG("Links externos","External links","Enlaces externos"),
-         LG(`<p>Alguns links levam a sites de terceiros (X, Google, GitHub, ANPD). Eles têm regras próprias. O VALX não tem links de afiliado nem patrocinados.</p>`,
-            `<p>Some links lead to third-party sites (X, Google, GitHub, ANPD), which have their own rules. VALX has no affiliate or sponsored links.</p>`,
-            `<p>Algunos enlaces llevan a sitios de terceros (X, Google, GitHub, ANPD), con reglas propias. VALX no tiene enlaces de afiliado ni patrocinados.</p>`)],
+         LG(`<p>Alguns links levam a sites de terceiros (X, Google, GitHub, ANPD), como o botão de compartilhar e o perfil do criador no X. Eles têm regras próprias. O VALX não tem links de afiliado nem patrocinados.</p>`,
+            `<p>Some links lead to third-party sites (X, Google, GitHub, ANPD), such as the share button and the creator's X profile, which have their own rules. VALX has no affiliate or sponsored links.</p>`,
+            `<p>Algunos enlaces llevan a sitios de terceros (X, Google, GitHub, ANPD), como el botón de compartir y el perfil del creador en X, con reglas propias. VALX no tiene enlaces de afiliado ni patrocinados.</p>`)],
         [LG("Mudanças e lei aplicável","Changes and governing law","Cambios y ley aplicable"),
          LG(`<p>Estes termos podem mudar, e a data no topo é atualizada quando isso acontecer. Vale a lei brasileira. Em caso de disputa, vale o foro do seu domicílio, como prevê o Código de Defesa do Consumidor.</p>`,
             `<p>These terms may change, and the date at the top is updated when they do. Brazilian law applies. Any dispute goes to the courts of your place of residence, as the Consumer Protection Code provides.</p>`,
             `<p>Estos términos pueden cambiar y la fecha de arriba se actualiza cuando eso ocurra. Rige la ley brasileña. En caso de disputa, vale el fuero de tu domicilio, como prevé el Código de Defensa del Consumidor.</p>`)],
         [LG("Contato","Contact","Contacto"),
-         LG(`<p>Responsável: ${ZART_RESPONSIBLE} (Grupo Zart) · ${lgContactHTML()}</p>`, `<p>Responsible: ${ZART_RESPONSIBLE} (Grupo Zart) · ${lgContactHTML()}</p>`, `<p>Responsable: ${ZART_RESPONSIBLE} (Grupo Zart) · ${lgContactHTML()}</p>`)]
+         LG(`<p>Responsável: ${ZART_RESPONSIBLE} · ${lgContactHTML()}</p>`, `<p>Responsible: ${ZART_RESPONSIBLE} · ${lgContactHTML()}</p>`, `<p>Responsable: ${ZART_RESPONSIBLE} · ${lgContactHTML()}</p>`)]
       ]
     },
     refund:{
@@ -291,7 +289,7 @@ function legalHTML(){
   <div class="panel angle">
     <nav class="legal-tabs" aria-label="${LG("Páginas legais","Legal pages","Páginas legales")}">${tabs}</nav>
     <h1 class="hero" style="font-size:24px;">${pg.title}</h1>
-    <p class="muted mono" style="font-size:11px;margin:-4px 0 14px;">${LG("Atualizada em","Updated on","Actualizada el")} ${LEGAL_UPDATED} · ${LG("Responsável","Responsible","Responsable")}: ${ZART_RESPONSIBLE} (Grupo Zart)</p>
+    <p class="muted mono" style="font-size:11px;margin:-4px 0 14px;">${LG("Atualizada em","Updated on","Actualizada el")} ${LEGAL_UPDATED} · ${LG("Responsável","Responsible","Responsable")}: ${ZART_RESPONSIBLE}</p>
     ${pg.sections.map(([h,b])=>`<section class="rules-section legal-section"><h2>${h}</h2>${b}</section>`).join("")}
     <div class="btn-row" style="margin-top:6px;">
       <button class="btn" id="legal-back-btn">${t("rulesBackBtn")}</button>

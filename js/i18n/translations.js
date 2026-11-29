@@ -12,10 +12,10 @@ const I18N = {
     legalTitle:"Privacidade, termos e avisos",
     legalUpdated:"Atualizado em 24/11/2026",
     legalSections:[
-      {title:"Quem faz o VALX", body:"<p>O VALX é um projeto de fã independente, gratuito e sem fins lucrativos. Não vende nada, não exibe anúncios e não pede cadastro. Contato: <a href=\"https://x.com/wasmorf1\" target=\"_blank\" rel=\"noopener noreferrer\">@wasmorf1 no X</a>.</p>"},
+      {title:"Quem faz o VALX", body:"<p>O VALX, da Zart Jogos, é um projeto de fã do <strong>Grupo Zart</strong>: gratuito, sem fins lucrativos e sem ligação oficial com a Riot Games. Não vende nada, não exibe anúncios e não pede cadastro. Responsável: Grupo Zart · e-mail: <a href=\"mailto:projetozart@gmail.com\">projetozart@gmail.com</a>.</p>"},
       {title:"Marcas e nomes reais", body:"<p>O VALX foi criado sob a política \"Legal Jibber Jabber\" da Riot Games, usando recursos de propriedade da Riot Games. A Riot Games não endossa nem patrocina este projeto. VALORANT e VCT são marcas da Riot Games.</p><p>Nomes de jogadores, técnicos e organizações profissionais aparecem como homenagem num jogo de simulação. O VALX não tem vínculo com eles. Atributos, overalls e resultados são estimativas fictícias, não estatísticas oficiais. Se você é um deles e quer ser removido ou corrigido, fale pelo contato acima.</p>"},
-      {title:"Privacidade", body:"<p><strong>Não coletamos dados pessoais.</strong> Não há contas, formulários enviados, analytics nem rastreamento.</p><p>O que você faz no jogo (idioma escolhido, carreira salva, histórico de campanhas, rascunhos do modo Reconstrução e o nome que você dá ao seu jogador) fica guardado <strong>só no armazenamento local do seu navegador</strong>, neste aparelho. Isso nunca é enviado para nós. Para apagar, limpe os dados do site nas configurações do navegador.</p><p><strong>Serviços de terceiros:</strong> as fontes do site são carregadas do Google Fonts, então o seu navegador se conecta aos servidores do Google, que recebem dados técnicos como o seu IP (veja a <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\">política de privacidade do Google</a>). O botão de compartilhar abre o X só quando você toca nele, e o que for publicado lá é você quem decide. O serviço de hospedagem do site pode registrar dados técnicos de acesso por segurança.</p><p>Você tem os direitos previstos na LGPD (Lei 13.709/2018). Como não guardamos dados seus em servidor, não há nada nosso para consultar ou apagar; dúvidas, pelo contato acima.</p>"},
-      {title:"Cookies", body:"<p>O VALX não usa cookies. O armazenamento local citado acima serve só para recursos que você mesmo usa (salvar o jogo e lembrar o idioma), por isso não há banner de cookies.</p>"},
+      {title:"Privacidade", body:"<p><strong>Não coletamos dados pessoais.</strong> Não há contas, formulários enviados, analytics nem rastreamento. O progresso do jogo fica só no armazenamento local do seu navegador. As fontes do site só são buscadas no Google Fonts se você aceitar no aviso de cookies. Os detalhes, a base legal e os seus direitos pela LGPD estão na <strong>Política de Privacidade</strong>, no rodapé.</p>"},
+      {title:"Cookies", body:"<p>O VALX não usa cookies de rastreamento nem de publicidade. Na primeira visita aparece um aviso para aceitar ou recusar o Google Fonts, e dá para mudar a escolha em <strong>Preferências de cookies</strong>, no rodapé.</p>"},
       {title:"Termos de uso", body:"<p>O VALX é oferecido de graça, \"como está\", para diversão e uso pessoal. Os resultados são simulados e têm sorte envolvida: não são previsões e não devem ser usados para apostas. Saves locais podem se perder se o navegador apagar os dados do site. Não copie o jogo para uso comercial. Estes termos podem mudar a qualquer momento. Vale a lei brasileira.</p>"},
       {title:"Acessibilidade", body:"<p>O VALX segue as boas práticas de contraste de cor, navegação pelo teclado e rótulos nos botões e campos. Se algo atrapalhar o seu uso, avise pelo contato acima.</p>"},
     ],
@@ -277,6 +277,10 @@ const I18N = {
       `},
     ],
     changelogSections:[
+      {title:"v 1.16 → v 1.17", body:`
+        <p><strong>Responsável e privacidade</strong> — o rodapé e as páginas legais agora mostram só o Grupo Zart como responsável, com o e-mail projetozart@gmail.com. Os resumos de Privacidade e Cookies nas regras foram atualizados para bater com o aviso de cookies. A busca do modo Reconstrução ganhou nome para leitores de tela.</p>
+        <p><strong>Notas de Atualização</strong> — em português, as notas apareciam repetidas em inglês e espanhol; em inglês e espanhol, faltavam as notas da v 1.4 em diante. Agora cada idioma mostra as próprias notas.</p>
+      `},
       {title:"v 1.15 → v 1.16", body:`
         <p><strong>VALX, da Zart Jogos</strong> — o VALX agora faz parte do grupo Zart: nova logo com a coroa, ícone da aba, cores azul meia-noite, azul-escuro e preto, e rodapé com o responsável. Novas páginas de Política de Privacidade (LGPD), Termos de Uso, Política de Reembolso e Cookies, com aviso de cookies na primeira visita (Aceitar/Recusar; o Google Fonts só carrega se você aceitar). Mais acessibilidade: link "pular para o conteúdo", foco visível, Esc para voltar, avisos para leitores de tela, títulos em ordem, contraste AA em todos os temas e zoom de pinça liberado no celular.</p>
       `},
@@ -338,128 +342,6 @@ const I18N = {
         <p><strong>Mundial</strong> — os 16 times agora são parceiros do VCT 2027 (4 de cada território). O Regional também usa só os 8 parceiros de cada território.</p>
         <p><strong>Elencos</strong> — times sem as 5 funções cobertas agora ajustam a função de um jogador em vez de perder 3 de overall. yay foi liberado para o mercado.</p>
       `},
-      {title:"v 1.15 → v 1.16", body:`
-        <p><strong>VALX, by Zart Jogos</strong> — VALX is now part of Grupo Zart: new crown logo, tab icon, midnight blue, dark blue and black colors, and a footer naming who runs the site. New Privacy Policy (LGPD), Terms of Use, Refund Policy and Cookies pages, with a cookie notice on your first visit (Accept/Decline; Google Fonts only loads if you accept). Better accessibility: "skip to content" link, visible focus, Esc to go back, screen reader announcements, ordered headings, AA contrast in every theme and pinch zoom enabled on phones.</p>
-      `},
-      {title:"v 1.14 → v 1.15", body:`
-        <p><strong>Auction mode</strong> — a new mode for you against 3 to 15 bots. Everyone starts with the same budget (R$ 50, 100 or 200); players and coaches are drawn one by one and the highest bid wins. Build a Duelist, Initiator, Controller, Sentinel, Flex and Coach while watching your budget, required reserve and max bid. You can pass, hide overalls and simulate the rest of the auction. Then comes a single round-robin league (Bo3) and playoffs for the top 4, with each team's power computed by the VALX engine.</p>
-      `},
-      {title:"v 1.13 → v 1.14", body:`
-        <p><strong>Privacy & terms</strong> — new screen in the home footer with privacy policy, cookies (VALX uses none), terms of use, Riot trademark notice and accessibility. Riot notice also on the home screen. Better contrast for secondary text, and the page language now follows your choice for screen readers.</p>
-      `},
-      {title:"v 1.12 → v 1.13", body:`
-        <p><strong>Rostermania 2027</strong> — vct.today moves applied: Raxcal, Jinboong and Ash to VARREL (new org, Japan), primmie to Paper Rex, iamgrq to EDward Gaming, Erv to Weibo Gaming and KROSTALY to Eternal Fire.</p>
-      `},
-      {title:"v 1.11 → v 1.12", body:`
-        <p><strong>More realistic transfers</strong> — players now prioritize teams in their own region/circuit or a neighboring circuit (NA↔LATAM North↔LATAM South↔Brazil, Europe↔Turkey). China, Korea, Japan and Southeast Asia now share one market. Nonsensical transfers almost never happen anymore.</p>
-      `},
-      {title:"v 1.10 → v 1.11", body:`
-        <p><strong>Brazilian coaches</strong> — 5 new Brazilian coaches (stkJ, vkzinn, eternal, zactatic and FLSH) join the market. No duplicates.</p>
-      `},
-      {title:"v 1.9 → v 1.10", body:`
-        <p><strong>More coaches</strong> — 36 new coaches (HC and AC) from several regions join the transfer market, and 6 nationalities were corrected. No duplicates.</p>
-      `},
-      {title:"v 1.8 → v 1.9", body:`
-        <p><strong>HC and AC coaches</strong> — every team now has priority to land at least one HC. In the transfer market, teams without an HC pick first and coaches who are ACs prioritize accepting an HC job. Partner teams pick first and get the best coaches, but an AC who gets an HC offer from a non-partner team accepts too, so every team has at least 1 HC. Whoever becomes an HC stops being an AC.</p>
-      `},
-      {title:"v 1.7 → v 1.8", body:`
-        <p><strong>More VLR data</strong> — Americas Ascension stats (2023–2025). 4 new players (delz1k, vaiZ, moobs and Klaus (AR)), 8 overalls adjusted and roles added for 11 players. No duplicates and no players who are coaches.</p>
-      `},
-      {title:"v 1.6 → v 1.7", body:`
-        <p><strong>Rebuild mode</strong> — new mode on the start screen: pick a VCT org, set a budget, decide who stays, goes and arrives, play the 2027 season and share the roster. Available in Portuguese, English and Spanish, with a language switch inside the mode.</p>
-        <p><strong>Continue career</strong> — Road to the Top now saves itself at the end of every season. The start screen shows a button to pick up where you left off.</p>
-        <p><strong>New start screen</strong> — database summary (players, organizations and coaches), "how it works" and a cleaner look.</p>
-        <p><strong>End of season</strong> — cards with season, team and regional and world titles, with the continue button always within reach.</p>
-        <p><strong>Language remembered</strong> — the game opens in the language you used last.</p>
-        <p><strong>Phone screen</strong> — less accidental zooming.</p>
-      `},
-      {title:"v 1.5 → v 1.6", body:`
-        <p><strong>EWC (Esports World Cup)</strong> — new event between Masters 2 and Cup 2: 16 teams, 4 slots per territory. Kickoff and Cup 1 champions get guaranteed spots; the rest come from a qualifier (3 slots if the same team won both). Counts as a world title.</p>
-        <p><strong>Titles</strong> — Open Qualifiers don't count as regional titles; the EWC counts as a world title.</p>
-      `},
-      {title:"v 1.4 → v 1.5", body:`
-        <p><strong>Classic</strong> — you can now pick any of the 32 partner teams (by territory). Your team takes the place of a team from the same territory, keeping 4 per territory.</p>
-        <p><strong>ENC live</strong> — all 95 nations are available in solo and Road to the Top. Picking a non-invited nation means playing the regional qualifier live, and the match header shows the qualifier (e.g. "South America Qualifier · Playoffs"). The group stage shows your group letter (A–H).</p>
-        <p><strong>Flags and rosters</strong> — hand-drawn flags for all new nations and real rosters for the 78 non-invited ones (no repeated players across nations). New players come in with overall between 80 and 86.</p>
-        <p><strong>Performance</strong> — starting a Classic campaign is much faster (from ~45s to under 1s).</p>
-        <p><strong>Champions</strong> — now the top 3 of each territory by points plus the territory's Cup 2 champion go. If the Cup 2 champion is already in the top 3, the slot goes to the 4th in points.</p>
-        <p><strong>Overalls by performance</strong> — the overall of 361 players was adjusted by up to 3 points based on their rating at VLR events from 2021 to 2027 (recent years weigh more, and players with few rounds move at most 1 point). IGLs never go down, and nobody falls below 80.</p>
-        <p><strong>New players</strong> — 744 VLR players who were not in the game yet were added, with roles from their agents and overall from their performance. New flags too: Bermuda, Croatia, Hungary, Israel, Romania, Slovenia, Slovakia and Kosovo.</p>
-        <p><strong>Player roles</strong> — players gained extra roles based on the agents they actually play (no role was removed) (VLR data from 2021 to 2027, with more weight on recent years).</p>
-        <p><strong>Transfer market</strong> — now respects each nationality's circuit: North America → LATAM North; South America → LATAM South and Brazil; Africa and Middle East/North Africa → Europe and Turkey/MENA; Europe → Europe; Southeast Asia, Oceania and Asia → Pacific; China → China. Players outside their circuit are more likely to move back home, and the market no longer swaps a right-circuit player for an outsider. There are also slightly more transfers per season, and offers for your player are a bit more frequent, from 0 to 5 per season (0 is rare).</p>
-        <p><strong>Offer preview</strong> — when you get an offer, you see how the team will look if you accept: the 5 starters by role (with you highlighted), head coach, assistant coach and team strength. When you accept, the team joins exactly like that, with no change of coach or roster.</p>
-        <p><strong>Titles</strong> — Masters, EWC, Champions and the ENC count as a world title; Kickoff, Cup 1 and Cup 2 count as a regional title (including the champion bonus for the roster and coach).</p>
-      `},
-      {title:"v 1.3 → v 1.4", body:`
-        <p><strong>VCT 2027</strong> — 32 partner teams across 4 territories (Americas, EMEA, Pacific and CN) plus non-partner teams, with hundreds of new players and staff in the pool. Incomplete rosters stay incomplete until the team announces, and the game signs players through the transfer market.</p>
-        <p><strong>ENC</strong> — the old World Cup now has 32 national teams: 17 invited (straight into groups) + 15 from regional qualifiers (NA 2, SA 2, Africa 2, MENA 2, Europe 3, SEA/Oceania 2, Asia 2), 8 groups of 4 and a 16-team playoff. No combined teams and no wildcards.</p>
-        <p><strong>Calendar</strong> — Open Qualifier, Kickoff, Masters 1, Cup 1, Masters 2, EWC, Cup 2 and a 16-team Champions, plus the ENC in ENC seasons. 12-team events: 8 partners plus 4 slots decided in the Open Qualifier among non-partner teams. The top 4 of each territory by points go to Champions.</p>
-        <p><strong>Assistant Coach</strong> — now has a real effect in the game, at half the strength of a Head Coach. The 6th player is kept as a reserve.</p>
-        <p><strong>Open Qualifiers by sub-region</strong> — when you create your player you pick NA, Brazil, LATAM North or LATAM South (Americas), Europe or Turkey & MENA (EMEA), Korea, Japan or Southeast Asia (Pacific). Each sub-region has its own Open Qualifier, which you play live with a non-partner team: each sub-region champion earns a slot, and the runners-up fight for the remaining slots in a last-chance bracket, completing the 12 teams of the Kickoff and Cups alongside the 8 partners.</p>
-        <p><strong>World mode</strong> — the 16 teams are now VCT 2027 partners (4 per territory). Regional also uses only the 8 partners of each territory.</p>
-        <p><strong>Rosters</strong> — teams that did not cover all 5 roles now adjust one player's role instead of losing 3 overall. yay was released to the market.</p>
-      `},
-      {title:"v 1.15 → v 1.16", body:`
-        <p><strong>VALX, de Zart Jogos</strong> — VALX ahora es parte del grupo Zart: nuevo logo con la corona, ícono de pestaña, colores azul medianoche, azul oscuro y negro, y pie de página con el responsable. Nuevas páginas de Política de Privacidad (LGPD), Términos de Uso, Política de Reembolso y Cookies, con aviso de cookies en la primera visita (Aceptar/Rechazar; Google Fonts solo se carga si aceptas). Más accesibilidad: enlace "saltar al contenido", foco visible, Esc para volver, avisos para lectores de pantalla, títulos en orden, contraste AA en todos los temas y zoom con dos dedos habilitado en el móvil.</p>
-      `},
-      {title:"v 1.14 → v 1.15", body:`
-        <p><strong>Modo Subasta</strong> — nuevo modo para ti contra 3 a 15 bots. Todos empiezan con el mismo saldo (R$ 50, 100 o 200); jugadores y entrenadores se sortean uno a uno y gana la puja más alta. Arma Duelista, Iniciador, Controlador, Centinela, Flex y Entrenador, atento al saldo, la reserva obligatoria y la puja máxima. Puedes pasar, ocultar el overall y simular el resto de la subasta. Luego viene una liga a una vuelta (al mejor de 3) y playoffs con los 4 mejores, con la fuerza de cada equipo calculada por el motor de VALX.</p>
-      `},
-      {title:"v 1.13 → v 1.14", body:`
-        <p><strong>Privacidad y términos</strong> — nueva pantalla en el pie de la pantalla inicial con política de privacidad, cookies (VALX no usa), términos de uso, aviso de marcas de Riot y accesibilidad. Aviso de Riot también en la pantalla inicial. Mejor contraste en textos secundarios y el idioma de la página sigue tu elección para lectores de pantalla.</p>
-      `},
-      {title:"v 1.12 → v 1.13", body:`
-        <p><strong>Rostermania 2027</strong> — movimientos de vct.today aplicados: Raxcal, Jinboong y Ash a VARREL (org nueva, Japón), primmie a Paper Rex, iamgrq a EDward Gaming, Erv a Weibo Gaming y KROSTALY a Eternal Fire.</p>
-      `},
-      {title:"v 1.11 → v 1.12", body:`
-        <p><strong>Fichajes más realistas</strong> — los jugadores priorizan equipos de su región/circuito o de un circuito vecino (NA↔LATAM Norte↔LATAM Sur↔Brasil, Europa↔Turquía). China, Corea, Japón y el Sudeste Asiático ahora comparten un mismo mercado. Los fichajes sin sentido casi no ocurren.</p>
-      `},
-      {title:"v 1.10 → v 1.11", body:`
-        <p><strong>Entrenadores de Brasil</strong> — 5 entrenadores brasileños nuevos (stkJ, vkzinn, eternal, zactatic y FLSH) entran al mercado. Sin duplicados.</p>
-      `},
-      {title:"v 1.9 → v 1.10", body:`
-        <p><strong>Más entrenadores</strong> — 36 entrenadores nuevos (HC y AC) de varias regiones entran al mercado de fichajes y se corrigieron 6 nacionalidades. Sin duplicados.</p>
-      `},
-      {title:"v 1.8 → v 1.9", body:`
-        <p><strong>Entrenadores HC y AC</strong> — todo equipo tiene ahora prioridad para conseguir al menos un HC. En el mercado de fichajes, los equipos sin HC eligen primero y los entrenadores que son AC priorizan aceptar ser HC. Los equipos socios eligen primero y se quedan con los mejores entrenadores, pero un AC que reciba una oferta de HC de un equipo no socio también acepta, para que todo equipo tenga al menos 1 HC. Quien pasa a HC deja de ser AC.</p>
-      `},
-      {title:"v 1.7 → v 1.8", body:`
-        <p><strong>Más datos de VLR</strong> — stats del Americas Ascension (2023–2025). 4 jugadores nuevos (delz1k, vaiZ, moobs y Klaus (AR)), 8 overalls ajustados y funciones añadidas para 11 jugadores. Sin duplicados y sin jugadores que sean entrenadores.</p>
-      `},
-      {title:"v 1.6 → v 1.7", body:`
-        <p><strong>Modo Reconstrucción</strong> — nuevo modo en la pantalla de inicio: elige una org del VCT, define el presupuesto, decide quién se queda, sale y llega, juega la temporada 2027 y comparte el plantel. Disponible en portugués, inglés y español, con cambio de idioma dentro del modo.</p>
-        <p><strong>Continuar carrera</strong> — Rumbo a la Cima se guarda solo al final de cada temporada. En la pantalla de inicio aparece el botón para seguir donde lo dejaste.</p>
-        <p><strong>Inicio renovado</strong> — resumen de la base (jugadores, organizaciones y entrenadores), "cómo funciona" y un aspecto más limpio.</p>
-        <p><strong>Fin de temporada</strong> — tarjetas con temporada, equipo y títulos regionales y mundiales, y botón de continuar siempre a mano.</p>
-        <p><strong>Idioma recordado</strong> — el juego abre en el último idioma que usaste.</p>
-        <p><strong>Pantalla del celular</strong> — menos zoom accidental.</p>
-      `},
-      {title:"v 1.5 → v 1.6", body:`
-        <p><strong>EWC (Esports World Cup)</strong> — nuevo torneo entre el Masters 2 y la Cup 2: 16 equipos, 4 cupos por territorio. Los campeones del Kickoff y la Cup 1 tienen cupo asegurado; el resto sale de una clasificatoria (3 cupos si el mismo equipo ganó ambos). Cuenta como título mundial.</p>
-        <p><strong>Títulos</strong> — los Open Qualifiers no cuentan como título regional; el EWC cuenta como título mundial.</p>
-      `},
-      {title:"v 1.4 → v 1.5", body:`
-        <p><strong>Clásico</strong> — ahora podés elegir cualquiera de los 32 equipos socios (por territorio). Tu equipo ocupa el lugar de uno del mismo territorio, manteniendo 4 por territorio.</p>
-        <p><strong>ENC en vivo</strong> — las 95 naciones están disponibles en solo y Rumbo a la Cima. Quien elige una nación sin invitación juega el clasificatorio regional en vivo, y el encabezado de las partidas muestra el clasificatorio (ej.: "Clasificatorio Sudamérica · Playoffs"). La fase de grupos muestra la letra de tu grupo (A–H).</p>
-        <p><strong>Banderas y planteles</strong> — banderas dibujadas para todas las naciones nuevas y planteles reales para las 78 no invitadas (sin jugadores repetidos entre naciones). Los jugadores nuevos entran con overall entre 80 y 86.</p>
-        <p><strong>Rendimiento</strong> — iniciar una campaña en Clásico es mucho más rápido (de ~45s a menos de 1s).</p>
-        <p><strong>Champions</strong> — ahora van los 3 mejores de cada territorio por puntos más el campeón de la Cup 2 del territorio. Si el campeón de la Cup 2 ya está entre los 3 mejores, el cupo pasa al 4º en puntos.</p>
-        <p><strong>Overalls por rendimiento</strong> — el overall de 361 jugadores se ajustó hasta 3 puntos según su rating en los eventos de VLR de 2021 a 2027 (los años recientes pesan más, y quien jugó poco cambia como máximo 1 punto). Los IGL nunca bajan, y nadie queda por debajo de 80.</p>
-        <p><strong>Jugadores nuevos</strong> — se agregaron 744 jugadores de VLR que aún no estaban en el juego, con función según sus agentes y overall según su rendimiento. También hay banderas nuevas: Bermudas, Croacia, Hungría, Israel, Rumania, Eslovenia, Eslovaquia y Kosovo.</p>
-        <p><strong>Funciones de los jugadores</strong> — jugadores ganaron funciones extra según los agentes que realmente juegan (no se quitó ninguna función) (datos de VLR de 2021 a 2027, con más peso en los años recientes).</p>
-        <p><strong>Mercado de transferencias</strong> — ahora respeta el circuito de cada nacionalidad: América del Norte → LATAM Norte; América del Sur → LATAM Sur y Brasil; África y Medio Oriente/Norte de África → Europa y Turquía/MENA; Europa → Europa; Sudeste Asiático, Oceanía y Asia → Pacífico; China → China. Los jugadores fuera de su circuito tienen más chance de volver a casa, y el mercado ya no cambia a un jugador del circuito correcto por alguien de afuera. También hay un poco más de transferencias por temporada, y las ofertas para tu jugador son un poco más frecuentes, de 0 a 5 por temporada (0 es raro).</p>
-        <p><strong>Vista previa de la oferta</strong> — al recibir una oferta, ves cómo queda el equipo si aceptas: los 5 titulares por función (contigo destacado), entrenador principal, auxiliar y la fuerza del equipo. Al aceptar, el equipo queda exactamente así, sin cambiar de entrenador ni de plantel.</p>
-        <p><strong>Títulos</strong> — Masters, EWC, Champions y la ENC cuentan como título mundial; Kickoff, Cup 1 y Cup 2 cuentan como título regional (incluido el bono de campeón del plantel y del entrenador).</p>
-      `},
-      {title:"v 1.3 → v 1.4", body:`
-        <p><strong>VCT 2027</strong> — 32 equipos socios en 4 territorios (Américas, EMEA, Pacific y CN) más los equipos no socios, con cientos de jugadores y staff nuevos en la base. Los planteles incompletos siguen incompletos hasta que el equipo los anuncie, y el juego ficha a través del mercado de transferencias.</p>
-        <p><strong>ENC</strong> — el antiguo Mundial ahora tiene 32 selecciones: 17 invitadas (directo a grupos) + 15 de clasificatorios regionales (NA 2, SA 2, África 2, MENA 2, Europa 3, Sudeste Asiático/Oceanía 2, Asia 2), 8 grupos de 4 y playoffs de 16. Sin selecciones combinadas y sin wildcards.</p>
-        <p><strong>Calendario</strong> — Open Qualifier, Kickoff, Masters 1, Cup 1, Masters 2, EWC, Cup 2 y Champions con 16 equipos, más la ENC en las temporadas de Mundial. Eventos de 12 equipos: 8 socios más 4 cupos definidos en el Open Qualifier entre los no socios. Los 4 mejores de cada territorio por puntos van al Champions.</p>
-        <p><strong>Assistant Coach</strong> — ahora tiene efecto real en el juego, con la mitad de la fuerza de un Head Coach. El 6º jugador queda como reserva.</p>
-        <p><strong>Open Qualifiers por subregión</strong> — al crear tu jugador elegís NA, Brasil, LATAM Norte o LATAM Sur (Américas), Europa o Turquía y MENA (EMEA), Corea, Japón o Sudeste Asiático (Pacific). Cada subregión tiene su Open Qualifier, que jugás en vivo con un equipo no socio: el campeón de cada subregión asegura un cupo, y los subcampeones disputan los cupos restantes en una llave de última chance, completando los 12 del Kickoff y las Cups junto con los 8 socios.</p>
-        <p><strong>Mundial</strong> — los 16 equipos ahora son socios del VCT 2027 (4 por territorio). El Regional también usa solo los 8 socios de cada territorio.</p>
-        <p><strong>Planteles</strong> — los equipos que no cubrían las 5 funciones ahora ajustan la función de un jugador en vez de perder 3 de overall. yay fue liberado al mercado.</p>
-      `},
       {title:"v 1.2 → v 1.3", body:`
         <p><strong>KRU GC campeã mundial 2026</strong> — antG, none, ponix, micaela e tok1o agora são Campeãs Mundiais, e o HC bonzitt entra como técnico campeão mundial. Os jogadores novos estão no banco, e antG subiu pra 87 e ganhou IGL e mira monstra.</p>
       `},
@@ -495,10 +377,10 @@ const I18N = {
     legalTitle:"Privacy, terms and notices",
     legalUpdated:"Updated on 2026-11-24",
     legalSections:[
-      {title:"Who makes VALX", body:"<p>VALX is an independent, free, non-profit fan project. It sells nothing, shows no ads and asks for no sign-up. Contact: <a href=\"https://x.com/wasmorf1\" target=\"_blank\" rel=\"noopener noreferrer\">@wasmorf1 on X</a>.</p>"},
+      {title:"Who makes VALX", body:"<p>VALX, by Zart Jogos, is a fan project of <strong>Grupo Zart</strong>: free, non-profit and with no official connection to Riot Games. It sells nothing, shows no ads and asks for no sign-up. Responsible: Grupo Zart · e-mail: <a href=\"mailto:projetozart@gmail.com\">projetozart@gmail.com</a>.</p>"},
       {title:"Trademarks and real names", body:"<p>VALX was created under Riot Games' \"Legal Jibber Jabber\" policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project. VALORANT and VCT are trademarks of Riot Games.</p><p>Names of professional players, coaches and organizations appear as a tribute in a simulation game. VALX is not affiliated with them. Attributes, overalls and results are fictional estimates, not official statistics. If you are one of them and want to be removed or corrected, reach out through the contact above.</p>"},
-      {title:"Privacy", body:"<p><strong>We do not collect personal data.</strong> There are no accounts, submitted forms, analytics or tracking.</p><p>What you do in the game (chosen language, saved career, campaign history, Rebuild drafts and the name you give your player) is kept <strong>only in your browser's local storage</strong>, on this device. It is never sent to us. To delete it, clear the site data in your browser settings.</p><p><strong>Third-party services:</strong> the site's fonts load from Google Fonts, so your browser connects to Google's servers, which receive technical data such as your IP address (see <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\">Google's privacy policy</a>). The share button opens X only when you tap it, and what gets posted there is up to you. The site's hosting service may log technical access data for security.</p><p>You have the rights granted by data-protection laws such as Brazil's LGPD. Since we keep none of your data on a server, there is nothing of ours to access or delete; questions go to the contact above.</p>"},
-      {title:"Cookies", body:"<p>VALX does not use cookies. The local storage mentioned above only powers features you use yourself (saving the game and remembering the language), so there is no cookie banner.</p>"},
+      {title:"Privacy", body:"<p><strong>We do not collect personal data.</strong> There are no accounts, submitted forms, analytics or tracking. Game progress stays only in your browser's local storage. The site fonts are fetched from Google Fonts only if you accept in the cookie notice. Details, the legal basis and your rights under Brazil's LGPD are in the <strong>Privacy Policy</strong>, in the footer.</p>"},
+      {title:"Cookies", body:"<p>VALX uses no tracking or advertising cookies. On your first visit a notice lets you accept or decline Google Fonts, and you can change that choice under <strong>Cookie preferences</strong> in the footer.</p>"},
       {title:"Terms of use", body:"<p>VALX is provided free of charge, \"as is\", for fun and personal use. Results are simulated and involve luck: they are not predictions and must not be used for betting. Local saves may be lost if the browser clears site data. Do not copy the game for commercial use. These terms may change at any time. Brazilian law applies.</p>"},
       {title:"Accessibility", body:"<p>VALX follows good practices for color contrast, keyboard navigation and labels on buttons and fields. If anything gets in your way, let us know through the contact above.</p>"},
     ],
@@ -760,6 +642,71 @@ const I18N = {
       `},
     ],
     changelogSections:[
+      {title:"v 1.16 → v 1.17", body:`
+        <p><strong>Site owner and privacy</strong> — the footer and legal pages now name only Grupo Zart as responsible, with the e-mail projetozart@gmail.com. The Privacy and Cookies summaries in the rules now match the cookie notice. The Rebuild mode search now has a name for screen readers.</p>
+        <p><strong>Update Notes</strong> — the Portuguese notes were repeated in English and Spanish, and the English and Spanish notes were missing v 1.4 onward. Each language now shows its own notes.</p>
+      `},
+      {title:"v 1.15 → v 1.16", body:`
+        <p><strong>VALX, by Zart Jogos</strong> — VALX is now part of Grupo Zart: new crown logo, tab icon, midnight blue, dark blue and black colors, and a footer naming who runs the site. New Privacy Policy (LGPD), Terms of Use, Refund Policy and Cookies pages, with a cookie notice on your first visit (Accept/Decline; Google Fonts only loads if you accept). Better accessibility: "skip to content" link, visible focus, Esc to go back, screen reader announcements, ordered headings, AA contrast in every theme and pinch zoom enabled on phones.</p>
+      `},
+      {title:"v 1.14 → v 1.15", body:`
+        <p><strong>Auction mode</strong> — a new mode for you against 3 to 15 bots. Everyone starts with the same budget (R$ 50, 100 or 200); players and coaches are drawn one by one and the highest bid wins. Build a Duelist, Initiator, Controller, Sentinel, Flex and Coach while watching your budget, required reserve and max bid. You can pass, hide overalls and simulate the rest of the auction. Then comes a single round-robin league (Bo3) and playoffs for the top 4, with each team's power computed by the VALX engine.</p>
+      `},
+      {title:"v 1.13 → v 1.14", body:`
+        <p><strong>Privacy & terms</strong> — new screen in the home footer with privacy policy, cookies (VALX uses none), terms of use, Riot trademark notice and accessibility. Riot notice also on the home screen. Better contrast for secondary text, and the page language now follows your choice for screen readers.</p>
+      `},
+      {title:"v 1.12 → v 1.13", body:`
+        <p><strong>Rostermania 2027</strong> — vct.today moves applied: Raxcal, Jinboong and Ash to VARREL (new org, Japan), primmie to Paper Rex, iamgrq to EDward Gaming, Erv to Weibo Gaming and KROSTALY to Eternal Fire.</p>
+      `},
+      {title:"v 1.11 → v 1.12", body:`
+        <p><strong>More realistic transfers</strong> — players now prioritize teams in their own region/circuit or a neighboring circuit (NA↔LATAM North↔LATAM South↔Brazil, Europe↔Turkey). China, Korea, Japan and Southeast Asia now share one market. Nonsensical transfers almost never happen anymore.</p>
+      `},
+      {title:"v 1.10 → v 1.11", body:`
+        <p><strong>Brazilian coaches</strong> — 5 new Brazilian coaches (stkJ, vkzinn, eternal, zactatic and FLSH) join the market. No duplicates.</p>
+      `},
+      {title:"v 1.9 → v 1.10", body:`
+        <p><strong>More coaches</strong> — 36 new coaches (HC and AC) from several regions join the transfer market, and 6 nationalities were corrected. No duplicates.</p>
+      `},
+      {title:"v 1.8 → v 1.9", body:`
+        <p><strong>HC and AC coaches</strong> — every team now has priority to land at least one HC. In the transfer market, teams without an HC pick first and coaches who are ACs prioritize accepting an HC job. Partner teams pick first and get the best coaches, but an AC who gets an HC offer from a non-partner team accepts too, so every team has at least 1 HC. Whoever becomes an HC stops being an AC.</p>
+      `},
+      {title:"v 1.7 → v 1.8", body:`
+        <p><strong>More VLR data</strong> — Americas Ascension stats (2023–2025). 4 new players (delz1k, vaiZ, moobs and Klaus (AR)), 8 overalls adjusted and roles added for 11 players. No duplicates and no players who are coaches.</p>
+      `},
+      {title:"v 1.6 → v 1.7", body:`
+        <p><strong>Rebuild mode</strong> — new mode on the start screen: pick a VCT org, set a budget, decide who stays, goes and arrives, play the 2027 season and share the roster. Available in Portuguese, English and Spanish, with a language switch inside the mode.</p>
+        <p><strong>Continue career</strong> — Road to the Top now saves itself at the end of every season. The start screen shows a button to pick up where you left off.</p>
+        <p><strong>New start screen</strong> — database summary (players, organizations and coaches), "how it works" and a cleaner look.</p>
+        <p><strong>End of season</strong> — cards with season, team and regional and world titles, with the continue button always within reach.</p>
+        <p><strong>Language remembered</strong> — the game opens in the language you used last.</p>
+        <p><strong>Phone screen</strong> — less accidental zooming.</p>
+      `},
+      {title:"v 1.5 → v 1.6", body:`
+        <p><strong>EWC (Esports World Cup)</strong> — new event between Masters 2 and Cup 2: 16 teams, 4 slots per territory. Kickoff and Cup 1 champions get guaranteed spots; the rest come from a qualifier (3 slots if the same team won both). Counts as a world title.</p>
+        <p><strong>Titles</strong> — Open Qualifiers don't count as regional titles; the EWC counts as a world title.</p>
+      `},
+      {title:"v 1.4 → v 1.5", body:`
+        <p><strong>Classic</strong> — you can now pick any of the 32 partner teams (by territory). Your team takes the place of a team from the same territory, keeping 4 per territory.</p>
+        <p><strong>ENC live</strong> — all 95 nations are available in solo and Road to the Top. Picking a non-invited nation means playing the regional qualifier live, and the match header shows the qualifier (e.g. "South America Qualifier · Playoffs"). The group stage shows your group letter (A–H).</p>
+        <p><strong>Flags and rosters</strong> — hand-drawn flags for all new nations and real rosters for the 78 non-invited ones (no repeated players across nations). New players come in with overall between 80 and 86.</p>
+        <p><strong>Performance</strong> — starting a Classic campaign is much faster (from ~45s to under 1s).</p>
+        <p><strong>Champions</strong> — now the top 3 of each territory by points plus the territory's Cup 2 champion go. If the Cup 2 champion is already in the top 3, the slot goes to the 4th in points.</p>
+        <p><strong>Overalls by performance</strong> — the overall of 361 players was adjusted by up to 3 points based on their rating at VLR events from 2021 to 2027 (recent years weigh more, and players with few rounds move at most 1 point). IGLs never go down, and nobody falls below 80.</p>
+        <p><strong>New players</strong> — 744 VLR players who were not in the game yet were added, with roles from their agents and overall from their performance. New flags too: Bermuda, Croatia, Hungary, Israel, Romania, Slovenia, Slovakia and Kosovo.</p>
+        <p><strong>Player roles</strong> — players gained extra roles based on the agents they actually play (no role was removed) (VLR data from 2021 to 2027, with more weight on recent years).</p>
+        <p><strong>Transfer market</strong> — now respects each nationality's circuit: North America → LATAM North; South America → LATAM South and Brazil; Africa and Middle East/North Africa → Europe and Turkey/MENA; Europe → Europe; Southeast Asia, Oceania and Asia → Pacific; China → China. Players outside their circuit are more likely to move back home, and the market no longer swaps a right-circuit player for an outsider. There are also slightly more transfers per season, and offers for your player are a bit more frequent, from 0 to 5 per season (0 is rare).</p>
+        <p><strong>Offer preview</strong> — when you get an offer, you see how the team will look if you accept: the 5 starters by role (with you highlighted), head coach, assistant coach and team strength. When you accept, the team joins exactly like that, with no change of coach or roster.</p>
+        <p><strong>Titles</strong> — Masters, EWC, Champions and the ENC count as a world title; Kickoff, Cup 1 and Cup 2 count as a regional title (including the champion bonus for the roster and coach).</p>
+      `},
+      {title:"v 1.3 → v 1.4", body:`
+        <p><strong>VCT 2027</strong> — 32 partner teams across 4 territories (Americas, EMEA, Pacific and CN) plus non-partner teams, with hundreds of new players and staff in the pool. Incomplete rosters stay incomplete until the team announces, and the game signs players through the transfer market.</p>
+        <p><strong>ENC</strong> — the old World Cup now has 32 national teams: 17 invited (straight into groups) + 15 from regional qualifiers (NA 2, SA 2, Africa 2, MENA 2, Europe 3, SEA/Oceania 2, Asia 2), 8 groups of 4 and a 16-team playoff. No combined teams and no wildcards.</p>
+        <p><strong>Calendar</strong> — Open Qualifier, Kickoff, Masters 1, Cup 1, Masters 2, EWC, Cup 2 and a 16-team Champions, plus the ENC in ENC seasons. 12-team events: 8 partners plus 4 slots decided in the Open Qualifier among non-partner teams. The top 4 of each territory by points go to Champions.</p>
+        <p><strong>Assistant Coach</strong> — now has a real effect in the game, at half the strength of a Head Coach. The 6th player is kept as a reserve.</p>
+        <p><strong>Open Qualifiers by sub-region</strong> — when you create your player you pick NA, Brazil, LATAM North or LATAM South (Americas), Europe or Turkey & MENA (EMEA), Korea, Japan or Southeast Asia (Pacific). Each sub-region has its own Open Qualifier, which you play live with a non-partner team: each sub-region champion earns a slot, and the runners-up fight for the remaining slots in a last-chance bracket, completing the 12 teams of the Kickoff and Cups alongside the 8 partners.</p>
+        <p><strong>World mode</strong> — the 16 teams are now VCT 2027 partners (4 per territory). Regional also uses only the 8 partners of each territory.</p>
+        <p><strong>Rosters</strong> — teams that did not cover all 5 roles now adjust one player's role instead of losing 3 overall. yay was released to the market.</p>
+      `},
       {title:"v 1.2 → v 1.3", body:`
         <p><strong>KRU GC 2026 world champions</strong> — antG, none, ponix, micaela and tok1o are now World Champions, and HC bonzitt joins as a world champion coach. The new players are in the pool, and antG went up to 87 and gained IGL and monster aim.</p>
       `},
@@ -795,10 +742,10 @@ const I18N = {
     legalTitle:"Privacidad, términos y avisos",
     legalUpdated:"Actualizado el 24/11/2026",
     legalSections:[
-      {title:"Quién hace VALX", body:"<p>VALX es un proyecto de fan independiente, gratuito y sin fines de lucro. No vende nada, no muestra anuncios y no pide registro. Contacto: <a href=\"https://x.com/wasmorf1\" target=\"_blank\" rel=\"noopener noreferrer\">@wasmorf1 en X</a>.</p>"},
+      {title:"Quién hace VALX", body:"<p>VALX, de Zart Jogos, es un proyecto de fan del <strong>Grupo Zart</strong>: gratuito, sin fines de lucro y sin vínculo oficial con Riot Games. No vende nada, no muestra anuncios y no pide registro. Responsable: Grupo Zart · correo: <a href=\"mailto:projetozart@gmail.com\">projetozart@gmail.com</a>.</p>"},
       {title:"Marcas y nombres reales", body:"<p>VALX fue creado bajo la política \"Legal Jibber Jabber\" de Riot Games, usando recursos propiedad de Riot Games. Riot Games no respalda ni patrocina este proyecto. VALORANT y VCT son marcas de Riot Games.</p><p>Los nombres de jugadores, entrenadores y organizaciones profesionales aparecen como homenaje en un juego de simulación. VALX no tiene vínculo con ellos. Atributos, overalls y resultados son estimaciones ficticias, no estadísticas oficiales. Si eres uno de ellos y quieres ser eliminado o corregido, escribe al contacto de arriba.</p>"},
-      {title:"Privacidad", body:"<p><strong>No recopilamos datos personales.</strong> No hay cuentas, formularios enviados, analítica ni rastreo.</p><p>Lo que haces en el juego (idioma elegido, carrera guardada, historial de campañas, borradores del modo Reconstrucción y el nombre que le das a tu jugador) se guarda <strong>solo en el almacenamiento local de tu navegador</strong>, en este dispositivo. Nunca se nos envía. Para borrarlo, limpia los datos del sitio en la configuración del navegador.</p><p><strong>Servicios de terceros:</strong> las fuentes del sitio se cargan desde Google Fonts, así que tu navegador se conecta a los servidores de Google, que reciben datos técnicos como tu IP (consulta la <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\">política de privacidad de Google</a>). El botón de compartir abre X solo cuando lo tocas, y lo que se publique allí lo decides tú. El servicio de alojamiento del sitio puede registrar datos técnicos de acceso por seguridad.</p><p>Tienes los derechos que dan las leyes de protección de datos, como la LGPD de Brasil. Como no guardamos datos tuyos en un servidor, no hay nada nuestro que consultar o borrar; dudas, al contacto de arriba.</p>"},
-      {title:"Cookies", body:"<p>VALX no usa cookies. El almacenamiento local mencionado arriba solo sirve para funciones que tú usas (guardar la partida y recordar el idioma), por eso no hay banner de cookies.</p>"},
+      {title:"Privacidad", body:"<p><strong>No recopilamos datos personales.</strong> No hay cuentas, formularios enviados, analítica ni rastreo. El progreso del juego queda solo en el almacenamiento local de tu navegador. Las fuentes del sitio solo se buscan en Google Fonts si aceptas en el aviso de cookies. Los detalles, la base legal y tus derechos según la LGPD de Brasil están en la <strong>Política de Privacidad</strong>, en el pie de página.</p>"},
+      {title:"Cookies", body:"<p>VALX no usa cookies de rastreo ni de publicidad. En la primera visita aparece un aviso para aceptar o rechazar Google Fonts, y puedes cambiar la elección en <strong>Preferencias de cookies</strong>, en el pie de página.</p>"},
       {title:"Términos de uso", body:"<p>VALX se ofrece gratis, \"tal cual\", para diversión y uso personal. Los resultados son simulados e involucran suerte: no son predicciones y no deben usarse para apuestas. Las partidas guardadas pueden perderse si el navegador borra los datos del sitio. No copies el juego para uso comercial. Estos términos pueden cambiar en cualquier momento. Rige la ley brasileña.</p>"},
       {title:"Accesibilidad", body:"<p>VALX sigue buenas prácticas de contraste de color, navegación por teclado y etiquetas en botones y campos. Si algo te dificulta el uso, avísanos por el contacto de arriba.</p>"},
     ],
@@ -1060,6 +1007,71 @@ const I18N = {
       `},
     ],
     changelogSections:[
+      {title:"v 1.16 → v 1.17", body:`
+        <p><strong>Responsable y privacidad</strong> — el pie de página y las páginas legales ahora muestran solo al Grupo Zart como responsable, con el correo projetozart@gmail.com. Los resúmenes de Privacidad y Cookies en las reglas ahora coinciden con el aviso de cookies. La búsqueda del modo Reconstrucción ahora tiene nombre para lectores de pantalla.</p>
+        <p><strong>Notas de Actualización</strong> — en portugués las notas aparecían repetidas en inglés y español, y en inglés y español faltaban las notas de la v 1.4 en adelante. Ahora cada idioma muestra sus propias notas.</p>
+      `},
+      {title:"v 1.15 → v 1.16", body:`
+        <p><strong>VALX, de Zart Jogos</strong> — VALX ahora es parte del grupo Zart: nuevo logo con la corona, ícono de pestaña, colores azul medianoche, azul oscuro y negro, y pie de página con el responsable. Nuevas páginas de Política de Privacidad (LGPD), Términos de Uso, Política de Reembolso y Cookies, con aviso de cookies en la primera visita (Aceptar/Rechazar; Google Fonts solo se carga si aceptas). Más accesibilidad: enlace "saltar al contenido", foco visible, Esc para volver, avisos para lectores de pantalla, títulos en orden, contraste AA en todos los temas y zoom con dos dedos habilitado en el móvil.</p>
+      `},
+      {title:"v 1.14 → v 1.15", body:`
+        <p><strong>Modo Subasta</strong> — nuevo modo para ti contra 3 a 15 bots. Todos empiezan con el mismo saldo (R$ 50, 100 o 200); jugadores y entrenadores se sortean uno a uno y gana la puja más alta. Arma Duelista, Iniciador, Controlador, Centinela, Flex y Entrenador, atento al saldo, la reserva obligatoria y la puja máxima. Puedes pasar, ocultar el overall y simular el resto de la subasta. Luego viene una liga a una vuelta (al mejor de 3) y playoffs con los 4 mejores, con la fuerza de cada equipo calculada por el motor de VALX.</p>
+      `},
+      {title:"v 1.13 → v 1.14", body:`
+        <p><strong>Privacidad y términos</strong> — nueva pantalla en el pie de la pantalla inicial con política de privacidad, cookies (VALX no usa), términos de uso, aviso de marcas de Riot y accesibilidad. Aviso de Riot también en la pantalla inicial. Mejor contraste en textos secundarios y el idioma de la página sigue tu elección para lectores de pantalla.</p>
+      `},
+      {title:"v 1.12 → v 1.13", body:`
+        <p><strong>Rostermania 2027</strong> — movimientos de vct.today aplicados: Raxcal, Jinboong y Ash a VARREL (org nueva, Japón), primmie a Paper Rex, iamgrq a EDward Gaming, Erv a Weibo Gaming y KROSTALY a Eternal Fire.</p>
+      `},
+      {title:"v 1.11 → v 1.12", body:`
+        <p><strong>Fichajes más realistas</strong> — los jugadores priorizan equipos de su región/circuito o de un circuito vecino (NA↔LATAM Norte↔LATAM Sur↔Brasil, Europa↔Turquía). China, Corea, Japón y el Sudeste Asiático ahora comparten un mismo mercado. Los fichajes sin sentido casi no ocurren.</p>
+      `},
+      {title:"v 1.10 → v 1.11", body:`
+        <p><strong>Entrenadores de Brasil</strong> — 5 entrenadores brasileños nuevos (stkJ, vkzinn, eternal, zactatic y FLSH) entran al mercado. Sin duplicados.</p>
+      `},
+      {title:"v 1.9 → v 1.10", body:`
+        <p><strong>Más entrenadores</strong> — 36 entrenadores nuevos (HC y AC) de varias regiones entran al mercado de fichajes y se corrigieron 6 nacionalidades. Sin duplicados.</p>
+      `},
+      {title:"v 1.8 → v 1.9", body:`
+        <p><strong>Entrenadores HC y AC</strong> — todo equipo tiene ahora prioridad para conseguir al menos un HC. En el mercado de fichajes, los equipos sin HC eligen primero y los entrenadores que son AC priorizan aceptar ser HC. Los equipos socios eligen primero y se quedan con los mejores entrenadores, pero un AC que reciba una oferta de HC de un equipo no socio también acepta, para que todo equipo tenga al menos 1 HC. Quien pasa a HC deja de ser AC.</p>
+      `},
+      {title:"v 1.7 → v 1.8", body:`
+        <p><strong>Más datos de VLR</strong> — stats del Americas Ascension (2023–2025). 4 jugadores nuevos (delz1k, vaiZ, moobs y Klaus (AR)), 8 overalls ajustados y funciones añadidas para 11 jugadores. Sin duplicados y sin jugadores que sean entrenadores.</p>
+      `},
+      {title:"v 1.6 → v 1.7", body:`
+        <p><strong>Modo Reconstrucción</strong> — nuevo modo en la pantalla de inicio: elige una org del VCT, define el presupuesto, decide quién se queda, sale y llega, juega la temporada 2027 y comparte el plantel. Disponible en portugués, inglés y español, con cambio de idioma dentro del modo.</p>
+        <p><strong>Continuar carrera</strong> — Rumbo a la Cima se guarda solo al final de cada temporada. En la pantalla de inicio aparece el botón para seguir donde lo dejaste.</p>
+        <p><strong>Inicio renovado</strong> — resumen de la base (jugadores, organizaciones y entrenadores), "cómo funciona" y un aspecto más limpio.</p>
+        <p><strong>Fin de temporada</strong> — tarjetas con temporada, equipo y títulos regionales y mundiales, y botón de continuar siempre a mano.</p>
+        <p><strong>Idioma recordado</strong> — el juego abre en el último idioma que usaste.</p>
+        <p><strong>Pantalla del celular</strong> — menos zoom accidental.</p>
+      `},
+      {title:"v 1.5 → v 1.6", body:`
+        <p><strong>EWC (Esports World Cup)</strong> — nuevo torneo entre el Masters 2 y la Cup 2: 16 equipos, 4 cupos por territorio. Los campeones del Kickoff y la Cup 1 tienen cupo asegurado; el resto sale de una clasificatoria (3 cupos si el mismo equipo ganó ambos). Cuenta como título mundial.</p>
+        <p><strong>Títulos</strong> — los Open Qualifiers no cuentan como título regional; el EWC cuenta como título mundial.</p>
+      `},
+      {title:"v 1.4 → v 1.5", body:`
+        <p><strong>Clásico</strong> — ahora podés elegir cualquiera de los 32 equipos socios (por territorio). Tu equipo ocupa el lugar de uno del mismo territorio, manteniendo 4 por territorio.</p>
+        <p><strong>ENC en vivo</strong> — las 95 naciones están disponibles en solo y Rumbo a la Cima. Quien elige una nación sin invitación juega el clasificatorio regional en vivo, y el encabezado de las partidas muestra el clasificatorio (ej.: "Clasificatorio Sudamérica · Playoffs"). La fase de grupos muestra la letra de tu grupo (A–H).</p>
+        <p><strong>Banderas y planteles</strong> — banderas dibujadas para todas las naciones nuevas y planteles reales para las 78 no invitadas (sin jugadores repetidos entre naciones). Los jugadores nuevos entran con overall entre 80 y 86.</p>
+        <p><strong>Rendimiento</strong> — iniciar una campaña en Clásico es mucho más rápido (de ~45s a menos de 1s).</p>
+        <p><strong>Champions</strong> — ahora van los 3 mejores de cada territorio por puntos más el campeón de la Cup 2 del territorio. Si el campeón de la Cup 2 ya está entre los 3 mejores, el cupo pasa al 4º en puntos.</p>
+        <p><strong>Overalls por rendimiento</strong> — el overall de 361 jugadores se ajustó hasta 3 puntos según su rating en los eventos de VLR de 2021 a 2027 (los años recientes pesan más, y quien jugó poco cambia como máximo 1 punto). Los IGL nunca bajan, y nadie queda por debajo de 80.</p>
+        <p><strong>Jugadores nuevos</strong> — se agregaron 744 jugadores de VLR que aún no estaban en el juego, con función según sus agentes y overall según su rendimiento. También hay banderas nuevas: Bermudas, Croacia, Hungría, Israel, Rumania, Eslovenia, Eslovaquia y Kosovo.</p>
+        <p><strong>Funciones de los jugadores</strong> — jugadores ganaron funciones extra según los agentes que realmente juegan (no se quitó ninguna función) (datos de VLR de 2021 a 2027, con más peso en los años recientes).</p>
+        <p><strong>Mercado de transferencias</strong> — ahora respeta el circuito de cada nacionalidad: América del Norte → LATAM Norte; América del Sur → LATAM Sur y Brasil; África y Medio Oriente/Norte de África → Europa y Turquía/MENA; Europa → Europa; Sudeste Asiático, Oceanía y Asia → Pacífico; China → China. Los jugadores fuera de su circuito tienen más chance de volver a casa, y el mercado ya no cambia a un jugador del circuito correcto por alguien de afuera. También hay un poco más de transferencias por temporada, y las ofertas para tu jugador son un poco más frecuentes, de 0 a 5 por temporada (0 es raro).</p>
+        <p><strong>Vista previa de la oferta</strong> — al recibir una oferta, ves cómo queda el equipo si aceptas: los 5 titulares por función (contigo destacado), entrenador principal, auxiliar y la fuerza del equipo. Al aceptar, el equipo queda exactamente así, sin cambiar de entrenador ni de plantel.</p>
+        <p><strong>Títulos</strong> — Masters, EWC, Champions y la ENC cuentan como título mundial; Kickoff, Cup 1 y Cup 2 cuentan como título regional (incluido el bono de campeón del plantel y del entrenador).</p>
+      `},
+      {title:"v 1.3 → v 1.4", body:`
+        <p><strong>VCT 2027</strong> — 32 equipos socios en 4 territorios (Américas, EMEA, Pacific y CN) más los equipos no socios, con cientos de jugadores y staff nuevos en la base. Los planteles incompletos siguen incompletos hasta que el equipo los anuncie, y el juego ficha a través del mercado de transferencias.</p>
+        <p><strong>ENC</strong> — el antiguo Mundial ahora tiene 32 selecciones: 17 invitadas (directo a grupos) + 15 de clasificatorios regionales (NA 2, SA 2, África 2, MENA 2, Europa 3, Sudeste Asiático/Oceanía 2, Asia 2), 8 grupos de 4 y playoffs de 16. Sin selecciones combinadas y sin wildcards.</p>
+        <p><strong>Calendario</strong> — Open Qualifier, Kickoff, Masters 1, Cup 1, Masters 2, EWC, Cup 2 y Champions con 16 equipos, más la ENC en las temporadas de Mundial. Eventos de 12 equipos: 8 socios más 4 cupos definidos en el Open Qualifier entre los no socios. Los 4 mejores de cada territorio por puntos van al Champions.</p>
+        <p><strong>Assistant Coach</strong> — ahora tiene efecto real en el juego, con la mitad de la fuerza de un Head Coach. El 6º jugador queda como reserva.</p>
+        <p><strong>Open Qualifiers por subregión</strong> — al crear tu jugador elegís NA, Brasil, LATAM Norte o LATAM Sur (Américas), Europa o Turquía y MENA (EMEA), Corea, Japón o Sudeste Asiático (Pacific). Cada subregión tiene su Open Qualifier, que jugás en vivo con un equipo no socio: el campeón de cada subregión asegura un cupo, y los subcampeones disputan los cupos restantes en una llave de última chance, completando los 12 del Kickoff y las Cups junto con los 8 socios.</p>
+        <p><strong>Mundial</strong> — los 16 equipos ahora son socios del VCT 2027 (4 por territorio). El Regional también usa solo los 8 socios de cada territorio.</p>
+        <p><strong>Planteles</strong> — los equipos que no cubrían las 5 funciones ahora ajustan la función de un jugador en vez de perder 3 de overall. yay fue liberado al mercado.</p>
+      `},
       {title:"v 1.2 → v 1.3", body:`
         <p><strong>KRU GC campeona mundial 2026</strong> — antG, none, ponix, micaela y tok1o ahora son Campeonas Mundiales, y el HC bonzitt entra como entrenador campeón mundial. Los jugadores nuevos están en la base, y antG subió a 87 y ganó IGL y mira monstruosa.</p>
       `},

@@ -4545,7 +4545,7 @@ function marketHTML(){
     <div class="sec-head"><h1 class="hero" style="font-size:22px;margin:0;">${isStaff?"Mercado de técnicos":"Mercado"}</h1>
       <div class="mono"><span class="muted">SALDO</span> <b class="${L.balance<0?"red":"gold"}">${money(L.balance)}</b></div></div>
     ${m.target!=null?`<p class="small-note">Procurando: <b>${ROLE_PT[SLOT_ORDER[m.target]]}</b>${plan.slots[m.target]?` para o lugar de ${esc(plan.slots[m.target])}`:""}</p>`:""}
-    <input class="search" id="mk-search" type="search" placeholder="${isStaff?"Buscar técnico…":"Buscar jogador ou time…"}" value="${esc(m.q||"")}" autocomplete="off">
+    <input class="search" id="mk-search" type="search" placeholder="${isStaff?"Buscar técnico…":"Buscar jogador ou time…"}" aria-label="${isStaff?"Buscar técnico…":"Buscar jogador ou time…"}" value="${esc(m.q||"")}" autocomplete="off">
     ${isStaff?"":`<div class="chips">${roleChips.map(([k,l])=>`<button class="chip ${(m.target!=null?SLOT_ORDER[m.target]===k:m.role===k)?"on":""}" data-act="mkRole" data-v="${k}">${l}</button>`).join("")}</div>`}
     <div class="chips">${regChips.map(([k,l])=>`<button class="chip ${m.reg===k?"on":""}" data-act="mkReg" data-v="${k}">${l}</button>`).join("")}</div>
     <div class="chips">
