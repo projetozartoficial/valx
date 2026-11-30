@@ -17,7 +17,7 @@
 
   <!-- Google Fonts só é carregado depois do aceite no aviso de cookies (js/ui/legal.js). -->
 
-  <link rel="stylesheet" href="css/style.css?v=1.19">
+  <link rel="stylesheet" href="css/style.css?v=1.20">
 </head>
 <body>
   <a class="skip-link" id="skip-link" href="#app">Pular para o conteúdo</a>
@@ -34,7 +34,7 @@
       <button type="button" class="ft-link" data-legal="refund">Política de Reembolso</button>
       <button type="button" class="ft-link" data-legal="cookies">Cookies</button>
       <button type="button" class="ft-link" id="cookie-prefs-btn">Preferências de cookies</button>
-      <button class="version-badge" id="version-badge-btn" type="button">v 1.19</button>
+      <button class="version-badge" id="version-badge-btn" type="button">v 1.20</button>
     </nav>
     <p class="ft-resp" id="ft-resp">Responsável: Grupo Zart · e-mail: projetozart@gmail.com</p>
   </footer>
@@ -42,38 +42,59 @@
   <noscript>O VALX precisa de JavaScript ativado para funcionar.</noscript>
 
   <!-- A ordem importa: dados → regras do jogo → Ascensão → textos → telas → início. -->
-  <script src="js/data/players.js?v=1.19" defer></script>
-  <script src="js/data/orgs.js?v=1.19" defer></script>
-  <script src="js/data/rosters.js?v=1.19" defer></script>
-  <script src="js/ascensao/roster-builders.js?v=1.19" defer></script>
-  <script src="js/data/staff.js?v=1.19" defer></script>
-  <script src="js/data/player-info.js?v=1.19" defer></script>
-  <script src="js/game/chemistry.js?v=1.19" defer></script>
-  <script src="js/ui/flags.js?v=1.19" defer></script>
-  <script src="js/game/composition.js?v=1.19" defer></script>
-  <script src="js/game/formats.js?v=1.19" defer></script>
-  <script src="js/i18n/translations.js?v=1.19" defer></script>
-  <script src="js/game/state.js?v=1.19" defer></script>
-  <script src="js/game/engine.js?v=1.19" defer></script>
-  <script src="js/game/regional-standings.js?v=1.19" defer></script>
-  <script src="js/ascensao/qualifiers.js?v=1.19" defer></script>
-  <script src="js/ascensao/regional-stage.js?v=1.19" defer></script>
-  <script src="js/game/regional-mode.js?v=1.19" defer></script>
-  <script src="js/game/bracket.js?v=1.19" defer></script>
-  <script src="js/ui/render-core.js?v=1.19" defer></script>
-  <script src="js/ui/screens-main.js?v=1.19" defer></script>
-  <script src="js/ui/screens-select.js?v=1.19" defer></script>
-  <script src="js/ui/screens-ascensao.js?v=1.19" defer></script>
-  <script src="js/ui/screens-draft-match.js?v=1.19" defer></script>
-  <script src="js/ui/handlers.js?v=1.19" defer></script>
-  <script src="js/game/match-flow.js?v=1.19" defer></script>
-  <script src="js/ascensao/stage-flow.js?v=1.19" defer></script>
-  <script src="js/ascensao/season.js?v=1.19" defer></script>
-  <script src="js/game/persistence-share.js?v=1.19" defer></script>
-  <script src="js/game/reconstrucao-embed.js?v=1.19" defer></script>
-  <script src="js/game/leilao.js?v=1.19" defer></script>
-  <script src="js/ui/legal.js?v=1.19" defer></script>
-  <script src="js/game/match-stats.js?v=1.19" defer></script>
-  <script src="js/main.js?v=1.19" defer></script>
+  <script>
+    // Mostra na tela qualquer erro de JavaScript, pra dar pra mandar print quando algo travar.
+    (function(){
+      function show(msg){
+        try{
+          var box = document.getElementById("valx-error-box");
+          if(!box){
+            box = document.createElement("div"); box.id = "valx-error-box"; box.setAttribute("role","alert");
+            box.style.cssText = "position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#2a0b12;color:#ffd7dd;border:1px solid #ff6b81;border-radius:8px;padding:10px 12px;font:13px/1.4 ui-monospace,monospace;white-space:pre-wrap;max-height:40vh;overflow:auto";
+            document.body.appendChild(box);
+          }
+          box.textContent = "Erro no jogo (tire um print e mande):\n" + msg;
+        }catch(e){}
+      }
+      window.addEventListener("error", function(ev){
+        var e = ev.error, where = (ev.filename||"").split("/").pop() + ":" + ev.lineno;
+        show((e && e.stack) ? String(e.stack).split("\n").slice(0,4).join("\n") : (ev.message + " @ " + where));
+      });
+      window.addEventListener("unhandledrejection", function(ev){ show("Promise: " + (ev.reason && (ev.reason.stack||ev.reason.message) || ev.reason)); });
+    })();
+  </script>
+  <script src="js/data/players.js?v=1.20" defer></script>
+  <script src="js/data/orgs.js?v=1.20" defer></script>
+  <script src="js/data/rosters.js?v=1.20" defer></script>
+  <script src="js/ascensao/roster-builders.js?v=1.20" defer></script>
+  <script src="js/data/staff.js?v=1.20" defer></script>
+  <script src="js/data/player-info.js?v=1.20" defer></script>
+  <script src="js/game/chemistry.js?v=1.20" defer></script>
+  <script src="js/ui/flags.js?v=1.20" defer></script>
+  <script src="js/game/composition.js?v=1.20" defer></script>
+  <script src="js/game/formats.js?v=1.20" defer></script>
+  <script src="js/i18n/translations.js?v=1.20" defer></script>
+  <script src="js/game/state.js?v=1.20" defer></script>
+  <script src="js/game/engine.js?v=1.20" defer></script>
+  <script src="js/game/regional-standings.js?v=1.20" defer></script>
+  <script src="js/ascensao/qualifiers.js?v=1.20" defer></script>
+  <script src="js/ascensao/regional-stage.js?v=1.20" defer></script>
+  <script src="js/game/regional-mode.js?v=1.20" defer></script>
+  <script src="js/game/bracket.js?v=1.20" defer></script>
+  <script src="js/ui/render-core.js?v=1.20" defer></script>
+  <script src="js/ui/screens-main.js?v=1.20" defer></script>
+  <script src="js/ui/screens-select.js?v=1.20" defer></script>
+  <script src="js/ui/screens-ascensao.js?v=1.20" defer></script>
+  <script src="js/ui/screens-draft-match.js?v=1.20" defer></script>
+  <script src="js/ui/handlers.js?v=1.20" defer></script>
+  <script src="js/game/match-flow.js?v=1.20" defer></script>
+  <script src="js/ascensao/stage-flow.js?v=1.20" defer></script>
+  <script src="js/ascensao/season.js?v=1.20" defer></script>
+  <script src="js/game/persistence-share.js?v=1.20" defer></script>
+  <script src="js/game/reconstrucao-embed.js?v=1.20" defer></script>
+  <script src="js/game/leilao.js?v=1.20" defer></script>
+  <script src="js/ui/legal.js?v=1.20" defer></script>
+  <script src="js/game/match-stats.js?v=1.20" defer></script>
+  <script src="js/main.js?v=1.20" defer></script>
 </body>
 </html>

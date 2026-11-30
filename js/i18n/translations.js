@@ -277,6 +277,9 @@ const I18N = {
       `},
     ],
     changelogSections:[
+      {title:"v 1.19 → v 1.20", body:`
+        <p><strong>Aviso de erro na tela</strong> — se algo der errado no jogo, aparece uma caixa vermelha embaixo com o erro, pra dar pra mandar um print.</p>
+      `},
       {title:"v 1.18 → v 1.19", body:`
         <p><strong>Last Chance Qualifier das Américas</strong> — os 3 times jogam todos contra todos uma vez (MD3), e quem termina em 1º fica com a vaga no Kickoff.</p>
         <p><strong>Jogo travando depois de atualização</strong> — o site agora carrega os arquivos com o número da versão, pra o navegador não misturar arquivos novos com antigos guardados em cache. Isso podia travar o botão "Começar Temporada".</p>
@@ -654,6 +657,9 @@ const I18N = {
       `},
     ],
     changelogSections:[
+      {title:"v 1.19 → v 1.20", body:`
+        <p><strong>On-screen error notice</strong> — if something goes wrong in the game, a red box shows the error at the bottom so you can send a screenshot.</p>
+      `},
       {title:"v 1.18 → v 1.19", body:`
         <p><strong>Americas Last Chance Qualifier</strong> — the 3 teams play each other once (Bo3), and first place takes the Kickoff slot.</p>
         <p><strong>Game freezing after an update</strong> — the site now loads its files with the version number, so the browser doesn't mix new files with old cached ones. That could freeze the "Start Season" button.</p>
@@ -1031,6 +1037,9 @@ const I18N = {
       `},
     ],
     changelogSections:[
+      {title:"v 1.19 → v 1.20", body:`
+        <p><strong>Aviso de error en pantalla</strong> — si algo falla en el juego, aparece una caja roja abajo con el error, para poder mandar una captura.</p>
+      `},
       {title:"v 1.18 → v 1.19", body:`
         <p><strong>Last Chance Qualifier de las Américas</strong> — los 3 equipos juegan todos contra todos una vez (MD3), y el 1º se queda con el cupo en el Kickoff.</p>
         <p><strong>Juego trabado después de una actualización</strong> — el sitio ahora carga sus archivos con el número de versión, para que el navegador no mezcle archivos nuevos con viejos guardados en caché. Eso podía trabar el botón "Comenzar Temporada".</p>
