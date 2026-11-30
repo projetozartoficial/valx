@@ -305,6 +305,15 @@ const POOL = [
   {name:"NoMan", roles:["flex", "duelist", "sentinel"], overall:84, tags:["clutch","utility","lurker","entry"]},
   {name:"moose", roles:["controller","sentinel"], overall:84, tags:["clutch","utility","lurker"]},
   // ===== VCT 2027 (estimados) =====
+  // NA Qualifier Playoffs (Kickoff 2027) — novos de YFP, QoR e counterfeit (função e overall estimados)
+  {name:"flyuh", roles:["flex", "initiator"], overall:81, tags:["utility"]},
+  {name:"Notexxd", roles:["flex", "duelist"], overall:81, tags:["entry"]},
+  {name:"toozy", roles:["flex", "controller"], overall:80, tags:["utility"]},
+  {name:"dynamic", roles:["flex", "initiator"], overall:80, tags:["utility"]},
+  {name:"vanitas", roles:["flex", "duelist"], overall:80, tags:["entry"]},
+  {name:"calamity", roles:["flex", "sentinel"], overall:80, tags:["lurker"]},
+  {name:"yearn", roles:["flex", "controller"], overall:79, tags:["utility"]},
+  {name:"cuz", roles:["flex", "duelist"], overall:79, tags:["entry"]},
   // vct.today, 30/11/2026 — novos nos elencos 2027 (overall estimado)
   {name:"autumn", roles:["duelist", "flex"], overall:87, tags:["entry"]},
   {name:"ara", roles:["duelist"], overall:85, tags:["entry"]},
@@ -438,7 +447,7 @@ const POOL = [
   {name:"SUTHER", roles:["duelist", "initiator", "controller", "flex"], overall:85, tags:["entry"]},
   {name:"Dark3st", roles:["flex"], overall:83, tags:["clutch"]},
   {name:"Zamal", roles:["duelist"], overall:83, tags:["entry"]},
-  {name:"Zoestool", roles:["initiator"], overall:82, tags:["utility"]},
+  {name:"Zoestol", roles:["initiator"], overall:82, tags:["utility"]},
   {name:"om3y", roles:["controller"], overall:84, tags:["utility"]},
   {name:"ghoul33", roles:["duelist", "controller"], overall:85, tags:["entry"]},
   {name:"rich", roles:["controller", "initiator"], overall:84, tags:["utility"]},

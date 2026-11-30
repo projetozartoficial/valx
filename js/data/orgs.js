@@ -38,7 +38,7 @@ const TEAM_REGIONS = {
 };
 // Times não parceiros (Challengers/Game Changers): entram no Kickoff/Cups via qualifier.
 const TERRITORY_CHALLENGERS = {
-  "AMERICAS": ["Shopify Rebellion", "Cloud9", "ENVY", "Shopify Rebellion Gold", "FlyQuest", "Masterclass", "Arashi", "2GAME Esports", "PxS' team", "Winthrop University", "9z", "Untamable Beasts", "Team Solid", "Yellow Dragon Gaming", "Evictix", "OAFS", "Wildcard", "EL LEGADO", "counterfeit", "TIME DO B3M", "SÓ TEM VELHO", "Rejects", "BRASIL2002", "NXG", "X-MEN", "0 intelecto", "ARRANCA DREAMS", "Mafiosos", "Master Bank", "505", "Old School Krew", "Squirtle Rangers", "STREAMER ARENA", "ARG.MIX", "fracasados ny", "MALAJUNTA", "TRAMITE"],
+  "AMERICAS": ["Shopify Rebellion", "Cloud9", "ENVY", "Shopify Rebellion Gold", "FlyQuest", "Masterclass", "Arashi", "2GAME Esports", "PxS' team", "Winthrop University", "9z", "Untamable Beasts", "Team Solid", "Yellow Dragon Gaming", "Evictix", "OAFS", "Wildcard", "YFP", "QoR", "EL LEGADO", "counterfeit", "TIME DO B3M", "SÓ TEM VELHO", "Rejects", "BRASIL2002", "NXG", "X-MEN", "0 intelecto", "ARRANCA DREAMS", "Mafiosos", "Master Bank", "505", "Old School Krew", "Squirtle Rangers", "STREAMER ARENA", "ARG.MIX", "fracasados ny", "MALAJUNTA", "TRAMITE"],
   "EMEA": ["R8 Esports", "Barça eSports", "Mandatory", "Team Stallions", "Beşiktaş Esports", "UCAM Esports", "Aurora Gaming", "F9 EICAR", "NAVI Junior", "WIP Esports", "Joblife", "NKVT", "Eternal Fire", "Galatasaray Esports", "Eintracht Frankfurt", "Misa Esports", "Trigon Titans"],
   "PACIFIC": ["VARREL", "Murash Gaming", "Alter Ego × Kertanegara", "BOOM Esports", "QT DIG", "Nongshim RedForce"],
   "CN": ["UR", "Havoc Yonder Gaming", "Any Questions Gaming", "LGD Gaming", "TEC", "KeepBest Gaming", "VLG", "XJG", "Young Gaming"],
@@ -58,7 +58,7 @@ const ORG_SUB = {};
 (function(){
   const m = {
     BR:["LOUD","MIBR","Team Solid","TIME DO B3M","SÓ TEM VELHO","BRASIL2002","0 intelecto","ARRANCA DREAMS","Mafiosos","Master Bank"],
-    NA:["Sentinels","100 Thieves","G2 Esports","NRG","Shopify Rebellion","Cloud9","ENVY","Shopify Rebellion Gold","FlyQuest","Masterclass","2GAME Esports","Winthrop University","Untamable Beasts","Evictix","OAFS","Wildcard","PxS' team","Yellow Dragon Gaming","counterfeit","Rejects","NXG","X-MEN"],
+    NA:["Sentinels","100 Thieves","G2 Esports","NRG","Shopify Rebellion","Cloud9","ENVY","Shopify Rebellion Gold","FlyQuest","Masterclass","2GAME Esports","Winthrop University","Untamable Beasts","Evictix","OAFS","Wildcard","YFP","QoR","PxS' team","Yellow Dragon Gaming","counterfeit","Rejects","NXG","X-MEN"],
     LATAM_N:["505","Old School Krew","Squirtle Rangers","STREAMER ARENA"],
     LATAM_S:["KRÜ Visa","Leviatán Esports","9z","Arashi","EL LEGADO","ARG.MIX","fracasados ny","MALAJUNTA","TRAMITE"],
     EU:["Team Vitality","FNATIC","Team Liquid","Team Heretics","Karmine Corp","Gentle Mates","Barça eSports","Mandatory","UCAM Esports","F9 EICAR","NAVI Junior","WIP Esports","Joblife","NKVT","Eintracht Frankfurt"],

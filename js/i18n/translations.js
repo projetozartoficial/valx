@@ -278,6 +278,7 @@ const I18N = {
     ],
     changelogSections:[
       {title:"v 1.17 → v 1.18", body:`
+        <p><strong>NA Qualifier do Kickoff 2027</strong> — entram os times YFP (flyuh, moose, toozy, Jerrwin, Notexxd) e QoR (dynamic, vanitas, yearn, calamity, ExpMoe). O counterfeit ganha o cuz, e o Zoestool passa a se chamar Zoestol.</p>
         <p><strong>Elencos 2027</strong> — times atualizados com as contratações de 30/11/2026: NRG com zekken, MIBR com Mazino, RRQ com xavi8k e autumn, ZETA com KEN, yatsuka, eKo, Absol e SyouTa (técnico Astell), FULL SENSE com ara, EDG com yosemite, Gen.G com Ray, BBL com Rosé, TYLOO com Sharks, e novas formações de BLG, JDG, AG, Trace e XLG. Novos no banco: autumn, ara, Rosé, yosemite, eKo, Absol e SyouTa.</p>
       `},
       {title:"v 1.16 → v 1.17", body:`
@@ -646,6 +647,7 @@ const I18N = {
     ],
     changelogSections:[
       {title:"v 1.17 → v 1.18", body:`
+        <p><strong>2027 Kickoff NA Qualifier</strong> — YFP (flyuh, moose, toozy, Jerrwin, Notexxd) and QoR (dynamic, vanitas, yearn, calamity, ExpMoe) join the game. counterfeit adds cuz, and Zoestool is now spelled Zoestol.</p>
         <p><strong>2027 rosters</strong> — teams updated with the Nov 30, 2026 signings: NRG with zekken, MIBR with Mazino, RRQ with xavi8k and autumn, ZETA with KEN, yatsuka, eKo, Absol and SyouTa (coach Astell), FULL SENSE with ara, EDG with yosemite, Gen.G with Ray, BBL with Rosé, TYLOO with Sharks, plus new lineups for BLG, JDG, AG, Trace and XLG. New in the database: autumn, ara, Rosé, yosemite, eKo, Absol and SyouTa.</p>
       `},
       {title:"v 1.16 → v 1.17", body:`
@@ -1014,6 +1016,7 @@ const I18N = {
     ],
     changelogSections:[
       {title:"v 1.17 → v 1.18", body:`
+        <p><strong>NA Qualifier del Kickoff 2027</strong> — entran YFP (flyuh, moose, toozy, Jerrwin, Notexxd) y QoR (dynamic, vanitas, yearn, calamity, ExpMoe). counterfeit suma a cuz, y Zoestool pasa a llamarse Zoestol.</p>
         <p><strong>Plantillas 2027</strong> — equipos actualizados con los fichajes del 30/11/2026: NRG con zekken, MIBR con Mazino, RRQ con xavi8k y autumn, ZETA con KEN, yatsuka, eKo, Absol y SyouTa (entrenador Astell), FULL SENSE con ara, EDG con yosemite, Gen.G con Ray, BBL con Rosé, TYLOO con Sharks, y nuevas alineaciones de BLG, JDG, AG, Trace y XLG. Nuevos en la base: autumn, ara, Rosé, yosemite, eKo, Absol y SyouTa.</p>
       `},
       {title:"v 1.16 → v 1.17", body:`
