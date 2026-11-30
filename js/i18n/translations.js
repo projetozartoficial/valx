@@ -278,6 +278,9 @@ const I18N = {
     ],
     changelogSections:[
       {title:"v 1.17 → v 1.18", body:`
+        <p><strong>LATAM Norte Qualifier do Kickoff 2027</strong> — entram LEONES, FUEGO, Chivas Esports e Contra. Weegle sai do Evictix e Javiierh sai do 505.</p>
+        <p><strong>LATAM Sul Qualifier do Kickoff 2027</strong> — entra a University War (alca, mta, Mathi, Mystizip, Lolo).</p>
+        <p><strong>BR Qualifier do Kickoff 2027</strong> — entram Fluxo W7M (qck, tuyz, mazin, jzz, Palla), Next (RgLMeister, forbanz, Stwz1, skz, taka) e ELEVATE (kon4n, Zap, Brinks, maestr0, dth). BRASIL2002, Mafiosos e SÓ TEM VELHO ganham os elencos do qualifier, e o nilooo passa a se chamar Nilo.</p>
         <p><strong>NA Qualifier do Kickoff 2027</strong> — entram os times YFP (flyuh, moose, toozy, Jerrwin, Notexxd) e QoR (dynamic, vanitas, yearn, calamity, ExpMoe). O counterfeit ganha o cuz, e o Zoestool passa a se chamar Zoestol.</p>
         <p><strong>Elencos 2027</strong> — times atualizados com as contratações de 30/11/2026: NRG com zekken, MIBR com Mazino, RRQ com xavi8k e autumn, ZETA com KEN, yatsuka, eKo, Absol e SyouTa (técnico Astell), FULL SENSE com ara, EDG com yosemite, Gen.G com Ray, BBL com Rosé, TYLOO com Sharks, e novas formações de BLG, JDG, AG, Trace e XLG. Novos no banco: autumn, ara, Rosé, yosemite, eKo, Absol e SyouTa.</p>
       `},
@@ -647,6 +650,9 @@ const I18N = {
     ],
     changelogSections:[
       {title:"v 1.17 → v 1.18", body:`
+        <p><strong>2027 Kickoff LATAM North Qualifier</strong> — LEONES, FUEGO, Chivas Esports and Contra join the game. Weegle leaves Evictix and Javiierh leaves 505.</p>
+        <p><strong>2027 Kickoff LATAM South Qualifier</strong> — University War (alca, mta, Mathi, Mystizip, Lolo) joins the game.</p>
+        <p><strong>2027 Kickoff BR Qualifier</strong> — Fluxo W7M (qck, tuyz, mazin, jzz, Palla), Next (RgLMeister, forbanz, Stwz1, skz, taka) and ELEVATE (kon4n, Zap, Brinks, maestr0, dth) join the game. BRASIL2002, Mafiosos and SÓ TEM VELHO get their qualifier rosters, and nilooo is now spelled Nilo.</p>
         <p><strong>2027 Kickoff NA Qualifier</strong> — YFP (flyuh, moose, toozy, Jerrwin, Notexxd) and QoR (dynamic, vanitas, yearn, calamity, ExpMoe) join the game. counterfeit adds cuz, and Zoestool is now spelled Zoestol.</p>
         <p><strong>2027 rosters</strong> — teams updated with the Nov 30, 2026 signings: NRG with zekken, MIBR with Mazino, RRQ with xavi8k and autumn, ZETA with KEN, yatsuka, eKo, Absol and SyouTa (coach Astell), FULL SENSE with ara, EDG with yosemite, Gen.G with Ray, BBL with Rosé, TYLOO with Sharks, plus new lineups for BLG, JDG, AG, Trace and XLG. New in the database: autumn, ara, Rosé, yosemite, eKo, Absol and SyouTa.</p>
       `},
@@ -1016,6 +1022,9 @@ const I18N = {
     ],
     changelogSections:[
       {title:"v 1.17 → v 1.18", body:`
+        <p><strong>LATAM Norte Qualifier del Kickoff 2027</strong> — entran LEONES, FUEGO, Chivas Esports y Contra. Weegle deja Evictix y Javiierh deja 505.</p>
+        <p><strong>LATAM Sur Qualifier del Kickoff 2027</strong> — entra University War (alca, mta, Mathi, Mystizip, Lolo).</p>
+        <p><strong>BR Qualifier del Kickoff 2027</strong> — entran Fluxo W7M (qck, tuyz, mazin, jzz, Palla), Next (RgLMeister, forbanz, Stwz1, skz, taka) y ELEVATE (kon4n, Zap, Brinks, maestr0, dth). BRASIL2002, Mafiosos y SÓ TEM VELHO reciben sus plantillas del qualifier, y nilooo pasa a llamarse Nilo.</p>
         <p><strong>NA Qualifier del Kickoff 2027</strong> — entran YFP (flyuh, moose, toozy, Jerrwin, Notexxd) y QoR (dynamic, vanitas, yearn, calamity, ExpMoe). counterfeit suma a cuz, y Zoestool pasa a llamarse Zoestol.</p>
         <p><strong>Plantillas 2027</strong> — equipos actualizados con los fichajes del 30/11/2026: NRG con zekken, MIBR con Mazino, RRQ con xavi8k y autumn, ZETA con KEN, yatsuka, eKo, Absol y SyouTa (entrenador Astell), FULL SENSE con ara, EDG con yosemite, Gen.G con Ray, BBL con Rosé, TYLOO con Sharks, y nuevas alineaciones de BLG, JDG, AG, Trace y XLG. Nuevos en la base: autumn, ara, Rosé, yosemite, eKo, Absol y SyouTa.</p>
       `},

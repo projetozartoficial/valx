@@ -305,6 +305,25 @@ const POOL = [
   {name:"NoMan", roles:["flex", "duelist", "sentinel"], overall:84, tags:["clutch","utility","lurker","entry"]},
   {name:"moose", roles:["controller","sentinel"], overall:84, tags:["clutch","utility","lurker"]},
   // ===== VCT 2027 (estimados) =====
+  // LATAM Norte Qualifier Playoffs (Kickoff 2027) — novos de LEONES, FUEGO, Chivas e Contra (função e overall estimados)
+  {name:"ezznap", roles:["flex", "duelist"], overall:81, tags:["entry"]},
+  {name:"drakk", roles:["flex", "initiator"], overall:80, tags:["utility"]},
+  {name:"Rei", roles:["flex", "controller"], overall:80, tags:["utility"]},
+  {name:"Hada", roles:["flex", "sentinel"], overall:79, tags:["lurker"]},
+  {name:"Dragon", roles:["flex", "controller"], overall:80, tags:["utility"]},
+  {name:"paganus", roles:["flex", "duelist"], overall:80, tags:["entry"]},
+  {name:"CRUNCH", roles:["flex", "sentinel"], overall:80, tags:["lurker"]},
+  {name:"Tastyy", roles:["flex", "duelist"], overall:80, tags:["entry"]},
+  // LATAM Sul Qualifier Playoffs (Kickoff 2027) — novos da University War (função e overall estimados)
+  {name:"alca", roles:["flex", "initiator"], overall:81, tags:["utility"]},
+  {name:"Mystizip", roles:["flex", "duelist"], overall:80, tags:["entry"]},
+  {name:"Lolo", roles:["flex", "controller"], overall:80, tags:["utility"]},
+  // BR Qualifier Playoffs (Kickoff 2027) — novos de Next, ELEVATE e Mafiosos (função e overall estimados)
+  {name:"RgLMeister", roles:["flex", "initiator"], overall:81, tags:["utility"]},
+  {name:"dth", roles:["flex", "duelist"], overall:81, tags:["entry"]},
+  {name:"kramarick", roles:["flex", "controller"], overall:80, tags:["utility"]},
+  {name:"lowz", roles:["flex", "sentinel"], overall:80, tags:["lurker"]},
+  {name:"Tiezzi", roles:["flex", "duelist"], overall:80, tags:["entry"]},
   // NA Qualifier Playoffs (Kickoff 2027) — novos de YFP, QoR e counterfeit (função e overall estimados)
   {name:"flyuh", roles:["flex", "initiator"], overall:81, tags:["utility"]},
   {name:"Notexxd", roles:["flex", "duelist"], overall:81, tags:["entry"]},
@@ -559,7 +578,7 @@ const POOL = [
   {name:"Loweed", roles:["controller", "duelist", "flex"], overall:82, tags:["utility"]},
   {name:"mixyce", roles:["sentinel", "initiator"], overall:84, tags:["lurker"]},
   {name:"nicksz", roles:["duelist", "controller", "initiator", "flex"], overall:83, tags:["entry"]},
-  {name:"nilooo", roles:["flex", "controller", "duelist"], overall:85, tags:["clutch"]},
+  {name:"Nilo", roles:["flex", "controller", "duelist"], overall:85, tags:["clutch"]},
   {name:"dods", roles:["initiator", "duelist"], overall:85, tags:["utility"]},
   {name:"teleC0", roles:["duelist", "controller"], overall:82, tags:["entry"]},
   {name:"jzn", roles:["flex", "duelist"], overall:84, tags:["clutch"]},
