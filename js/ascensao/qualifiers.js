@@ -72,7 +72,7 @@ function ascensaoSubRanking(key, regiao, sub, override){
 }
 // Américas no formato do Kickoff 2027: NA #1 e BR #1 entram direto; os campeões de LATAM Norte e Sul
 // jogam a LATAM Final (o vencedor entra); NA #2, BR #2 e o perdedor da LATAM Final (LATAM #2) jogam o
-// Last Chance Qualifier pela última vaga.
+// Last Chance Qualifier pela última vaga (os 3 jogam todos contra todos uma vez; o 1º fica com a vaga).
 function ascensaoAmericasFormat(regiao){
   if(regiao!=="AMERICAS") return false;
   const ch = TERRITORY_CHALLENGERS[regiao]||[];
@@ -137,7 +137,6 @@ function ascensaoQualifiersFor(key, regiao, lastResult){
         else {
           const teams = plan.contenders.map(o=> m ? ascensaoTeamForOrg(o, regiao) : buildAscensaoOrgTeam(o, false));
           order = teams.length===4 ? ascensaoRunBracketAI(shuffle(teams), FOUR_TEAM_BRACKET_DEF).map(t=>t.name)
-            : teams.length===3 ? ascensaoRunBracketAI(shuffle(teams), THREE_TEAM_BRACKET_DEF).map(t=>t.name)
             : ascensaoSimQualifier(teams).map(t=>t.name);
         }
       }
@@ -206,16 +205,39 @@ function setupAscensaoQualifierLCStage(key){
   state.roster = playerOrgTeam.roster; state.teamName = c.time; state.headCoach = playerOrgTeam.coach; state.assistantCoach = playerOrgTeam.ac || null;
   state.campaignStats = { us: state.roster.map((p,i)=>({name:p.name, role:SLOT_ORDER[i], isCharacter:p.isCharacter, country:p.country, k:0, d:0, a:0})) };
   const others = c.qualifierLC.filter(o=>o!==c.time).map(o=>ascensaoTeamForOrg(o, c.regiao));
+  if(others.length===2){
+    // Last Chance de 3 times (Américas): grupo único, todos contra todos uma vez (MD3); o 1º leva a vaga.
+    playerOrgTeam.isPlayer = true;
+    const grupo = shuffle([playerOrgTeam, ...others]);
+    state.tournament = {
+      stage:"regionalGroups", playerTeam:playerOrgTeam, singleGroup:true,
+      regionalFormat:{groupSize:3, qualifiersPerGroup:1, single:true},
+      myGroupLetter:"A", ascensaoPhase:"qualifierLC", ascensaoStageKey:key,
+      regionalGroups:{
+        myGroup:{ teams:grupo, schedule:roundRobinSchedule(grupo, true), roundIdx:0, matchIdxInRound:0, standings:initRegionalStandings(grupo), pending:null },
+        otherGroup:{ teams:[] },
+      },
+      bracket:null,
+    };
+    advanceRegionalGroups();
+    return;
+  }
   state.tournament = {stage:"groups_skip", playerTeam:playerOrgTeam, ascensaoPhase:"qualifierLC", ascensaoStageKey:key};
-  buildPlayoffBracketSeeded(shuffle([playerOrgTeam, ...others]), others.length===2 ? THREE_TEAM_BRACKET_DEF : FOUR_TEAM_BRACKET_DEF);
+  buildPlayoffBracketSeeded(shuffle([playerOrgTeam, ...others]), FOUR_TEAM_BRACKET_DEF);
   advanceTournament();
 }
 function ascensaoFinishQualifierLC(key, endInfo){
   const c = state.carreira;
   const plan = ascensaoQualifierPlan(key, c.regiao);
-  const teams = c.qualifierLC.map(o=> o===c.time ? ascensaoBuildPlayerTeam() : ascensaoTeamForOrg(o, c.regiao));
-  const order = ascensaoRunBracketAI(shuffle(teams), teams.length===3 ? THREE_TEAM_BRACKET_DEF : FOUR_TEAM_BRACKET_DEF).map(t=>t.name).filter(n=>n!==c.time);
-  order.splice(Math.min(ascensaoPlacementIndex(endInfo), order.length), 0, c.time);
+  const tr = state.tournament;
+  let order;
+  if(tr && tr.singleGroup && tr.regionalGroups.myGroup.finalRanking){
+    order = tr.regionalGroups.myGroup.finalRanking.map(s=>s.team.isPlayer ? c.time : s.team.name);
+  } else {
+    const teams = c.qualifierLC.map(o=> o===c.time ? ascensaoBuildPlayerTeam() : ascensaoTeamForOrg(o, c.regiao));
+    order = ascensaoRunBracketAI(shuffle(teams), FOUR_TEAM_BRACKET_DEF).map(t=>t.name).filter(n=>n!==c.time);
+    order.splice(Math.min(ascensaoPlacementIndex(endInfo), order.length), 0, c.time);
+  }
   return ascensaoQualifiersFor(key, c.regiao, order).includes(c.time);
 }
 

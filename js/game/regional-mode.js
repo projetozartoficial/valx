@@ -105,6 +105,11 @@ function confirmRegionalStandings(){
   const tr = state.tournament;
   const myRanked = tr.regionalGroups.myGroup.finalRanking;
   const otherRanked = tr.regionalGroups.otherGroup.finalRanking;
+  if(tr.singleGroup){
+    // grupo único (Last Chance das Américas): quem termina em 1º leva a vaga, sem playoffs.
+    ascensaoOrFinalize(myRanked[0].team.isPlayer ? {type:"champion"} : {type:"groups"});
+    return;
+  }
   const n = tr.regionalFormat.qualifiersPerGroup;
   const myQualifiers = myRanked.slice(0,n).map(s=>s.team);
   const otherQualifiers = otherRanked.slice(0,n).map(s=>s.team);

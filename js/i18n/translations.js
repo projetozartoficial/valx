@@ -277,8 +277,12 @@ const I18N = {
       `},
     ],
     changelogSections:[
+      {title:"v 1.18 → v 1.19", body:`
+        <p><strong>Last Chance Qualifier das Américas</strong> — os 3 times jogam todos contra todos uma vez (MD3), e quem termina em 1º fica com a vaga no Kickoff.</p>
+        <p><strong>Jogo travando depois de atualização</strong> — o site agora carrega os arquivos com o número da versão, pra o navegador não misturar arquivos novos com antigos guardados em cache. Isso podia travar o botão "Começar Temporada".</p>
+      `},
       {title:"v 1.17 → v 1.18", body:`
-        <p><strong>Rumo à Ascensão · Américas no formato real do Kickoff 2027</strong> — NA #1 e Brasil #1 vão direto pro evento. Os campeões de LATAM Norte e LATAM Sul jogam a <strong>LATAM Final</strong>, e só o vencedor entra. NA #2, Brasil #2 e o perdedor da LATAM Final (LATAM #2) disputam o <strong>Last Chance Qualifier</strong> pela última vaga: dois se enfrentam e o vencedor pega o terceiro na final. Os outros territórios continuam como antes.</p>
+        <p><strong>Rumo à Ascensão · Américas no formato real do Kickoff 2027</strong> — NA #1 e Brasil #1 vão direto pro evento. Os campeões de LATAM Norte e LATAM Sul jogam a <strong>LATAM Final</strong>, e só o vencedor entra. NA #2, Brasil #2 e o perdedor da LATAM Final (LATAM #2) disputam o <strong>Last Chance Qualifier</strong> pela última vaga. Os outros territórios continuam como antes.</p>
         <p><strong>LATAM Norte Qualifier do Kickoff 2027</strong> — entram LEONES, FUEGO, Chivas Esports e Contra. Weegle sai do Evictix e Javiierh sai do 505.</p>
         <p><strong>LATAM Sul Qualifier do Kickoff 2027</strong> — entra a University War (alca, mta, Mathi, Mystizip, Lolo).</p>
         <p><strong>BR Qualifier do Kickoff 2027</strong> — entram Fluxo W7M (qck, tuyz, mazin, jzz, Palla), Next (RgLMeister, forbanz, Stwz1, skz, taka) e ELEVATE (kon4n, Zap, Brinks, maestr0, dth). BRASIL2002, Mafiosos e SÓ TEM VELHO ganham os elencos do qualifier, e o nilooo passa a se chamar Nilo.</p>
@@ -650,8 +654,12 @@ const I18N = {
       `},
     ],
     changelogSections:[
+      {title:"v 1.18 → v 1.19", body:`
+        <p><strong>Americas Last Chance Qualifier</strong> — the 3 teams play each other once (Bo3), and first place takes the Kickoff slot.</p>
+        <p><strong>Game freezing after an update</strong> — the site now loads its files with the version number, so the browser doesn't mix new files with old cached ones. That could freeze the "Start Season" button.</p>
+      `},
       {title:"v 1.17 → v 1.18", body:`
-        <p><strong>Road to Ascension · Americas in the real 2027 Kickoff format</strong> — NA #1 and Brazil #1 go straight to the event. The LATAM North and LATAM South champions play the <strong>LATAM Final</strong>, and only the winner gets in. NA #2, Brazil #2 and the LATAM Final loser (LATAM #2) play the <strong>Last Chance Qualifier</strong> for the last slot: two of them meet and the winner faces the third in the final. The other territories stay the same.</p>
+        <p><strong>Road to Ascension · Americas in the real 2027 Kickoff format</strong> — NA #1 and Brazil #1 go straight to the event. The LATAM North and LATAM South champions play the <strong>LATAM Final</strong>, and only the winner gets in. NA #2, Brazil #2 and the LATAM Final loser (LATAM #2) play the <strong>Last Chance Qualifier</strong> for the last slot. The other territories stay the same.</p>
         <p><strong>2027 Kickoff LATAM North Qualifier</strong> — LEONES, FUEGO, Chivas Esports and Contra join the game. Weegle leaves Evictix and Javiierh leaves 505.</p>
         <p><strong>2027 Kickoff LATAM South Qualifier</strong> — University War (alca, mta, Mathi, Mystizip, Lolo) joins the game.</p>
         <p><strong>2027 Kickoff BR Qualifier</strong> — Fluxo W7M (qck, tuyz, mazin, jzz, Palla), Next (RgLMeister, forbanz, Stwz1, skz, taka) and ELEVATE (kon4n, Zap, Brinks, maestr0, dth) join the game. BRASIL2002, Mafiosos and SÓ TEM VELHO get their qualifier rosters, and nilooo is now spelled Nilo.</p>
@@ -1023,8 +1031,12 @@ const I18N = {
       `},
     ],
     changelogSections:[
+      {title:"v 1.18 → v 1.19", body:`
+        <p><strong>Last Chance Qualifier de las Américas</strong> — los 3 equipos juegan todos contra todos una vez (MD3), y el 1º se queda con el cupo en el Kickoff.</p>
+        <p><strong>Juego trabado después de una actualización</strong> — el sitio ahora carga sus archivos con el número de versión, para que el navegador no mezcle archivos nuevos con viejos guardados en caché. Eso podía trabar el botón "Comenzar Temporada".</p>
+      `},
       {title:"v 1.17 → v 1.18", body:`
-        <p><strong>Rumbo al Ascenso · Américas con el formato real del Kickoff 2027</strong> — NA #1 y Brasil #1 van directo al evento. Los campeones de LATAM Norte y LATAM Sur juegan la <strong>LATAM Final</strong>, y solo el ganador entra. NA #2, Brasil #2 y el perdedor de la LATAM Final (LATAM #2) juegan el <strong>Last Chance Qualifier</strong> por el último cupo: dos se enfrentan y el ganador juega la final contra el tercero. Los demás territorios siguen igual.</p>
+        <p><strong>Rumbo al Ascenso · Américas con el formato real del Kickoff 2027</strong> — NA #1 y Brasil #1 van directo al evento. Los campeones de LATAM Norte y LATAM Sur juegan la <strong>LATAM Final</strong>, y solo el ganador entra. NA #2, Brasil #2 y el perdedor de la LATAM Final (LATAM #2) juegan el <strong>Last Chance Qualifier</strong> por el último cupo. Los demás territorios siguen igual.</p>
         <p><strong>LATAM Norte Qualifier del Kickoff 2027</strong> — entran LEONES, FUEGO, Chivas Esports y Contra. Weegle deja Evictix y Javiierh deja 505.</p>
         <p><strong>LATAM Sur Qualifier del Kickoff 2027</strong> — entra University War (alca, mta, Mathi, Mystizip, Lolo).</p>
         <p><strong>BR Qualifier del Kickoff 2027</strong> — entran Fluxo W7M (qck, tuyz, mazin, jzz, Palla), Next (RgLMeister, forbanz, Stwz1, skz, taka) y ELEVATE (kon4n, Zap, Brinks, maestr0, dth). BRASIL2002, Mafiosos y SÓ TEM VELHO reciben sus plantillas del qualifier, y nilooo pasa a llamarse Nilo.</p>

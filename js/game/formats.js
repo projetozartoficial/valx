@@ -34,11 +34,6 @@ const FOUR_TEAM_BRACKET_DEF = [
 const TWO_TEAM_BRACKET_DEF = [
   {id:"m1", round:1, aFrom:{seed:0}, bFrom:{seed:1}, labelKey:"grandFinal"},
 ];
-// Last Chance Qualifier das Américas: NA #2, BR #2 e LATAM #2. Dois se enfrentam e o vencedor pega o terceiro na final.
-const THREE_TEAM_BRACKET_DEF = [
-  {id:"m1", round:1, aFrom:{seed:1}, bFrom:{seed:2}, labelKey:"ubR1"},
-  {id:"m2", round:2, aFrom:{seed:0}, bFrom:{m:"m1",res:"w"}, labelKey:"grandFinal"},
-];
 const SIX_TEAM_BRACKET_DEF = [
   {id:"m1", round:1, aFrom:{seed:0}, bFrom:{seed:3}, labelKey:"ubR1"},
   {id:"m2", round:1, aFrom:{seed:1}, bFrom:{seed:2}, labelKey:"ubR1"},

@@ -301,8 +301,8 @@ function regionalStandingsHTML(){
 
   return `
   <div class="panel angle">
-    <h1 class="hero" style="font-size:22px;">${t("regionalStandingsTitle")}</h1>
-    <p class="lead">${t("regionalStandingsLead")(n)}</p>
+    <h1 class="hero" style="font-size:22px;">${tr.singleGroup ? "Last Chance Qualifier" : t("regionalStandingsTitle")}</h1>
+    <p class="lead">${tr.singleGroup ? LG("Todos jogaram contra todos uma vez. Quem terminou em 1º fica com a vaga.","Everyone played everyone once. First place takes the slot.","Todos jugaron contra todos una vez. El 1º se queda con el cupo.") : t("regionalStandingsLead")(n)}</p>
 
     <h2 style="font-family:var(--font-display);margin:16px 0 6px;">${t("groupWord")} ${myLetter} ${myLetter===tr.myGroupLetter?'':''}</h2>
     <div class="standings-table">
@@ -316,7 +316,7 @@ function regionalStandingsHTML(){
       ${tableRows(tr.regionalGroups.myGroup.finalRanking, true)}
     </div>
 
-    <h2 style="font-family:var(--font-display);margin:16px 0 6px;">${t("groupWord")} ${otherLetter}</h2>
+    ${tr.singleGroup ? "" : `<h2 style="font-family:var(--font-display);margin:16px 0 6px;">${t("groupWord")} ${otherLetter}</h2>
     <div class="standings-table">
       <div class="standings-row standings-header mono">
         <span class="standings-pos">#</span>
@@ -326,10 +326,10 @@ function regionalStandingsHTML(){
         <span class="standings-rd">${t("standingsRDHeader")}</span>
       </div>
       ${tableRows(tr.regionalGroups.otherGroup.finalRanking, false)}
-    </div>
+    </div>`}
 
     <div class="btn-row" style="margin-top:16px;">
-      <button class="btn" id="regional-standings-continue-btn">${t("regionalContinuePlayoffsBtn")}</button>
+      <button class="btn" id="regional-standings-continue-btn">${tr.singleGroup ? t("ascensaoStageContinueBtn") : t("regionalContinuePlayoffsBtn")}</button>
     </div>
   </div>
   `;
