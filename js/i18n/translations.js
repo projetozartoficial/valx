@@ -277,6 +277,9 @@ const I18N = {
       `},
     ],
     changelogSections:[
+      {title:"v 1.17 → v 1.18", body:`
+        <p><strong>Elencos 2027</strong> — times atualizados com as contratações de 30/11/2026: NRG com zekken, MIBR com Mazino, RRQ com xavi8k e autumn, ZETA com KEN, yatsuka, eKo, Absol e SyouTa (técnico Astell), FULL SENSE com ara, EDG com yosemite, Gen.G com Ray, BBL com Rosé, TYLOO com Sharks, e novas formações de BLG, JDG, AG, Trace e XLG. Novos no banco: autumn, ara, Rosé, yosemite, eKo, Absol e SyouTa.</p>
+      `},
       {title:"v 1.16 → v 1.17", body:`
         <p><strong>Responsável e privacidade</strong> — o rodapé e as páginas legais agora mostram só o Grupo Zart como responsável, com o e-mail projetozart@gmail.com. Os resumos de Privacidade e Cookies nas regras foram atualizados para bater com o aviso de cookies. A busca do modo Reconstrução ganhou nome para leitores de tela.</p>
         <p><strong>Notas de Atualização</strong> — em português, as notas apareciam repetidas em inglês e espanhol; em inglês e espanhol, faltavam as notas da v 1.4 em diante. Agora cada idioma mostra as próprias notas.</p>
@@ -642,6 +645,9 @@ const I18N = {
       `},
     ],
     changelogSections:[
+      {title:"v 1.17 → v 1.18", body:`
+        <p><strong>2027 rosters</strong> — teams updated with the Nov 30, 2026 signings: NRG with zekken, MIBR with Mazino, RRQ with xavi8k and autumn, ZETA with KEN, yatsuka, eKo, Absol and SyouTa (coach Astell), FULL SENSE with ara, EDG with yosemite, Gen.G with Ray, BBL with Rosé, TYLOO with Sharks, plus new lineups for BLG, JDG, AG, Trace and XLG. New in the database: autumn, ara, Rosé, yosemite, eKo, Absol and SyouTa.</p>
+      `},
       {title:"v 1.16 → v 1.17", body:`
         <p><strong>Site owner and privacy</strong> — the footer and legal pages now name only Grupo Zart as responsible, with the e-mail projetozart@gmail.com. The Privacy and Cookies summaries in the rules now match the cookie notice. The Rebuild mode search now has a name for screen readers.</p>
         <p><strong>Update Notes</strong> — the Portuguese notes were repeated in English and Spanish, and the English and Spanish notes were missing v 1.4 onward. Each language now shows its own notes.</p>
@@ -1007,6 +1013,9 @@ const I18N = {
       `},
     ],
     changelogSections:[
+      {title:"v 1.17 → v 1.18", body:`
+        <p><strong>Plantillas 2027</strong> — equipos actualizados con los fichajes del 30/11/2026: NRG con zekken, MIBR con Mazino, RRQ con xavi8k y autumn, ZETA con KEN, yatsuka, eKo, Absol y SyouTa (entrenador Astell), FULL SENSE con ara, EDG con yosemite, Gen.G con Ray, BBL con Rosé, TYLOO con Sharks, y nuevas alineaciones de BLG, JDG, AG, Trace y XLG. Nuevos en la base: autumn, ara, Rosé, yosemite, eKo, Absol y SyouTa.</p>
+      `},
       {title:"v 1.16 → v 1.17", body:`
         <p><strong>Responsable y privacidad</strong> — el pie de página y las páginas legales ahora muestran solo al Grupo Zart como responsable, con el correo projetozart@gmail.com. Los resúmenes de Privacidad y Cookies en las reglas ahora coinciden con el aviso de cookies. La búsqueda del modo Reconstrucción ahora tiene nombre para lectores de pantalla.</p>
         <p><strong>Notas de Actualización</strong> — en portugués las notas aparecían repetidas en inglés y español, y en inglés y español faltaban las notas de la v 1.4 en adelante. Ahora cada idioma muestra sus propias notas.</p>

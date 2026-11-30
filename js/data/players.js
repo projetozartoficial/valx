@@ -305,6 +305,14 @@ const POOL = [
   {name:"NoMan", roles:["flex", "duelist", "sentinel"], overall:84, tags:["clutch","utility","lurker","entry"]},
   {name:"moose", roles:["controller","sentinel"], overall:84, tags:["clutch","utility","lurker"]},
   // ===== VCT 2027 (estimados) =====
+  // vct.today, 30/11/2026 — novos nos elencos 2027 (overall estimado)
+  {name:"autumn", roles:["duelist", "flex"], overall:87, tags:["entry"]},
+  {name:"ara", roles:["duelist"], overall:85, tags:["entry"]},
+  {name:"Rosé", roles:["initiator"], overall:84, tags:["igl","utility"]},
+  {name:"yosemite", roles:["sentinel", "controller", "initiator"], overall:84, tags:["lurker","utility"]},
+  {name:"eKo", roles:["duelist"], overall:83, tags:["entry"]},
+  {name:"Absol", roles:["duelist", "initiator"], overall:82, tags:["entry"]},
+  {name:"SyouTa", roles:["controller", "sentinel"], overall:82, tags:["utility"]},
   {name:"canezerra", roles:["initiator", "duelist", "flex", "controller"], overall:83, tags:["utility"]},
   {name:"turkish", roles:["controller", "flex", "sentinel"], overall:84, tags:["utility"]},
   {name:"Kring", roles:["sentinel", "initiator", "flex"], overall:84, tags:["lurker"]},

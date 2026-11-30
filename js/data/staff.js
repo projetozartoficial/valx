@@ -6,7 +6,7 @@
 const REGIONAL_MUNDIAL_QUALIFY_COUNT = {AMERICAS:4, EMEA:4, PACIFIC:4, CN:4};
 
 // Head coaches disponíveis — 1 escolhido pelo jogador, os outros 15 vão pras equipes adversárias.
-const COACHES = ["shhhack","Theeluvfamily","Benkai","yaotziN","KUNDIKUNDI","MYM","Rojo","Nbs","bzkA","Potter","frod","mini","Chet","d00mbros","Kaplan","alecks","Romanilly","Bati","bonzitt","Sacy","Stk","Onur","JoshRT","bonkar","shaW","Kamino","SilKanoN","NaThanD","Stunner","KEY","WKN","Ewok","Engh","PatronW","gaabxx","Veer","phonics","ZONYK","solo","neilzinho","ANGE1","peu","DragziKW","Carlao","ryotzz","Negaral","Itopata","pule","Autumn","alexRr","LEGIJA","LohaN","Vlad","ZE1SH","Scuttt","glow","KDG","GUNTER","mitch","Happy","SLK","Desmo","Bambino","Sungmin","hsk","Faded","ryota-","XQQ","Crws","Vorz","JeXeN","pipsoN","hypnotizing","bail","Fayde","destroyeR","AfteR","steady","Milan","Senny","Lefiedot","mltdwn","RBTX","meowvlrt","Persia","effys","Oderus","Immi","monSi","FNS","Tanizhq","Valadao","Luck","slowiscool","Branchies","Godspeed","jovi","Fame","panique","Cyyy","Nearley","ED101","Sunshine","York","DaJ","Anaks","heav1n","meisoN","xikii_gg","Larsson","SKAZZ","Andreas","GAIS","Bromas","hvoya","finalmoment","Johnta","Celo","Viento","24K","Spin","TK9","afr0nfire","FrosT","Platoon","eternal"];
+const COACHES = ["shhhack","Theeluvfamily","Benkai","yaotziN","KUNDIKUNDI","MYM","Rojo","Nbs","bzkA","Potter","frod","mini","Chet","d00mbros","Kaplan","alecks","Romanilly","Bati","bonzitt","Sacy","Stk","Onur","JoshRT","bonkar","shaW","Kamino","SilKanoN","NaThanD","Stunner","KEY","WKN","Ewok","Engh","PatronW","gaabxx","Veer","phonics","ZONYK","solo","neilzinho","ANGE1","peu","DragziKW","Carlao","ryotzz","Negaral","Itopata","pule","Autumn","alexRr","LEGIJA","LohaN","Vlad","ZE1SH","Scuttt","glow","KDG","GUNTER","mitch","Happy","SLK","Desmo","Bambino","Sungmin","hsk","Faded","ryota-","XQQ","Crws","Vorz","JeXeN","pipsoN","hypnotizing","bail","Fayde","destroyeR","AfteR","steady","Milan","Senny","Lefiedot","mltdwn","RBTX","meowvlrt","Persia","effys","Oderus","Immi","monSi","FNS","Tanizhq","Valadao","Luck","slowiscool","Branchies","Godspeed","jovi","Fame","panique","Cyyy","Nearley","ED101","Sunshine","York","DaJ","Anaks","heav1n","meisoN","xikii_gg","Larsson","SKAZZ","Andreas","GAIS","Bromas","hvoya","finalmoment","Johnta","Celo","Viento","24K","Spin","TK9","afr0nfire","FrosT","Platoon","eternal","Astell","JUNiOR"];
 // Buff de cada Head Coach: bônus fixo aplicado ao rating do time em todo cálculo de vitória
 // de rodada/partida — vale pra qualquer equipe (sua ou adversária) que tiver esse técnico.
 const COACH_BUFFS = {
@@ -78,6 +78,8 @@ const COACH_BUFFS = {
   "Johnta":5,
   "Celo":5,
   "Viento":5,
+  "Astell":5,
+  "JUNiOR":4,
   Rojo:5,
   Nbs:5, bzka:5, Potter:7, frod:5, mini:5, Chet:4, d00mbros:5, kaplan:5,
   alecks:5, romanilly:5, Stk:5, onur:5, JoshRT:8, bonkar:5, shaw:5, Kamino:5,
