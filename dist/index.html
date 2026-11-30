@@ -5239,6 +5239,15 @@ const FOUR_TEAM_BRACKET_DEF = [
 // Chaveamento de eliminação dupla com 6 times: 1º e 2º colocado jogam a upper bracket
 // (1º de um grupo enfrenta o 2º do outro), enquanto o 3º colocado de cada grupo já entra
 // direto na lower bracket, esperando o perdedor da primeira rodada da upper pra continuar.
+// Américas (Kickoff 2027): LATAM Final é uma série única entre os campeões de LATAM Norte e Sul.
+const TWO_TEAM_BRACKET_DEF = [
+  {id:"m1", round:1, aFrom:{seed:0}, bFrom:{seed:1}, labelKey:"grandFinal"},
+];
+// Last Chance Qualifier das Américas: NA #2, BR #2 e LATAM #2. Dois se enfrentam e o vencedor pega o terceiro na final.
+const THREE_TEAM_BRACKET_DEF = [
+  {id:"m1", round:1, aFrom:{seed:1}, bFrom:{seed:2}, labelKey:"ubR1"},
+  {id:"m2", round:2, aFrom:{seed:0}, bFrom:{m:"m1",res:"w"}, labelKey:"grandFinal"},
+];
 const SIX_TEAM_BRACKET_DEF = [
   {id:"m1", round:1, aFrom:{seed:0}, bFrom:{seed:3}, labelKey:"ubR1"},
   {id:"m2", round:1, aFrom:{seed:1}, bFrom:{seed:2}, labelKey:"ubR1"},
@@ -5616,6 +5625,7 @@ const I18N = {
     ],
     changelogSections:[
       {title:"v 1.17 → v 1.18", body:`
+        <p><strong>Rumo à Ascensão · Américas no formato real do Kickoff 2027</strong> — NA #1 e Brasil #1 vão direto pro evento. Os campeões de LATAM Norte e LATAM Sul jogam a <strong>LATAM Final</strong>, e só o vencedor entra. NA #2, Brasil #2 e o perdedor da LATAM Final (LATAM #2) disputam o <strong>Last Chance Qualifier</strong> pela última vaga: dois se enfrentam e o vencedor pega o terceiro na final. Os outros territórios continuam como antes.</p>
         <p><strong>LATAM Norte Qualifier do Kickoff 2027</strong> — entram LEONES, FUEGO, Chivas Esports e Contra. Weegle sai do Evictix e Javiierh sai do 505.</p>
         <p><strong>LATAM Sul Qualifier do Kickoff 2027</strong> — entra a University War (alca, mta, Mathi, Mystizip, Lolo).</p>
         <p><strong>BR Qualifier do Kickoff 2027</strong> — entram Fluxo W7M (qck, tuyz, mazin, jzz, Palla), Next (RgLMeister, forbanz, Stwz1, skz, taka) e ELEVATE (kon4n, Zap, Brinks, maestr0, dth). BRASIL2002, Mafiosos e SÓ TEM VELHO ganham os elencos do qualifier, e o nilooo passa a se chamar Nilo.</p>
@@ -5988,6 +5998,7 @@ const I18N = {
     ],
     changelogSections:[
       {title:"v 1.17 → v 1.18", body:`
+        <p><strong>Road to Ascension · Americas in the real 2027 Kickoff format</strong> — NA #1 and Brazil #1 go straight to the event. The LATAM North and LATAM South champions play the <strong>LATAM Final</strong>, and only the winner gets in. NA #2, Brazil #2 and the LATAM Final loser (LATAM #2) play the <strong>Last Chance Qualifier</strong> for the last slot: two of them meet and the winner faces the third in the final. The other territories stay the same.</p>
         <p><strong>2027 Kickoff LATAM North Qualifier</strong> — LEONES, FUEGO, Chivas Esports and Contra join the game. Weegle leaves Evictix and Javiierh leaves 505.</p>
         <p><strong>2027 Kickoff LATAM South Qualifier</strong> — University War (alca, mta, Mathi, Mystizip, Lolo) joins the game.</p>
         <p><strong>2027 Kickoff BR Qualifier</strong> — Fluxo W7M (qck, tuyz, mazin, jzz, Palla), Next (RgLMeister, forbanz, Stwz1, skz, taka) and ELEVATE (kon4n, Zap, Brinks, maestr0, dth) join the game. BRASIL2002, Mafiosos and SÓ TEM VELHO get their qualifier rosters, and nilooo is now spelled Nilo.</p>
@@ -6360,6 +6371,7 @@ const I18N = {
     ],
     changelogSections:[
       {title:"v 1.17 → v 1.18", body:`
+        <p><strong>Rumbo al Ascenso · Américas con el formato real del Kickoff 2027</strong> — NA #1 y Brasil #1 van directo al evento. Los campeones de LATAM Norte y LATAM Sur juegan la <strong>LATAM Final</strong>, y solo el ganador entra. NA #2, Brasil #2 y el perdedor de la LATAM Final (LATAM #2) juegan el <strong>Last Chance Qualifier</strong> por el último cupo: dos se enfrentan y el ganador juega la final contra el tercero. Los demás territorios siguen igual.</p>
         <p><strong>LATAM Norte Qualifier del Kickoff 2027</strong> — entran LEONES, FUEGO, Chivas Esports y Contra. Weegle deja Evictix y Javiierh deja 505.</p>
         <p><strong>LATAM Sur Qualifier del Kickoff 2027</strong> — entra University War (alca, mta, Mathi, Mystizip, Lolo).</p>
         <p><strong>BR Qualifier del Kickoff 2027</strong> — entran Fluxo W7M (qck, tuyz, mazin, jzz, Palla), Next (RgLMeister, forbanz, Stwz1, skz, taka) y ELEVATE (kon4n, Zap, Brinks, maestr0, dth). BRASIL2002, Mafiosos y SÓ TEM VELHO reciben sus plantillas del qualifier, y nilooo pasa a llamarse Nilo.</p>
@@ -7098,11 +7110,43 @@ function ascensaoSubRanking(key, regiao, sub, override){
   }
   return rr[sub];
 }
+// Américas no formato do Kickoff 2027: NA #1 e BR #1 entram direto; os campeões de LATAM Norte e Sul
+// jogam a LATAM Final (o vencedor entra); NA #2, BR #2 e o perdedor da LATAM Final (LATAM #2) jogam o
+// Last Chance Qualifier pela última vaga.
+function ascensaoAmericasFormat(regiao){
+  if(regiao!=="AMERICAS") return false;
+  const ch = TERRITORY_CHALLENGERS[regiao]||[];
+  return ["NA","BR","LATAM_N","LATAM_S"].every(s=>ch.filter(o=>ORG_SUB[o]===s).length>=2);
+}
+// LATAM Final: [vencedor, perdedor]. Simula se ainda não rolou; override grava o resultado ao vivo.
+function ascensaoLatamFinal(key, override){
+  const c = state.carreira;
+  ascensaoSubRanking(key, "AMERICAS", "LATAM_N"); ascensaoSubRanking(key, "AMERICAS", "LATAM_S");
+  const rr = c.qualRank[key]["AMERICAS"];
+  if(override){ rr.latamFinal = override; return override; }
+  if(!rr.latamFinal){
+    const pair = [rr.LATAM_N[0], rr.LATAM_S[0]].filter(Boolean);
+    if(pair.length<2) rr.latamFinal = pair;
+    else {
+      const m = c.marketNow && c.marketNow["AMERICAS"];
+      const teams = pair.map(o=> m ? ascensaoTeamForOrg(o, "AMERICAS") : buildAscensaoOrgTeam(o, false));
+      rr.latamFinal = ascensaoRunBracketAI(shuffle(teams), TWO_TEAM_BRACKET_DEF).map(t=>t.name);
+    }
+  }
+  return rr.latamFinal;
+}
 // Formato: o campeão de cada sub-região garante uma vaga; os vices (completando 4 times com os
 // próximos colocados) disputam as vagas que sobraram numa chave de última chance.
 function ascensaoQualifierPlan(key, regiao){
   const ch = TERRITORY_CHALLENGERS[regiao]||[];
   const need = ASCENSAO_TERRITORY_SLOTS - TEAM_REGIONS[regiao].length;
+  if(ascensaoAmericasFormat(regiao)){
+    const na = ascensaoSubRanking(key, regiao, "NA"), br = ascensaoSubRanking(key, regiao, "BR");
+    const lf = ascensaoLatamFinal(key);
+    const direct = [na[0], br[0], lf[0]].filter(Boolean);
+    const contenders = [na[1], br[1], lf[1]].filter(Boolean);
+    return {direct, contenders, lastSlots: Math.max(0, Math.min(need - direct.length, contenders.length))};
+  }
   const subs = Object.keys(ASCENSAO_SUB_SLOTS[regiao]).filter(s=>ch.some(o=>ORG_SUB[o]===s));
   const ranks = subs.map(s=>ascensaoSubRanking(key, regiao, s));
   if(subs.length<=1) return {direct: (ranks[0]||[]).slice(0, need), contenders:[], lastSlots:0};
@@ -7132,7 +7176,9 @@ function ascensaoQualifiersFor(key, regiao, lastResult){
         if(plan.contenders.length<=plan.lastSlots) order = plan.contenders;
         else {
           const teams = plan.contenders.map(o=> m ? ascensaoTeamForOrg(o, regiao) : buildAscensaoOrgTeam(o, false));
-          order = teams.length===4 ? ascensaoRunBracketAI(shuffle(teams), FOUR_TEAM_BRACKET_DEF).map(t=>t.name) : ascensaoSimQualifier(teams).map(t=>t.name);
+          order = teams.length===4 ? ascensaoRunBracketAI(shuffle(teams), FOUR_TEAM_BRACKET_DEF).map(t=>t.name)
+            : teams.length===3 ? ascensaoRunBracketAI(shuffle(teams), THREE_TEAM_BRACKET_DEF).map(t=>t.name)
+            : ascensaoSimQualifier(teams).map(t=>t.name);
         }
       }
       res.push(...order.slice(0, plan.lastSlots));
@@ -7176,6 +7222,11 @@ function ascensaoFinishQualifier(key, endInfo){
   const ranking = ascensaoSimQualifier(teams).map(t=>t.name).filter(n=>n!==c.time);
   ranking.splice(Math.min(ascensaoPlacementIndex(endInfo), ranking.length), 0, c.time);
   ascensaoSubRanking(key, c.regiao, c.qualifierSub, ranking.filter(o=>ORG_SUB[o]===c.qualifierSub));
+  // Campeão de LATAM Norte ou Sul nas Américas: joga a LATAM Final ao vivo.
+  if(ascensaoAmericasFormat(c.regiao) && (c.qualifierSub==="LATAM_N" || c.qualifierSub==="LATAM_S") && ranking[0]===c.time){
+    const other = ascensaoSubRanking(key, c.regiao, c.qualifierSub==="LATAM_N" ? "LATAM_S" : "LATAM_N")[0];
+    if(other){ c.qualifierLF = [c.time, other]; return "lf"; }
+  }
   const plan = ascensaoQualifierPlan(key, c.regiao);
   if(plan.direct.includes(c.time)){ ascensaoQualifiersFor(key, c.regiao); return "yes"; }
   if(plan.lastSlots>0 && plan.contenders.length>plan.lastSlots && plan.contenders.includes(c.time)){
@@ -7196,16 +7247,45 @@ function setupAscensaoQualifierLCStage(key){
   state.campaignStats = { us: state.roster.map((p,i)=>({name:p.name, role:SLOT_ORDER[i], isCharacter:p.isCharacter, country:p.country, k:0, d:0, a:0})) };
   const others = c.qualifierLC.filter(o=>o!==c.time).map(o=>ascensaoTeamForOrg(o, c.regiao));
   state.tournament = {stage:"groups_skip", playerTeam:playerOrgTeam, ascensaoPhase:"qualifierLC", ascensaoStageKey:key};
-  buildPlayoffBracketSeeded(shuffle([playerOrgTeam, ...others]), FOUR_TEAM_BRACKET_DEF);
+  buildPlayoffBracketSeeded(shuffle([playerOrgTeam, ...others]), others.length===2 ? THREE_TEAM_BRACKET_DEF : FOUR_TEAM_BRACKET_DEF);
   advanceTournament();
 }
 function ascensaoFinishQualifierLC(key, endInfo){
   const c = state.carreira;
   const plan = ascensaoQualifierPlan(key, c.regiao);
   const teams = c.qualifierLC.map(o=> o===c.time ? ascensaoBuildPlayerTeam() : ascensaoTeamForOrg(o, c.regiao));
-  const order = ascensaoRunBracketAI(shuffle(teams), FOUR_TEAM_BRACKET_DEF).map(t=>t.name).filter(n=>n!==c.time);
+  const order = ascensaoRunBracketAI(shuffle(teams), teams.length===3 ? THREE_TEAM_BRACKET_DEF : FOUR_TEAM_BRACKET_DEF).map(t=>t.name).filter(n=>n!==c.time);
   order.splice(Math.min(ascensaoPlacementIndex(endInfo), order.length), 0, c.time);
   return ascensaoQualifiersFor(key, c.regiao, order).includes(c.time);
+}
+
+// LATAM Final ao vivo (Américas): campeão de LATAM Norte contra campeão de LATAM Sul.
+function setupAscensaoQualifierLFStage(key){
+  const c = state.carreira;
+  state.difficulty = "ascensao";
+  state.screen = "match";
+  state.journeyStageStart = state.journey.length;
+  const playerOrgTeam = ascensaoBuildPlayerTeam();
+  state.roster = playerOrgTeam.roster; state.teamName = c.time; state.headCoach = playerOrgTeam.coach; state.assistantCoach = playerOrgTeam.ac || null;
+  state.campaignStats = { us: state.roster.map((p,i)=>({name:p.name, role:SLOT_ORDER[i], isCharacter:p.isCharacter, country:p.country, k:0, d:0, a:0})) };
+  const others = c.qualifierLF.filter(o=>o!==c.time).map(o=>ascensaoTeamForOrg(o, c.regiao));
+  state.tournament = {stage:"groups_skip", playerTeam:playerOrgTeam, ascensaoPhase:"qualifierLF", ascensaoStageKey:key};
+  buildPlayoffBracketSeeded([playerOrgTeam, ...others], TWO_TEAM_BRACKET_DEF);
+  advanceTournament();
+}
+// Resultado da LATAM Final: "yes" (vaga no evento) ou "lc" (LATAM #2, vai pro Last Chance).
+function ascensaoFinishQualifierLF(key, endInfo){
+  const c = state.carreira;
+  const other = c.qualifierLF.find(o=>o!==c.time);
+  const won = endInfo.type==="champion";
+  ascensaoLatamFinal(key, won ? [c.time, other] : [other, c.time]);
+  const plan = ascensaoQualifierPlan(key, c.regiao);
+  if(plan.direct.includes(c.time)){ ascensaoQualifiersFor(key, c.regiao); return "yes"; }
+  if(plan.lastSlots>0 && plan.contenders.length>plan.lastSlots && plan.contenders.includes(c.time)){
+    c.qualifierLC = plan.contenders.slice();
+    return "lc";
+  }
+  return ascensaoQualifiersFor(key, c.regiao).includes(c.time) ? "yes" : "no";
 }
 
 /* ==========================================================
@@ -7472,7 +7552,7 @@ function currentOpponent(){
 function ascensaoContextPrefix(){
   if(state.difficulty!=="ascensao" || !state.tournament || !state.carreira) return "";
   const fase = state.tournament.ascensaoPhase;
-  const nomeCompeticao = fase==="qualifierLC" ? ascensaoStageName("ql_"+state.tournament.ascensaoStageKey) : fase==="qualifier" ? ascensaoStageName("q_"+state.tournament.ascensaoStageKey)
+  const nomeCompeticao = fase==="qualifierLC" ? ascensaoStageName("ql_"+state.tournament.ascensaoStageKey) : fase==="qualifierLF" ? ascensaoStageName("qf_"+state.tournament.ascensaoStageKey) : fase==="qualifier" ? ascensaoStageName("q_"+state.tournament.ascensaoStageKey)
     : (fase==="regional" || fase==="masters") ? ascensaoStageName(state.tournament.ascensaoStageKey)
     : fase==='mundial' ? 'Champions'
     : fase==='ewc' ? ascensaoStageName('ewc')
@@ -9597,26 +9677,31 @@ function ascensaoHandleStageEnd(endInfo){
   const c = state.carreira;
   const phase = tr.ascensaoPhase;
 
-  if(phase==="qualifier" || phase==="qualifierLC"){
+  if(phase==="qualifier" || phase==="qualifierLC" || phase==="qualifierLF"){
     const key = tr.ascensaoStageKey;
-    const lc = phase==="qualifierLC";
+    const lc = phase==="qualifierLC", lf = phase==="qualifierLF";
+    const pre = lc ? "ql_" : lf ? "qf_" : "q_";
     const placement = {type: endInfo.type, stageLabelKey: endInfo.stageLabelKey};
-    const r = lc ? (ascensaoFinishQualifierLC(key, endInfo) ? "yes" : "no") : ascensaoFinishQualifier(key, endInfo);
-    c.seasonStages.push({key:(lc?"ql_":"q_")+key, placement});
+    const r = lc ? (ascensaoFinishQualifierLC(key, endInfo) ? "yes" : "no") : lf ? ascensaoFinishQualifierLF(key, endInfo) : ascensaoFinishQualifier(key, endInfo);
+    c.seasonStages.push({key:pre+key, placement});
     let proxima, nota;
     if(r==="yes"){
       proxima = {type:"stage", key};
       nota = L3("Classificado para o "+ascensaoStageName(key), "Qualified for "+ascensaoStageName(key), "Clasificado a "+ascensaoStageName(key));
+    } else if(r==="lf"){
+      proxima = {type:"stage", key:"qf_"+key};
+      nota = L3("Campeão da sub-região: vai pra LATAM Final pela vaga", "Sub-region champion: off to the LATAM Final for a slot", "Campeón de la subregión: va a la LATAM Final por un cupo");
     } else if(r==="lc"){
       proxima = {type:"stage", key:"ql_"+key};
-      nota = L3("Vice da sub-região: vai pra chave de última chance pela vaga", "Sub-region runner-up: off to the last-chance bracket for a slot", "Subcampeón de la subregión: va a la llave de última chance por un cupo");
+      nota = lf ? L3("Perdeu a LATAM Final: vai pro Last Chance Qualifier pela vaga", "Lost the LATAM Final: off to the Last Chance Qualifier for a slot", "Perdió la LATAM Final: va al Last Chance Qualifier por un cupo")
+        : L3("Vice da sub-região: vai pra chave de última chance pela vaga", "Sub-region runner-up: off to the last-chance bracket for a slot", "Subcampeón de la subregión: va a la llave de última chance por un cupo");
     } else {
       Object.keys(TEAM_REGIONS).forEach(rg=>ascensaoSimAITerritory(key, rg));
       c.seasonStages.push({key, notQualified:true});
       proxima = ascensaoNextAction(key);
       nota = L3("Eliminado no qualifier: fora do "+ascensaoStageName(key), "Out of the qualifier: not in "+ascensaoStageName(key), "Eliminado en el qualifier: fuera de "+ascensaoStageName(key));
     }
-    ascensaoShowStageSummary(ascensaoStageName((lc?"ql_":"q_")+key), placement, null, proxima, nota, null);
+    ascensaoShowStageSummary(ascensaoStageName(pre+key), placement, null, proxima, nota, null);
     return;
   }
   if(phase==="regional" || phase==="masters"){
@@ -9999,7 +10084,7 @@ function ascensaoFinishSeason(regionalPlacement, regionalQualificou, mundialResu
 
 /* ===== VCT 2027: temporada em etapas (Kickoff, Masters 1, Cup 1, Masters 2, Cup 2, Champions) ===== */
 const ASCENSAO_STAGE_SEQ = ["kickoff","masters1","cup1","masters2","ewc","cup2","champions"];
-const ASCENSAO_STAGE_NAMES = {kickoff:"Kickoff", masters1:"Masters 1", cup1:"Cup 1", masters2:"Masters 2", cup2:"Cup 2", champions:"Champions", ewc:"EWC", q_ewc:"Qualificatória · EWC", q_kickoff:"Open Qualifier · Kickoff", ql_kickoff:"Última chance · Kickoff", ql_cup1:"Última chance · Cup 1", ql_cup2:"Última chance · Cup 2", q_cup1:"Open Qualifier · Cup 1", q_cup2:"Open Qualifier · Cup 2"};
+const ASCENSAO_STAGE_NAMES = {kickoff:"Kickoff", masters1:"Masters 1", cup1:"Cup 1", masters2:"Masters 2", cup2:"Cup 2", champions:"Champions", ewc:"EWC", q_ewc:"Qualificatória · EWC", q_kickoff:"Open Qualifier · Kickoff", ql_kickoff:"Última chance · Kickoff", ql_cup1:"Última chance · Cup 1", ql_cup2:"Última chance · Cup 2", qf_kickoff:"LATAM Final · Kickoff", qf_cup1:"LATAM Final · Cup 1", qf_cup2:"LATAM Final · Cup 2", q_cup1:"Open Qualifier · Cup 1", q_cup2:"Open Qualifier · Cup 2"};
 const ASCENSAO_TERRITORY_POINTS = [10,7,5,4,3,2,1,1,0,0,0,0];
 const ASCENSAO_MASTERS_POINTS = [20,14,10,8,5,5,3,3,1,1,1,1];
 function ascensaoStageName(key){ return ASCENSAO_STAGE_NAMES[key] || key; }
@@ -10035,6 +10120,7 @@ function ascensaoJourneyPrefix(){
   if(tr.ascensaoPhase==="regional" || tr.ascensaoPhase==="masters") return ascensaoStageName(tr.ascensaoStageKey) + " · ";
   if(tr.ascensaoPhase==="qualifier") return ascensaoStageName("q_"+tr.ascensaoStageKey) + " · ";
   if(tr.ascensaoPhase==="qualifierLC") return ascensaoStageName("ql_"+tr.ascensaoStageKey) + " · ";
+  if(tr.ascensaoPhase==="qualifierLF") return ascensaoStageName("qf_"+tr.ascensaoStageKey) + " · ";
   if(tr.ascensaoPhase==="mundial") return "Champions · ";
   if(tr.ascensaoPhase==="ewc") return ascensaoStageName("ewc") + " · ";
   if(tr.ascensaoPhase==="ewcQualifier") return ascensaoStageName("q_ewc") + " · ";
@@ -10336,6 +10422,7 @@ function ascensaoStartStage(key){
   if(key==="ewc") return setupAscensaoMundialStage({orgs: c.ewc.field, phase:"ewc", stageKey:"ewc"});
   if(key==="q_ewc") return setupAscensaoEwcQualifierStage();
   if(key.startsWith("ql_")) return setupAscensaoQualifierLCStage(key.slice(3));
+  if(key.startsWith("qf_")) return setupAscensaoQualifierLFStage(key.slice(3));
   const m = c.marketNow[c.regiao];
   return setupAscensaoRegionalStage({transferencias: m.transferencias, transferenciasCoach: m.transferenciasCoach}, key);
 }

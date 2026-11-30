@@ -56,26 +56,31 @@ function ascensaoHandleStageEnd(endInfo){
   const c = state.carreira;
   const phase = tr.ascensaoPhase;
 
-  if(phase==="qualifier" || phase==="qualifierLC"){
+  if(phase==="qualifier" || phase==="qualifierLC" || phase==="qualifierLF"){
     const key = tr.ascensaoStageKey;
-    const lc = phase==="qualifierLC";
+    const lc = phase==="qualifierLC", lf = phase==="qualifierLF";
+    const pre = lc ? "ql_" : lf ? "qf_" : "q_";
     const placement = {type: endInfo.type, stageLabelKey: endInfo.stageLabelKey};
-    const r = lc ? (ascensaoFinishQualifierLC(key, endInfo) ? "yes" : "no") : ascensaoFinishQualifier(key, endInfo);
-    c.seasonStages.push({key:(lc?"ql_":"q_")+key, placement});
+    const r = lc ? (ascensaoFinishQualifierLC(key, endInfo) ? "yes" : "no") : lf ? ascensaoFinishQualifierLF(key, endInfo) : ascensaoFinishQualifier(key, endInfo);
+    c.seasonStages.push({key:pre+key, placement});
     let proxima, nota;
     if(r==="yes"){
       proxima = {type:"stage", key};
       nota = L3("Classificado para o "+ascensaoStageName(key), "Qualified for "+ascensaoStageName(key), "Clasificado a "+ascensaoStageName(key));
+    } else if(r==="lf"){
+      proxima = {type:"stage", key:"qf_"+key};
+      nota = L3("Campeão da sub-região: vai pra LATAM Final pela vaga", "Sub-region champion: off to the LATAM Final for a slot", "Campeón de la subregión: va a la LATAM Final por un cupo");
     } else if(r==="lc"){
       proxima = {type:"stage", key:"ql_"+key};
-      nota = L3("Vice da sub-região: vai pra chave de última chance pela vaga", "Sub-region runner-up: off to the last-chance bracket for a slot", "Subcampeón de la subregión: va a la llave de última chance por un cupo");
+      nota = lf ? L3("Perdeu a LATAM Final: vai pro Last Chance Qualifier pela vaga", "Lost the LATAM Final: off to the Last Chance Qualifier for a slot", "Perdió la LATAM Final: va al Last Chance Qualifier por un cupo")
+        : L3("Vice da sub-região: vai pra chave de última chance pela vaga", "Sub-region runner-up: off to the last-chance bracket for a slot", "Subcampeón de la subregión: va a la llave de última chance por un cupo");
     } else {
       Object.keys(TEAM_REGIONS).forEach(rg=>ascensaoSimAITerritory(key, rg));
       c.seasonStages.push({key, notQualified:true});
       proxima = ascensaoNextAction(key);
       nota = L3("Eliminado no qualifier: fora do "+ascensaoStageName(key), "Out of the qualifier: not in "+ascensaoStageName(key), "Eliminado en el qualifier: fuera de "+ascensaoStageName(key));
     }
-    ascensaoShowStageSummary(ascensaoStageName((lc?"ql_":"q_")+key), placement, null, proxima, nota, null);
+    ascensaoShowStageSummary(ascensaoStageName(pre+key), placement, null, proxima, nota, null);
     return;
   }
   if(phase==="regional" || phase==="masters"){

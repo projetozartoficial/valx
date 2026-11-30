@@ -70,11 +70,43 @@ function ascensaoSubRanking(key, regiao, sub, override){
   }
   return rr[sub];
 }
+// Américas no formato do Kickoff 2027: NA #1 e BR #1 entram direto; os campeões de LATAM Norte e Sul
+// jogam a LATAM Final (o vencedor entra); NA #2, BR #2 e o perdedor da LATAM Final (LATAM #2) jogam o
+// Last Chance Qualifier pela última vaga.
+function ascensaoAmericasFormat(regiao){
+  if(regiao!=="AMERICAS") return false;
+  const ch = TERRITORY_CHALLENGERS[regiao]||[];
+  return ["NA","BR","LATAM_N","LATAM_S"].every(s=>ch.filter(o=>ORG_SUB[o]===s).length>=2);
+}
+// LATAM Final: [vencedor, perdedor]. Simula se ainda não rolou; override grava o resultado ao vivo.
+function ascensaoLatamFinal(key, override){
+  const c = state.carreira;
+  ascensaoSubRanking(key, "AMERICAS", "LATAM_N"); ascensaoSubRanking(key, "AMERICAS", "LATAM_S");
+  const rr = c.qualRank[key]["AMERICAS"];
+  if(override){ rr.latamFinal = override; return override; }
+  if(!rr.latamFinal){
+    const pair = [rr.LATAM_N[0], rr.LATAM_S[0]].filter(Boolean);
+    if(pair.length<2) rr.latamFinal = pair;
+    else {
+      const m = c.marketNow && c.marketNow["AMERICAS"];
+      const teams = pair.map(o=> m ? ascensaoTeamForOrg(o, "AMERICAS") : buildAscensaoOrgTeam(o, false));
+      rr.latamFinal = ascensaoRunBracketAI(shuffle(teams), TWO_TEAM_BRACKET_DEF).map(t=>t.name);
+    }
+  }
+  return rr.latamFinal;
+}
 // Formato: o campeão de cada sub-região garante uma vaga; os vices (completando 4 times com os
 // próximos colocados) disputam as vagas que sobraram numa chave de última chance.
 function ascensaoQualifierPlan(key, regiao){
   const ch = TERRITORY_CHALLENGERS[regiao]||[];
   const need = ASCENSAO_TERRITORY_SLOTS - TEAM_REGIONS[regiao].length;
+  if(ascensaoAmericasFormat(regiao)){
+    const na = ascensaoSubRanking(key, regiao, "NA"), br = ascensaoSubRanking(key, regiao, "BR");
+    const lf = ascensaoLatamFinal(key);
+    const direct = [na[0], br[0], lf[0]].filter(Boolean);
+    const contenders = [na[1], br[1], lf[1]].filter(Boolean);
+    return {direct, contenders, lastSlots: Math.max(0, Math.min(need - direct.length, contenders.length))};
+  }
   const subs = Object.keys(ASCENSAO_SUB_SLOTS[regiao]).filter(s=>ch.some(o=>ORG_SUB[o]===s));
   const ranks = subs.map(s=>ascensaoSubRanking(key, regiao, s));
   if(subs.length<=1) return {direct: (ranks[0]||[]).slice(0, need), contenders:[], lastSlots:0};
@@ -104,7 +136,9 @@ function ascensaoQualifiersFor(key, regiao, lastResult){
         if(plan.contenders.length<=plan.lastSlots) order = plan.contenders;
         else {
           const teams = plan.contenders.map(o=> m ? ascensaoTeamForOrg(o, regiao) : buildAscensaoOrgTeam(o, false));
-          order = teams.length===4 ? ascensaoRunBracketAI(shuffle(teams), FOUR_TEAM_BRACKET_DEF).map(t=>t.name) : ascensaoSimQualifier(teams).map(t=>t.name);
+          order = teams.length===4 ? ascensaoRunBracketAI(shuffle(teams), FOUR_TEAM_BRACKET_DEF).map(t=>t.name)
+            : teams.length===3 ? ascensaoRunBracketAI(shuffle(teams), THREE_TEAM_BRACKET_DEF).map(t=>t.name)
+            : ascensaoSimQualifier(teams).map(t=>t.name);
         }
       }
       res.push(...order.slice(0, plan.lastSlots));
@@ -148,6 +182,11 @@ function ascensaoFinishQualifier(key, endInfo){
   const ranking = ascensaoSimQualifier(teams).map(t=>t.name).filter(n=>n!==c.time);
   ranking.splice(Math.min(ascensaoPlacementIndex(endInfo), ranking.length), 0, c.time);
   ascensaoSubRanking(key, c.regiao, c.qualifierSub, ranking.filter(o=>ORG_SUB[o]===c.qualifierSub));
+  // Campeão de LATAM Norte ou Sul nas Américas: joga a LATAM Final ao vivo.
+  if(ascensaoAmericasFormat(c.regiao) && (c.qualifierSub==="LATAM_N" || c.qualifierSub==="LATAM_S") && ranking[0]===c.time){
+    const other = ascensaoSubRanking(key, c.regiao, c.qualifierSub==="LATAM_N" ? "LATAM_S" : "LATAM_N")[0];
+    if(other){ c.qualifierLF = [c.time, other]; return "lf"; }
+  }
   const plan = ascensaoQualifierPlan(key, c.regiao);
   if(plan.direct.includes(c.time)){ ascensaoQualifiersFor(key, c.regiao); return "yes"; }
   if(plan.lastSlots>0 && plan.contenders.length>plan.lastSlots && plan.contenders.includes(c.time)){
@@ -168,14 +207,43 @@ function setupAscensaoQualifierLCStage(key){
   state.campaignStats = { us: state.roster.map((p,i)=>({name:p.name, role:SLOT_ORDER[i], isCharacter:p.isCharacter, country:p.country, k:0, d:0, a:0})) };
   const others = c.qualifierLC.filter(o=>o!==c.time).map(o=>ascensaoTeamForOrg(o, c.regiao));
   state.tournament = {stage:"groups_skip", playerTeam:playerOrgTeam, ascensaoPhase:"qualifierLC", ascensaoStageKey:key};
-  buildPlayoffBracketSeeded(shuffle([playerOrgTeam, ...others]), FOUR_TEAM_BRACKET_DEF);
+  buildPlayoffBracketSeeded(shuffle([playerOrgTeam, ...others]), others.length===2 ? THREE_TEAM_BRACKET_DEF : FOUR_TEAM_BRACKET_DEF);
   advanceTournament();
 }
 function ascensaoFinishQualifierLC(key, endInfo){
   const c = state.carreira;
   const plan = ascensaoQualifierPlan(key, c.regiao);
   const teams = c.qualifierLC.map(o=> o===c.time ? ascensaoBuildPlayerTeam() : ascensaoTeamForOrg(o, c.regiao));
-  const order = ascensaoRunBracketAI(shuffle(teams), FOUR_TEAM_BRACKET_DEF).map(t=>t.name).filter(n=>n!==c.time);
+  const order = ascensaoRunBracketAI(shuffle(teams), teams.length===3 ? THREE_TEAM_BRACKET_DEF : FOUR_TEAM_BRACKET_DEF).map(t=>t.name).filter(n=>n!==c.time);
   order.splice(Math.min(ascensaoPlacementIndex(endInfo), order.length), 0, c.time);
   return ascensaoQualifiersFor(key, c.regiao, order).includes(c.time);
+}
+
+// LATAM Final ao vivo (Américas): campeão de LATAM Norte contra campeão de LATAM Sul.
+function setupAscensaoQualifierLFStage(key){
+  const c = state.carreira;
+  state.difficulty = "ascensao";
+  state.screen = "match";
+  state.journeyStageStart = state.journey.length;
+  const playerOrgTeam = ascensaoBuildPlayerTeam();
+  state.roster = playerOrgTeam.roster; state.teamName = c.time; state.headCoach = playerOrgTeam.coach; state.assistantCoach = playerOrgTeam.ac || null;
+  state.campaignStats = { us: state.roster.map((p,i)=>({name:p.name, role:SLOT_ORDER[i], isCharacter:p.isCharacter, country:p.country, k:0, d:0, a:0})) };
+  const others = c.qualifierLF.filter(o=>o!==c.time).map(o=>ascensaoTeamForOrg(o, c.regiao));
+  state.tournament = {stage:"groups_skip", playerTeam:playerOrgTeam, ascensaoPhase:"qualifierLF", ascensaoStageKey:key};
+  buildPlayoffBracketSeeded([playerOrgTeam, ...others], TWO_TEAM_BRACKET_DEF);
+  advanceTournament();
+}
+// Resultado da LATAM Final: "yes" (vaga no evento) ou "lc" (LATAM #2, vai pro Last Chance).
+function ascensaoFinishQualifierLF(key, endInfo){
+  const c = state.carreira;
+  const other = c.qualifierLF.find(o=>o!==c.time);
+  const won = endInfo.type==="champion";
+  ascensaoLatamFinal(key, won ? [c.time, other] : [other, c.time]);
+  const plan = ascensaoQualifierPlan(key, c.regiao);
+  if(plan.direct.includes(c.time)){ ascensaoQualifiersFor(key, c.regiao); return "yes"; }
+  if(plan.lastSlots>0 && plan.contenders.length>plan.lastSlots && plan.contenders.includes(c.time)){
+    c.qualifierLC = plan.contenders.slice();
+    return "lc";
+  }
+  return ascensaoQualifiersFor(key, c.regiao).includes(c.time) ? "yes" : "no";
 }
