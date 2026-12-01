@@ -277,6 +277,9 @@ const I18N = {
       `},
     ],
     changelogSections:[
+      {title:"v 1.21 → v 1.22", body:`
+        <p><strong>China National Tournament S7</strong> — a qualificação da China agora tem os 16 times das Finals do CNT: os 6 do Pro Qualifier (Any Questions Gaming, Unsettled Resentment, Young Gaming, Victory No Limits Gaming, FunPlus Phoenix e A Team), mais KeepBest Gaming, Second E-sport Club, DMY, WLH, XXX, Happy Vegetable Gaming, JXG, SAN, ZOP, NJB, MXG e ZGT. UR e VLG passam a usar os nomes completos. Havoc Yonder Gaming, LGD Gaming, TEC e XJG saem do jogo. A Nova Esports ganha o elenco completo (GREEN, cb, GuanG, qiutiaN, Ezeir e swagzor de reserva).</p>
+      `},
       {title:"v 1.20 → v 1.21", body:`
         <p><strong>Rumo à Ascensão · formato real de 2027 em todos os territórios</strong> — vale pro Kickoff, pra Cup 1 e pra Cup 2:</p>
         <p><strong>EMEA:</strong> Europa 2 vagas, Türkiye 1 e MENA 1. MENA virou sub-região própria, com Team Stallions, No Org No Problem, Mix My Miks e Gamax Esports.</p>
@@ -663,6 +666,9 @@ const I18N = {
       `},
     ],
     changelogSections:[
+      {title:"v 1.21 → v 1.22", body:`
+        <p><strong>China National Tournament S7</strong> — China qualification now has the 16 teams from the CNT Finals: the 6 from the Pro Qualifier (Any Questions Gaming, Unsettled Resentment, Young Gaming, Victory No Limits Gaming, FunPlus Phoenix and A Team), plus KeepBest Gaming, Second E-sport Club, DMY, WLH, XXX, Happy Vegetable Gaming, JXG, SAN, ZOP, NJB, MXG and ZGT. UR and VLG now use their full names. Havoc Yonder Gaming, LGD Gaming, TEC and XJG leave the game. Nova Esports gets its full roster (GREEN, cb, GuanG, qiutiaN, Ezeir, with swagzor as sub).</p>
+      `},
       {title:"v 1.20 → v 1.21", body:`
         <p><strong>Road to Ascension · real 2027 format in every territory</strong> — it applies to Kickoff, Cup 1 and Cup 2:</p>
         <p><strong>EMEA:</strong> Europe 2 slots, Türkiye 1 and MENA 1. MENA is now its own sub-region, with Team Stallions, No Org No Problem, Mix My Miks and Gamax Esports.</p>
@@ -1049,6 +1055,9 @@ const I18N = {
       `},
     ],
     changelogSections:[
+      {title:"v 1.21 → v 1.22", body:`
+        <p><strong>China National Tournament S7</strong> — la clasificación de China ahora tiene los 16 equipos de las Finals del CNT: los 6 del Pro Qualifier (Any Questions Gaming, Unsettled Resentment, Young Gaming, Victory No Limits Gaming, FunPlus Phoenix y A Team), más KeepBest Gaming, Second E-sport Club, DMY, WLH, XXX, Happy Vegetable Gaming, JXG, SAN, ZOP, NJB, MXG y ZGT. UR y VLG pasan a usar sus nombres completos. Havoc Yonder Gaming, LGD Gaming, TEC y XJG salen del juego. Nova Esports recibe su plantilla completa (GREEN, cb, GuanG, qiutiaN, Ezeir y swagzor de suplente).</p>
+      `},
       {title:"v 1.20 → v 1.21", body:`
         <p><strong>Rumbo al Ascenso · formato real de 2027 en todos los territorios</strong> — vale para el Kickoff, la Cup 1 y la Cup 2:</p>
         <p><strong>EMEA:</strong> Europa 2 cupos, Türkiye 1 y MENA 1. MENA ahora es una subregión propia, con Team Stallions, No Org No Problem, Mix My Miks y Gamax Esports.</p>
