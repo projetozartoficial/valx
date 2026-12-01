@@ -142,7 +142,7 @@ const WC_SELECOES = {
     coaches: ["Fayde"],
   },
   "Finland": {
-    players: ["Derke","Jamppi","Yohpa_","KingTitoune5","poethFPS","Kajuksz","H1ber","iluri","Famsii","hoody","Snowi"],
+    players: ["Derke","Jamppi","Yohpa","TITOUNE","poeth","Kajuks","H1ber","iluri","Famsii","hoody","Snowi"],
     coaches: ["KUNDIKUNDI","finalmoment"],
   },
   "Lithuania": {

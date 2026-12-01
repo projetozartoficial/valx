@@ -39,7 +39,7 @@ const TEAM_REGIONS = {
 // Times não parceiros (Challengers/Game Changers): entram no Kickoff/Cups via qualifier.
 const TERRITORY_CHALLENGERS = {
   "AMERICAS": ["Shopify Rebellion", "Cloud9", "ENVY", "Shopify Rebellion Gold", "FlyQuest", "Masterclass", "Arashi", "2GAME Esports", "PxS' team", "Winthrop University", "9z", "Untamable Beasts", "Team Solid", "Yellow Dragon Gaming", "Evictix", "OAFS", "Wildcard", "YFP", "QoR", "Fluxo W7M", "Next", "ELEVATE", "University War", "LEONES", "FUEGO", "Chivas Esports", "Contra", "EL LEGADO", "counterfeit", "TIME DO B3M", "SÓ TEM VELHO", "Rejects", "BRASIL2002", "NXG", "X-MEN", "0 intelecto", "ARRANCA DREAMS", "Mafiosos", "Master Bank", "505", "Old School Krew", "Squirtle Rangers", "STREAMER ARENA", "ARG.MIX", "fracasados ny", "MALAJUNTA", "TRAMITE"],
-  "EMEA": ["R8 Esports", "Barça eSports", "Mandatory", "Team Stallions", "Beşiktaş Esports", "UCAM Esports", "Aurora Gaming", "F9 EICAR", "NAVI Junior", "WIP Esports", "Joblife", "NKVT", "Eternal Fire", "Galatasaray Esports", "Eintracht Frankfurt", "Misa Esports", "Trigon Titans", "No Org No Problem", "Mix My Miks", "Gamax Esports"],
+  "EMEA": ["R8 Esports", "Barça eSports", "Mandatory", "Team Stallions", "Beşiktaş Esports", "UCAM Esports", "Aurora Gaming", "F9 EICAR", "NAVI Junior", "WIP Esports", "Joblife", "NKVT", "Eternal Fire", "Galatasaray Esports", "Eintracht Frankfurt", "Misa Esports", "Trigon Titans", "No Org No Problem", "Mix My Miks", "Gamax Esports", "MIR", "GIANTX", "Enterprise Esports", "xXxMasterProMegaTeamxXx", "Pixel Lumina", "CGN Esports", "La Masia"],
   "PACIFIC": ["VARREL", "Murash Gaming", "Alter Ego × Kertanegara", "BOOM Esports", "QT DIG", "Nongshim RedForce", "Revenant XSpark", "Kryon Esports", "GodLike Esports", "MeatZn", "Bonkers"],
   "CN": ["A Team", "Victory No Limits Gaming", "KeepBest Gaming", "Second E-sport Club", "Any Questions Gaming", "Young Gaming", "FunPlus Phoenix", "Unsettled Resentment", "DMY", "WLH", "XXX", "Happy Vegetable Gaming", "JXG", "SAN", "ZOP", "NJB", "MXG", "ZGT", "Dragon Ranger Gaming", "Nova Esports"],
 };
@@ -62,8 +62,8 @@ const ORG_SUB = {};
     NA:["Sentinels","100 Thieves","G2 Esports","NRG","Shopify Rebellion","Cloud9","ENVY","Shopify Rebellion Gold","FlyQuest","Masterclass","2GAME Esports","Winthrop University","Untamable Beasts","Evictix","OAFS","Wildcard","YFP","QoR","PxS' team","Yellow Dragon Gaming","counterfeit","Rejects","NXG","X-MEN"],
     LATAM_N:["LEONES","FUEGO","Chivas Esports","Contra","505","Old School Krew","Squirtle Rangers","STREAMER ARENA"],
     LATAM_S:["KRÜ Visa","Leviatán Esports","9z","Arashi","EL LEGADO","University War","ARG.MIX","fracasados ny","MALAJUNTA","TRAMITE"],
-    EU:["Team Vitality","FNATIC","Team Liquid","Team Heretics","Karmine Corp","Gentle Mates","Barça eSports","Mandatory","UCAM Esports","F9 EICAR","NAVI Junior","WIP Esports","Joblife","NKVT","Eintracht Frankfurt"],
-    TR:["FUT Esports","BBL Esports","R8 Esports","Beşiktaş Esports","Aurora Gaming","Eternal Fire","Galatasaray Esports","Misa Esports","Trigon Titans"],
+    EU:["Team Vitality","FNATIC","Team Liquid","Team Heretics","Karmine Corp","Gentle Mates","Barça eSports","Mandatory","UCAM Esports","F9 EICAR","NAVI Junior","WIP Esports","Joblife","NKVT","Eintracht Frankfurt","Aurora Gaming","MIR","GIANTX","Enterprise Esports","xXxMasterProMegaTeamxXx","Pixel Lumina","CGN Esports","La Masia"],
+    TR:["FUT Esports","BBL Esports","R8 Esports","Beşiktaş Esports","Eternal Fire","Galatasaray Esports","Misa Esports","Trigon Titans"],
     MENA:["Team Stallions","No Org No Problem","Mix My Miks","Gamax Esports"],
     SA:["Revenant XSpark","Kryon Esports","GodLike Esports"],
     OCE:["MeatZn","Bonkers"],
