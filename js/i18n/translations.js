@@ -277,6 +277,9 @@ const I18N = {
       `},
     ],
     changelogSections:[
+      {title:"v 1.24 → v 1.25", body:`
+• Elencos de 1º de dezembro em todas as regiões: parceiros, Swiss Stage das Américas (NA, Brasil, LATAM Norte e Sul), Europa, Turquia, Pacific e China. Entram SaD Esports, Xora Esports e Maryville University; QoR agora é QoR Gaming.
+• Jogadores que não estão nos elencos de 2027 nem na lista de agentes livres saíram do jogo. Ficaram só os necessários pra completar as seleções da ENC.`},
       {title:"v 1.23 → v 1.24", body:`
 • Pacific: os times do Sudeste Asiático agora jogam o qualifier do seu país (Vietnã, Tailândia, SEA 1, SEA 2, Indonésia). Os campeões (2 da Tailândia) e os convidados BOOM Team Secret e Sharper Esports disputam os SEA Qualifier Playoffs: o 1º vai pro evento e o 2º vai pro Last Chance.
 • BOOM Esports agora é BOOM Team Secret, com elenco atualizado; Sharper Esports entra no jogo.`},
@@ -675,6 +678,9 @@ const I18N = {
       `},
     ],
     changelogSections:[
+      {title:"v 1.24 → v 1.25", body:`
+• December 1st rosters for every region: partners, Americas Swiss Stage (NA, Brazil, LATAM North and South), Europe, Türkiye, Pacific and China. SaD Esports, Xora Esports and Maryville University join; QoR is now QoR Gaming.
+• Players outside the 2027 rosters and the free-agent list were removed. Only those needed to complete ENC national teams remain.`},
       {title:"v 1.23 → v 1.24", body:`
 • Pacific: Southeast Asian teams now play their national qualifier (Vietnam, Thailand, SEA 1, SEA 2, Indonesia). The winners (2 from Thailand) and invited teams BOOM Team Secret and Sharper Esports play the SEA Qualifier Playoffs: 1st goes to the event, 2nd to the Last Chance.
 • BOOM Esports is now BOOM Team Secret with an updated roster; Sharper Esports joins the game.`},
@@ -1073,6 +1079,9 @@ const I18N = {
       `},
     ],
     changelogSections:[
+      {title:"v 1.24 → v 1.25", body:`
+• Plantillas del 1 de diciembre en todas las regiones: partners, Swiss Stage de las Américas (NA, Brasil, LATAM Norte y Sur), Europa, Turquía, Pacific y China. Entran SaD Esports, Xora Esports y Maryville University; QoR ahora es QoR Gaming.
+• Los jugadores fuera de las plantillas 2027 y de la lista de agentes libres salieron del juego. Solo quedan los necesarios para completar las selecciones de la ENC.`},
       {title:"v 1.23 → v 1.24", body:`
 • Pacific: los equipos del Sudeste Asiático ahora juegan el qualifier de su país (Vietnam, Tailandia, SEA 1, SEA 2, Indonesia). Los campeones (2 de Tailandia) y los invitados BOOM Team Secret y Sharper Esports juegan los SEA Qualifier Playoffs: el 1º va al evento y el 2º al Last Chance.
 • BOOM Esports ahora es BOOM Team Secret con plantilla actualizada; entra Sharper Esports.`},
