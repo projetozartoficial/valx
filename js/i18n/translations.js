@@ -277,6 +277,12 @@ const I18N = {
       `},
     ],
     changelogSections:[
+      {title:"v 1.20 → v 1.21", body:`
+        <p><strong>Rumo à Ascensão · formato real de 2027 em todos os territórios</strong> — vale pro Kickoff, pra Cup 1 e pra Cup 2:</p>
+        <p><strong>EMEA:</strong> Europa 2 vagas, Türkiye 1 e MENA 1. MENA virou sub-região própria, com Team Stallions, No Org No Problem, Mix My Miks e Gamax Esports.</p>
+        <p><strong>Pacific:</strong> Coreia 1, Japão 1 e SEA 1. A última vaga sai de um Last Chance de 4 times: SEA #2, os 2 primeiros do Sul da Ásia e o campeão da Oceania. Entram Revenant XSpark, Kryon Esports, GodLike Esports (Sul da Ásia), MeatZn e Bonkers (Oceania).</p>
+        <p><strong>China:</strong> Dragon Ranger Gaming e Nova Esports, convidados pelo Threshold, entram direto. As 2 vagas restantes saem do China National Tournament.</p>
+      `},
       {title:"v 1.19 → v 1.20", body:`
         <p><strong>Aviso de erro na tela</strong> — se algo der errado no jogo, aparece uma caixa vermelha embaixo com o erro, pra dar pra mandar um print.</p>
       `},
@@ -657,6 +663,12 @@ const I18N = {
       `},
     ],
     changelogSections:[
+      {title:"v 1.20 → v 1.21", body:`
+        <p><strong>Road to Ascension · real 2027 format in every territory</strong> — it applies to Kickoff, Cup 1 and Cup 2:</p>
+        <p><strong>EMEA:</strong> Europe 2 slots, Türkiye 1 and MENA 1. MENA is now its own sub-region, with Team Stallions, No Org No Problem, Mix My Miks and Gamax Esports.</p>
+        <p><strong>Pacific:</strong> Korea 1, Japan 1 and SEA 1. The last slot comes from a 4-team Last Chance: SEA #2, the top 2 from South Asia and the Oceania champion. Revenant XSpark, Kryon Esports, GodLike Esports (South Asia), MeatZn and Bonkers (Oceania) join the game.</p>
+        <p><strong>China:</strong> Dragon Ranger Gaming and Nova Esports, guests through Threshold, go straight in. The other 2 slots come from the China National Tournament.</p>
+      `},
       {title:"v 1.19 → v 1.20", body:`
         <p><strong>On-screen error notice</strong> — if something goes wrong in the game, a red box shows the error at the bottom so you can send a screenshot.</p>
       `},
@@ -1037,6 +1049,12 @@ const I18N = {
       `},
     ],
     changelogSections:[
+      {title:"v 1.20 → v 1.21", body:`
+        <p><strong>Rumbo al Ascenso · formato real de 2027 en todos los territorios</strong> — vale para el Kickoff, la Cup 1 y la Cup 2:</p>
+        <p><strong>EMEA:</strong> Europa 2 cupos, Türkiye 1 y MENA 1. MENA ahora es una subregión propia, con Team Stallions, No Org No Problem, Mix My Miks y Gamax Esports.</p>
+        <p><strong>Pacific:</strong> Corea 1, Japón 1 y SEA 1. El último cupo sale de un Last Chance de 4 equipos: SEA #2, los 2 primeros del Sur de Asia y el campeón de Oceanía. Entran Revenant XSpark, Kryon Esports, GodLike Esports (Sur de Asia), MeatZn y Bonkers (Oceanía).</p>
+        <p><strong>China:</strong> Dragon Ranger Gaming y Nova Esports, invitados por el Threshold, entran directo. Los otros 2 cupos salen del China National Tournament.</p>
+      `},
       {title:"v 1.19 → v 1.20", body:`
         <p><strong>Aviso de error en pantalla</strong> — si algo falla en el juego, aparece una caja roja abajo con el error, para poder mandar una captura.</p>
       `},

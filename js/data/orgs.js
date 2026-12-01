@@ -39,20 +39,21 @@ const TEAM_REGIONS = {
 // Times não parceiros (Challengers/Game Changers): entram no Kickoff/Cups via qualifier.
 const TERRITORY_CHALLENGERS = {
   "AMERICAS": ["Shopify Rebellion", "Cloud9", "ENVY", "Shopify Rebellion Gold", "FlyQuest", "Masterclass", "Arashi", "2GAME Esports", "PxS' team", "Winthrop University", "9z", "Untamable Beasts", "Team Solid", "Yellow Dragon Gaming", "Evictix", "OAFS", "Wildcard", "YFP", "QoR", "Fluxo W7M", "Next", "ELEVATE", "University War", "LEONES", "FUEGO", "Chivas Esports", "Contra", "EL LEGADO", "counterfeit", "TIME DO B3M", "SÓ TEM VELHO", "Rejects", "BRASIL2002", "NXG", "X-MEN", "0 intelecto", "ARRANCA DREAMS", "Mafiosos", "Master Bank", "505", "Old School Krew", "Squirtle Rangers", "STREAMER ARENA", "ARG.MIX", "fracasados ny", "MALAJUNTA", "TRAMITE"],
-  "EMEA": ["R8 Esports", "Barça eSports", "Mandatory", "Team Stallions", "Beşiktaş Esports", "UCAM Esports", "Aurora Gaming", "F9 EICAR", "NAVI Junior", "WIP Esports", "Joblife", "NKVT", "Eternal Fire", "Galatasaray Esports", "Eintracht Frankfurt", "Misa Esports", "Trigon Titans"],
-  "PACIFIC": ["VARREL", "Murash Gaming", "Alter Ego × Kertanegara", "BOOM Esports", "QT DIG", "Nongshim RedForce"],
-  "CN": ["UR", "Havoc Yonder Gaming", "Any Questions Gaming", "LGD Gaming", "TEC", "KeepBest Gaming", "VLG", "XJG", "Young Gaming"],
+  "EMEA": ["R8 Esports", "Barça eSports", "Mandatory", "Team Stallions", "Beşiktaş Esports", "UCAM Esports", "Aurora Gaming", "F9 EICAR", "NAVI Junior", "WIP Esports", "Joblife", "NKVT", "Eternal Fire", "Galatasaray Esports", "Eintracht Frankfurt", "Misa Esports", "Trigon Titans", "No Org No Problem", "Mix My Miks", "Gamax Esports"],
+  "PACIFIC": ["VARREL", "Murash Gaming", "Alter Ego × Kertanegara", "BOOM Esports", "QT DIG", "Nongshim RedForce", "Revenant XSpark", "Kryon Esports", "GodLike Esports", "MeatZn", "Bonkers"],
+  "CN": ["UR", "Havoc Yonder Gaming", "Any Questions Gaming", "LGD Gaming", "TEC", "KeepBest Gaming", "VLG", "XJG", "Young Gaming", "Dragon Ranger Gaming", "Nova Esports"],
 };
 function territoryAllOrgs(r){ return [...(TEAM_REGIONS[r]||[]), ...(TERRITORY_CHALLENGERS[r]||[])]; }
 const ORG_TERRITORY = {};
 Object.keys(TEAM_REGIONS).forEach(r=>territoryAllOrgs(r).forEach(o=>{ ORG_TERRITORY[o]=r; }));
 function orgIsPartner(org){ const r=ORG_TERRITORY[org]; return !!(r && TEAM_REGIONS[r].includes(org)); }
 // Sub-regiões (circuitos de Open Qualifier) de cada território: o campeão de cada uma garante 1 vaga e os vices disputam as que sobram.
+const ASCENSAO_FIXED_GUESTS = { CN:["Dragon Ranger Gaming","Nova Esports"] };
 const ASCENSAO_SUB_SLOTS = {
   AMERICAS:{NA:1, BR:1, LATAM_N:1, LATAM_S:1},
-  EMEA:{EU:3, TR:1},
-  PACIFIC:{KR:1, JP:1, SEA:2},
-  CN:{CN:4},
+  EMEA:{EU:2, TR:1, MENA:1},
+  PACIFIC:{KR:1, JP:1, SEA:1, SA:0, OCE:0},
+  CN:{CN:2},
 };
 const ORG_SUB = {};
 (function(){
@@ -62,16 +63,21 @@ const ORG_SUB = {};
     LATAM_N:["LEONES","FUEGO","Chivas Esports","Contra","505","Old School Krew","Squirtle Rangers","STREAMER ARENA"],
     LATAM_S:["KRÜ Visa","Leviatán Esports","9z","Arashi","EL LEGADO","University War","ARG.MIX","fracasados ny","MALAJUNTA","TRAMITE"],
     EU:["Team Vitality","FNATIC","Team Liquid","Team Heretics","Karmine Corp","Gentle Mates","Barça eSports","Mandatory","UCAM Esports","F9 EICAR","NAVI Junior","WIP Esports","Joblife","NKVT","Eintracht Frankfurt"],
-    TR:["FUT Esports","BBL Esports","R8 Esports","Team Stallions","Beşiktaş Esports","Aurora Gaming","Eternal Fire","Galatasaray Esports","Misa Esports","Trigon Titans"],
+    TR:["FUT Esports","BBL Esports","R8 Esports","Beşiktaş Esports","Aurora Gaming","Eternal Fire","Galatasaray Esports","Misa Esports","Trigon Titans"],
+    MENA:["Team Stallions","No Org No Problem","Mix My Miks","Gamax Esports"],
+    SA:["Revenant XSpark","Kryon Esports","GodLike Esports"],
+    OCE:["MeatZn","Bonkers"],
     KR:["T1","Gen.G","Murash Gaming","Nongshim RedForce"],
     JP:["ZETA DIVISION","Crazy Raccoon","QT DIG","VARREL"],
     SEA:["Paper Rex","Rex Regum Qeon","FULL SENSE","GAM Esports","Alter Ego × Kertanegara","BOOM Esports"],
   };
   Object.entries(m).forEach(([s,l])=>l.forEach(o=>{ ORG_SUB[o]=s; }));
   territoryAllOrgs("CN").forEach(o=>{ ORG_SUB[o]="CN"; });
+  // Convidados da China (Threshold 2026): entram direto no Kickoff e nas Cups, sem jogar o qualifier.
+  ASCENSAO_FIXED_GUESTS.CN.forEach(o=>{ ORG_SUB[o]="CN_VIS"; });
 })();
 function subLabel(s){
-  return ({BR:"Brasil", LATAM_N:L3("LATAM Norte","LATAM North","LATAM Norte"), LATAM_S:L3("LATAM Sul","LATAM South","LATAM Sur"), NA:"NA", EU:L3("Europa","Europe","Europa"), TR:L3("Turquia e MENA","Turkey & MENA","Turquía y MENA"), KR:L3("Coreia","Korea","Corea"), JP:L3("Japão","Japan","Japón"), SEA:L3("Sudeste Asiático","Southeast Asia","Sudeste Asiático"), CN:"China"})[s] || s;
+  return ({BR:"Brasil", LATAM_N:L3("LATAM Norte","LATAM North","LATAM Norte"), LATAM_S:L3("LATAM Sul","LATAM South","LATAM Sur"), NA:"NA", EU:L3("Europa","Europe","Europa"), TR:L3("Turquia","Türkiye","Turquía"), MENA:"MENA", SA:L3("Sul da Ásia","South Asia","Sur de Asia"), OCE:"Oceania", CN_VIS:L3("Convidados","Guests","Invitados"), KR:L3("Coreia","Korea","Corea"), JP:L3("Japão","Japan","Japón"), SEA:L3("Sudeste Asiático","Southeast Asia","Sudeste Asiático"), CN:"China"})[s] || s;
 }
 // Alguns nomes em TEAM_REGIONS já existem em TEAM_NAMES com grafia um pouco diferente —
 // esse mapa aproveita o rating de quem já existe em vez de recalcular do zero.

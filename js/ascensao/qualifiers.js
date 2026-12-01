@@ -36,6 +36,7 @@ function ascensaoQualifierField(regiao, sub, playerOrg, snapshot){
 function ascensaoNeedsLiveQualifier(regiao){
   const c = state.carreira;
   if(!c.time || orgIsPartner(c.time)) return false;
+  if((ASCENSAO_FIXED_GUESTS[regiao]||[]).includes(c.time)) return false; // convidado: vai direto pro evento
   const ch = TERRITORY_CHALLENGERS[regiao]||[];
   return ch.length>=8 && ch.filter(o=>ORG_SUB[o]===ORG_SUB[c.time]).length>=2;
 }
@@ -107,13 +108,20 @@ function ascensaoQualifierPlan(key, regiao){
     const contenders = [na[1], br[1], lf[1]].filter(Boolean);
     return {direct, contenders, lastSlots: Math.max(0, Math.min(need - direct.length, contenders.length))};
   }
-  const subs = Object.keys(ASCENSAO_SUB_SLOTS[regiao]).filter(s=>ch.some(o=>ORG_SUB[o]===s));
-  const ranks = subs.map(s=>ascensaoSubRanking(key, regiao, s));
-  if(subs.length<=1) return {direct: (ranks[0]||[]).slice(0, need), contenders:[], lastSlots:0};
-  const direct = ranks.map(r=>r[0]).filter(Boolean);
-  const contenders = [];
-  for(let place=1; contenders.length<4 && place<10; place++){
-    ranks.forEach(r=>{ if(r[place] && contenders.length<4) contenders.push(r[place]); });
+  // Formato do Kickoff 2027 (também usado na Cup 1 e na Cup 2):
+  //  EMEA: Europa 2, Türkiye 1, MENA 1 (sem Last Chance).
+  //  Pacific: Coreia 1, Japão 1, SEA 1; Last Chance de 4 com SEA #2, Sul da Ásia #1 e #2 e Oceania #1.
+  //  China: os 2 convidados (Threshold) entram direto; o China National Tournament dá as 2 vagas restantes.
+  const slots = ASCENSAO_SUB_SLOTS[regiao] || {};
+  const guests = (ASCENSAO_FIXED_GUESTS[regiao]||[]).filter(o=>ch.includes(o));
+  const direct = guests.slice();
+  Object.keys(slots).forEach(s=>{
+    if(slots[s]>0 && ch.some(o=>ORG_SUB[o]===s)) direct.push(...ascensaoSubRanking(key, regiao, s).slice(0, slots[s]));
+  });
+  let contenders = [];
+  if(regiao==="PACIFIC"){
+    const sea = ascensaoSubRanking(key, regiao, "SEA"), sa = ascensaoSubRanking(key, regiao, "SA"), oce = ascensaoSubRanking(key, regiao, "OCE");
+    contenders = [sea[1], sa[0], sa[1], oce[0]].filter(Boolean);
   }
   const lastSlots = Math.max(0, Math.min(need - direct.length, contenders.length));
   return {direct, contenders, lastSlots};
