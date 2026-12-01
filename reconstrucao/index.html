@@ -871,6 +871,9 @@ const POOL = [
   {name:"NoMan", roles:["flex", "duelist", "sentinel"], overall:84, tags:["clutch","utility","lurker","entry"]},
   {name:"moose", roles:["controller","sentinel"], overall:84, tags:["clutch","utility","lurker"]},
   // ===== VCT 2027 (estimados) =====
+  // Pacific Kickoff · SEA Qualifier Playoffs (convidados) (função e overall estimados)
+  {name:"Laz", roles:["flex", "sentinel"], overall:83, tags:["lurker"]},
+  {name:"niffy", roles:["flex", "initiator"], overall:82, tags:["utility"]},
   // Pacific Kickoff · Japan Qualifier (função e overall estimados)
   {name:"Minty", roles:["flex", "duelist"], overall:81, tags:["entry"]},
   {name:"popogachi", roles:["flex", "initiator"], overall:81, tags:["utility"]},
@@ -1348,8 +1351,8 @@ const POOL = [
   {name:"ray4c", roles:["flex"], overall:81, tags:["clutch"]},
   {name:"Xan", roles:["duelist"], overall:82, tags:["entry"]},
   {name:"kellyS", roles:["initiator", "duelist", "controller", "flex"], overall:83, tags:["utility"]},
-  {name:"iceyyzx", roles:["controller"], overall:83, tags:["utility"]},
-  {name:"natzVAL_", roles:["sentinel"], overall:84, tags:["lurker"]},
+  {name:"Iceyyy", roles:["controller"], overall:83, tags:["utility"]},
+  {name:"natz", roles:["sentinel"], overall:84, tags:["lurker"]},
   {name:"NcSlasher", roles:["flex", "controller", "initiator"], overall:83, tags:["clutch", "igl"]},
   {name:"TenTen", roles:["controller", "duelist", "flex", "initiator"], overall:85, tags:["utility"]},
   {name:"Yuran", roles:["sentinel", "duelist", "initiator", "controller", "flex"], overall:83, tags:["lurker"]},
@@ -2512,6 +2515,14 @@ const PLAYER_COUNTRY = {
   "kushy":"ID",
   "ken":"JP",
   "yatsuka":"JP",
+  "niffy":"TH",
+  "Laz":"TH",
+  "Apinya":"TH",
+  "Kadoom":"TH",
+  "PTC":"TH",
+  "kellyS":"PH",
+  "Xan":"MY",
+  "NcSlasher":"ID",
   "kellsea":"JP",
   "ayuta":"JP",
   "yuki":"JP",
@@ -3070,7 +3081,7 @@ const PLAYER_COUNTRY = {
   "ray4c":"ID",
   "xan":"ID",
   "kellys":"PH",
-  "iceyyzx":"ID",
+  "Iceyyy":"ID",
   "natzval_":"ID",
   "ncslasher":"ID",
   "tenten":"JP",
@@ -4721,6 +4732,7 @@ const ASCENSAO_TEAM_ROSTERS = {
   "LFT": {players:["fukukeN", "Anthem", "Medusa", "TENNN", "ryota-"], reserve:["winnable"], coach:null, ac:null},
   "SCARZ": {players:["gray", "yamahamu", "YamadaTaroNO1", "thiefy", "Kellan"], reserve:["SacrificE"], coach:null, ac:null},
   "amenochihare": {players:["Sayu", "yurimu", "yuki", "ayuta", "kellsea"], reserve:[], coach:null, ac:null},
+  "Sharper Esports": {players:["PTC", "Kadoom", "Apinya", "Laz", "niffy"], reserve:[], coach:null, ac:null},
   "Revenant XSpark": {players:["Lightningfast", "hellff", "Hoax", "deecee", "Venka"], reserve:[], coach:null, ac:null},
   "Kryon Esports": {players:["Kohliii", "r1seN", "Trinity", "Rinsat", "Dpwhyyy"], reserve:[], coach:null, ac:null},
   "GodLike Esports": {players:["sayoo", "Paradox", "RvK", "azys", "karam1l"], reserve:[], coach:null, ac:null},
@@ -4763,7 +4775,7 @@ const ASCENSAO_TEAM_ROSTERS = {
   "GAM Esports": {players:["crazyguy", null, null, null, null], reserve:[], coach:null, ac:null},
   "Murash Gaming": {players:["MrTenzouEz", "HoneyBunny", "Xdll", "Seoldam", "Caedye"], reserve:[], coach:"Lefiedot", ac:"mltdwn"},
   "Alter Ego × Kertanegara": {players:[null, null, "Gotten", "Nakya", "ValdyN"], reserve:["ray4c"], coach:"RBTX", ac:null},
-  "BOOM Esports": {players:["Xan", "kellyS", "iceyyzx", "natzVAL_", "NcSlasher"], reserve:[], coach:"meowvlrt", ac:null},
+  "BOOM Team Secret": {players:["NcSlasher", "natz", "Xan", "Iceyyy", "kellyS"], reserve:[], coach:"meowvlrt", ac:null},
   "QT DIG": {players:["Kippei", "misaya", "Yuran", "Meteor", "TenTen"], reserve:[], coach:null, ac:null},
   "Nongshim RedForce": {players:["Rb", "UdoTan", "Francis", "Ivy", "Xross"], reserve:[], coach:"Persia", ac:null},
   // ===== CN =====
@@ -4803,7 +4815,7 @@ const TEAM_REGIONS = {
 const TERRITORY_CHALLENGERS = {
   "AMERICAS": ["Shopify Rebellion", "Cloud9", "ENVY", "Shopify Rebellion Gold", "FlyQuest", "Masterclass", "Arashi", "2GAME Esports", "PxS' team", "Winthrop University", "9z", "Untamable Beasts", "Team Solid", "Yellow Dragon Gaming", "Evictix", "OAFS", "Wildcard", "YFP", "QoR", "Fluxo W7M", "Next", "ELEVATE", "University War", "LEONES", "FUEGO", "Chivas Esports", "Contra", "EL LEGADO", "counterfeit", "TIME DO B3M", "SÓ TEM VELHO", "Rejects", "BRASIL2002", "NXG", "X-MEN", "0 intelecto", "ARRANCA DREAMS", "Mafiosos", "Master Bank", "505", "Old School Krew", "Squirtle Rangers", "STREAMER ARENA", "ARG.MIX", "fracasados ny", "MALAJUNTA", "TRAMITE"],
   "EMEA": ["R8 Esports", "Barça eSports", "Mandatory", "Team Stallions", "Beşiktaş Esports", "UCAM Esports", "Aurora Gaming", "F9 EICAR", "NAVI Junior", "WIP Esports", "Joblife", "NKVT", "Eternal Fire", "Galatasaray Esports", "Eintracht Frankfurt", "Misa Esports", "Trigon Titans", "No Org No Problem", "Mix My Miks", "Gamax Esports", "MIR", "GIANTX", "Enterprise Esports", "xXxMasterProMegaTeamxXx", "Pixel Lumina", "CGN Esports", "La Masia", "PCIFIC Esports", "Fire Flux Esports", "team apanthe"],
-  "PACIFIC": ["Murash Gaming", "Alter Ego × Kertanegara", "BOOM Esports", "QT DIG", "Nongshim RedForce", "Revenant XSpark", "Kryon Esports", "GodLike Esports", "MeatZn", "Bonkers", "Fancy United Esports", "Da Nang GrandStand", "Học Viện 96", "Saigon Phantom", "Shang", "AX ESPORTS", "Original Gaming", "Chiiwa Gang", "Fourdaboy", "Xipto Esports", "GODX", "MF TEAM", "theodore", "OverPowered Youths", "Salamander", "Young", "Frankie's Friends", "Maxxing", "Jade Lions", "MC3D Esports", "MIO AHP", "Vegetable Coconut Tree", "Fortune Puwa", "Oasis Gaming", "ZEXAR ESPORTS", "GOC Esports", "SIGN Esports", "RANKERS", "Trigger Point Esports", "TROOPERS", "Finishers", "KIWOOM DRX", "VARREL", "ToBe Gaming", "30 Attack", "Not Outdone Anywhere", "For You", "Dplus Esports", "DetonatioN FocusMe", "REJECT", "FENNEL", "LFT", "SCARZ", "amenochihare"],
+  "PACIFIC": ["Murash Gaming", "Alter Ego × Kertanegara", "BOOM Team Secret", "QT DIG", "Nongshim RedForce", "Revenant XSpark", "Kryon Esports", "GodLike Esports", "MeatZn", "Bonkers", "Fancy United Esports", "Da Nang GrandStand", "Học Viện 96", "Saigon Phantom", "Shang", "AX ESPORTS", "Original Gaming", "Chiiwa Gang", "Fourdaboy", "Xipto Esports", "GODX", "MF TEAM", "theodore", "OverPowered Youths", "Salamander", "Young", "Frankie's Friends", "Maxxing", "Jade Lions", "MC3D Esports", "MIO AHP", "Vegetable Coconut Tree", "Fortune Puwa", "Oasis Gaming", "ZEXAR ESPORTS", "GOC Esports", "SIGN Esports", "RANKERS", "Trigger Point Esports", "TROOPERS", "Finishers", "KIWOOM DRX", "VARREL", "ToBe Gaming", "30 Attack", "Not Outdone Anywhere", "For You", "Dplus Esports", "DetonatioN FocusMe", "REJECT", "FENNEL", "LFT", "SCARZ", "amenochihare", "Sharper Esports"],
   "CN": ["A Team", "Victory No Limits Gaming", "KeepBest Gaming", "Second E-sport Club", "Any Questions Gaming", "Young Gaming", "FunPlus Phoenix", "Unsettled Resentment", "DMY", "WLH", "XXX", "Happy Vegetable Gaming", "JXG", "SAN", "ZOP", "NJB", "MXG", "ZGT", "Dragon Ranger Gaming", "Nova Esports"],
 };
 const FLAG_SVG = {
@@ -5972,7 +5984,7 @@ const ORG_SUB = {};
     TR:["FUT Esports","BBL Esports","R8 Esports","Team Stallions","Beşiktaş Esports","Aurora Gaming","Eternal Fire","Galatasaray Esports","Misa Esports","Trigon Titans"],
     KR:["T1","Gen.G","Murash Gaming","Nongshim RedForce"],
     JP:["ZETA DIVISION","Crazy Raccoon","QT DIG"],
-    SEA:["Paper Rex","Rex Regum Qeon","FULL SENSE","GAM Esports","Alter Ego × Kertanegara","BOOM Esports"],
+    SEA:["Paper Rex","Rex Regum Qeon","FULL SENSE","GAM Esports","Alter Ego × Kertanegara","BOOM Team Secret"],
   };
   Object.entries(m).forEach(([s,l])=>l.forEach(o=>{ ORG_SUB[o]=s; }));
   territoryAllOrgs("CN").forEach(o=>{ ORG_SUB[o]="CN"; });

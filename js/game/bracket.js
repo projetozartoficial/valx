@@ -43,7 +43,7 @@ function currentOpponent(){
 function ascensaoContextPrefix(){
   if(state.difficulty!=="ascensao" || !state.tournament || !state.carreira) return "";
   const fase = state.tournament.ascensaoPhase;
-  const nomeCompeticao = fase==="qualifierLC" ? ascensaoStageName("ql_"+state.tournament.ascensaoStageKey) : fase==="qualifierLF" ? ascensaoStageName("qf_"+state.tournament.ascensaoStageKey) : fase==="qualifier" ? ascensaoStageName("q_"+state.tournament.ascensaoStageKey)
+  const nomeCompeticao = fase==="qualifierLC" ? ascensaoStageName("ql_"+state.tournament.ascensaoStageKey) : fase==="qualifierLF" ? ascensaoStageName("qf_"+state.tournament.ascensaoStageKey) : fase==="qualifierSP" ? ascensaoStageName("qs_"+state.tournament.ascensaoStageKey) : fase==="qualifier" ? ascensaoStageName("q_"+state.tournament.ascensaoStageKey)
     : (fase==="regional" || fase==="masters") ? ascensaoStageName(state.tournament.ascensaoStageKey)
     : fase==='mundial' ? 'Champions'
     : fase==='ewc' ? ascensaoStageName('ewc')

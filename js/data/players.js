@@ -305,6 +305,9 @@ const POOL = [
   {name:"NoMan", roles:["flex", "duelist", "sentinel"], overall:84, tags:["clutch","utility","lurker","entry"]},
   {name:"moose", roles:["controller","sentinel"], overall:84, tags:["clutch","utility","lurker"]},
   // ===== VCT 2027 (estimados) =====
+  // Pacific Kickoff · SEA Qualifier Playoffs (convidados) (função e overall estimados)
+  {name:"Laz", roles:["flex", "sentinel"], overall:83, tags:["lurker"]},
+  {name:"niffy", roles:["flex", "initiator"], overall:82, tags:["utility"]},
   // Pacific Kickoff · Japan Qualifier (função e overall estimados)
   {name:"Minty", roles:["flex", "duelist"], overall:81, tags:["entry"]},
   {name:"popogachi", roles:["flex", "initiator"], overall:81, tags:["utility"]},
@@ -782,8 +785,8 @@ const POOL = [
   {name:"ray4c", roles:["flex"], overall:81, tags:["clutch"]},
   {name:"Xan", roles:["duelist"], overall:82, tags:["entry"]},
   {name:"kellyS", roles:["initiator", "duelist", "controller", "flex"], overall:83, tags:["utility"]},
-  {name:"iceyyzx", roles:["controller"], overall:83, tags:["utility"]},
-  {name:"natzVAL_", roles:["sentinel"], overall:84, tags:["lurker"]},
+  {name:"Iceyyy", roles:["controller"], overall:83, tags:["utility"]},
+  {name:"natz", roles:["sentinel"], overall:84, tags:["lurker"]},
   {name:"NcSlasher", roles:["flex", "controller", "initiator"], overall:83, tags:["clutch", "igl"]},
   {name:"TenTen", roles:["controller", "duelist", "flex", "initiator"], overall:85, tags:["utility"]},
   {name:"Yuran", roles:["sentinel", "duelist", "initiator", "controller", "flex"], overall:83, tags:["lurker"]},

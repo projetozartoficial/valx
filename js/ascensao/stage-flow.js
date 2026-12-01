@@ -56,23 +56,27 @@ function ascensaoHandleStageEnd(endInfo){
   const c = state.carreira;
   const phase = tr.ascensaoPhase;
 
-  if(phase==="qualifier" || phase==="qualifierLC" || phase==="qualifierLF"){
+  if(phase==="qualifier" || phase==="qualifierLC" || phase==="qualifierLF" || phase==="qualifierSP"){
     const key = tr.ascensaoStageKey;
-    const lc = phase==="qualifierLC", lf = phase==="qualifierLF";
-    const pre = lc ? "ql_" : lf ? "qf_" : "q_";
+    const lc = phase==="qualifierLC", lf = phase==="qualifierLF", sp = phase==="qualifierSP";
+    const pre = lc ? "ql_" : lf ? "qf_" : sp ? "qs_" : "q_";
     const placement = {type: endInfo.type, stageLabelKey: endInfo.stageLabelKey};
-    const r = lc ? (ascensaoFinishQualifierLC(key, endInfo) ? "yes" : "no") : lf ? ascensaoFinishQualifierLF(key, endInfo) : ascensaoFinishQualifier(key, endInfo);
+    const r = lc ? (ascensaoFinishQualifierLC(key, endInfo) ? "yes" : "no") : lf ? ascensaoFinishQualifierLF(key, endInfo) : sp ? ascensaoFinishQualifierSP(key, endInfo) : ascensaoFinishQualifier(key, endInfo);
     c.seasonStages.push({key:pre+key, placement});
     let proxima, nota;
     if(r==="yes"){
       proxima = {type:"stage", key};
       nota = L3("Classificado para o "+ascensaoStageName(key), "Qualified for "+ascensaoStageName(key), "Clasificado a "+ascensaoStageName(key));
+    } else if(r==="sp"){
+      proxima = {type:"stage", key:"qs_"+key};
+      nota = L3("Classificado no qualifier nacional: vai pros SEA Qualifier Playoffs", "Won a national qualifier spot: off to the SEA Qualifier Playoffs", "Clasificado en el qualifier nacional: va a los SEA Qualifier Playoffs");
     } else if(r==="lf"){
       proxima = {type:"stage", key:"qf_"+key};
       nota = L3("Campeão da sub-região: vai pra LATAM Final pela vaga", "Sub-region champion: off to the LATAM Final for a slot", "Campeón de la subregión: va a la LATAM Final por un cupo");
     } else if(r==="lc"){
       proxima = {type:"stage", key:"ql_"+key};
-      nota = lf ? L3("Perdeu a LATAM Final: vai pro Last Chance Qualifier pela vaga", "Lost the LATAM Final: off to the Last Chance Qualifier for a slot", "Perdió la LATAM Final: va al Last Chance Qualifier por un cupo")
+      nota = sp ? L3("2º nos SEA Qualifier Playoffs: vai pro Last Chance pela vaga", "2nd in the SEA Qualifier Playoffs: off to the Last Chance for a slot", "2º en los SEA Qualifier Playoffs: va al Last Chance por un cupo")
+        : lf ? L3("Perdeu a LATAM Final: vai pro Last Chance Qualifier pela vaga", "Lost the LATAM Final: off to the Last Chance Qualifier for a slot", "Perdió la LATAM Final: va al Last Chance Qualifier por un cupo")
         : L3("Vice da sub-região: vai pra chave de última chance pela vaga", "Sub-region runner-up: off to the last-chance bracket for a slot", "Subcampeón de la subregión: va a la llave de última chance por un cupo");
     } else {
       Object.keys(TEAM_REGIONS).forEach(rg=>ascensaoSimAITerritory(key, rg));

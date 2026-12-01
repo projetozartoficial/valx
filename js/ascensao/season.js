@@ -4,7 +4,7 @@
 
 /* ===== VCT 2027: temporada em etapas (Kickoff, Masters 1, Cup 1, Masters 2, Cup 2, Champions) ===== */
 const ASCENSAO_STAGE_SEQ = ["kickoff","masters1","cup1","masters2","ewc","cup2","champions"];
-const ASCENSAO_STAGE_NAMES = {kickoff:"Kickoff", masters1:"Masters 1", cup1:"Cup 1", masters2:"Masters 2", cup2:"Cup 2", champions:"Champions", ewc:"EWC", q_ewc:"Qualificatória · EWC", q_kickoff:"Open Qualifier · Kickoff", ql_kickoff:"Última chance · Kickoff", ql_cup1:"Última chance · Cup 1", ql_cup2:"Última chance · Cup 2", qf_kickoff:"LATAM Final · Kickoff", qf_cup1:"LATAM Final · Cup 1", qf_cup2:"LATAM Final · Cup 2", q_cup1:"Open Qualifier · Cup 1", q_cup2:"Open Qualifier · Cup 2"};
+const ASCENSAO_STAGE_NAMES = {kickoff:"Kickoff", masters1:"Masters 1", cup1:"Cup 1", masters2:"Masters 2", cup2:"Cup 2", champions:"Champions", ewc:"EWC", q_ewc:"Qualificatória · EWC", q_kickoff:"Open Qualifier · Kickoff", ql_kickoff:"Última chance · Kickoff", ql_cup1:"Última chance · Cup 1", ql_cup2:"Última chance · Cup 2", qf_kickoff:"LATAM Final · Kickoff", qs_kickoff:"SEA Qualifier Playoffs · Kickoff", qs_cup1:"SEA Qualifier Playoffs · Cup 1", qs_cup2:"SEA Qualifier Playoffs · Cup 2", qf_cup1:"LATAM Final · Cup 1", qf_cup2:"LATAM Final · Cup 2", q_cup1:"Open Qualifier · Cup 1", q_cup2:"Open Qualifier · Cup 2"};
 const ASCENSAO_TERRITORY_POINTS = [10,7,5,4,3,2,1,1,0,0,0,0];
 const ASCENSAO_MASTERS_POINTS = [20,14,10,8,5,5,3,3,1,1,1,1];
 function ascensaoStageName(key){ return ASCENSAO_STAGE_NAMES[key] || key; }
@@ -40,6 +40,7 @@ function ascensaoJourneyPrefix(){
   if(tr.ascensaoPhase==="regional" || tr.ascensaoPhase==="masters") return ascensaoStageName(tr.ascensaoStageKey) + " · ";
   if(tr.ascensaoPhase==="qualifier") return ascensaoStageName("q_"+tr.ascensaoStageKey) + " · ";
   if(tr.ascensaoPhase==="qualifierLC") return ascensaoStageName("ql_"+tr.ascensaoStageKey) + " · ";
+  if(tr.ascensaoPhase==="qualifierSP") return ascensaoStageName("qs_"+tr.ascensaoStageKey) + " · ";
   if(tr.ascensaoPhase==="qualifierLF") return ascensaoStageName("qf_"+tr.ascensaoStageKey) + " · ";
   if(tr.ascensaoPhase==="mundial") return "Champions · ";
   if(tr.ascensaoPhase==="ewc") return ascensaoStageName("ewc") + " · ";
@@ -343,6 +344,7 @@ function ascensaoStartStage(key){
   if(key==="q_ewc") return setupAscensaoEwcQualifierStage();
   if(key.startsWith("ql_")) return setupAscensaoQualifierLCStage(key.slice(3));
   if(key.startsWith("qf_")) return setupAscensaoQualifierLFStage(key.slice(3));
+  if(key.startsWith("qs_")) return setupAscensaoQualifierSPStage(key.slice(3));
   const m = c.marketNow[c.regiao];
   return setupAscensaoRegionalStage({transferencias: m.transferencias, transferenciasCoach: m.transferenciasCoach}, key);
 }

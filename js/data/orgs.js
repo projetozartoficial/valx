@@ -40,7 +40,7 @@ const TEAM_REGIONS = {
 const TERRITORY_CHALLENGERS = {
   "AMERICAS": ["Shopify Rebellion", "Cloud9", "ENVY", "Shopify Rebellion Gold", "FlyQuest", "Masterclass", "Arashi", "2GAME Esports", "PxS' team", "Winthrop University", "9z", "Untamable Beasts", "Team Solid", "Yellow Dragon Gaming", "Evictix", "OAFS", "Wildcard", "YFP", "QoR", "Fluxo W7M", "Next", "ELEVATE", "University War", "LEONES", "FUEGO", "Chivas Esports", "Contra", "EL LEGADO", "counterfeit", "TIME DO B3M", "SÓ TEM VELHO", "Rejects", "BRASIL2002", "NXG", "X-MEN", "0 intelecto", "ARRANCA DREAMS", "Mafiosos", "Master Bank", "505", "Old School Krew", "Squirtle Rangers", "STREAMER ARENA", "ARG.MIX", "fracasados ny", "MALAJUNTA", "TRAMITE"],
   "EMEA": ["R8 Esports", "Barça eSports", "Mandatory", "Team Stallions", "Beşiktaş Esports", "UCAM Esports", "Aurora Gaming", "F9 EICAR", "NAVI Junior", "WIP Esports", "Joblife", "NKVT", "Eternal Fire", "Galatasaray Esports", "Eintracht Frankfurt", "Misa Esports", "Trigon Titans", "No Org No Problem", "Mix My Miks", "Gamax Esports", "MIR", "GIANTX", "Enterprise Esports", "xXxMasterProMegaTeamxXx", "Pixel Lumina", "CGN Esports", "La Masia", "PCIFIC Esports", "Fire Flux Esports", "team apanthe"],
-  "PACIFIC": ["VARREL", "Murash Gaming", "Alter Ego × Kertanegara", "BOOM Esports", "QT DIG", "Nongshim RedForce", "Revenant XSpark", "Kryon Esports", "GodLike Esports", "MeatZn", "Bonkers", "Fancy United Esports", "Da Nang GrandStand", "Học Viện 96", "Saigon Phantom", "Shang", "AX ESPORTS", "Original Gaming", "Chiiwa Gang", "Fourdaboy", "Xipto Esports", "GODX", "MF TEAM", "theodore", "OverPowered Youths", "Salamander", "Young", "Frankie's Friends", "Maxxing", "Jade Lions", "MC3D Esports", "MIO AHP", "Vegetable Coconut Tree", "Fortune Puwa", "Oasis Gaming", "ZEXAR ESPORTS", "GOC Esports", "SIGN Esports", "RANKERS", "Trigger Point Esports", "TROOPERS", "Finishers", "KIWOOM DRX", "ToBe Gaming", "30 Attack", "Not Outdone Anywhere", "For You", "Dplus Esports", "DetonatioN FocusMe", "REJECT", "FENNEL", "LFT", "SCARZ", "amenochihare"],
+  "PACIFIC": ["VARREL", "Murash Gaming", "Alter Ego × Kertanegara", "BOOM Team Secret", "QT DIG", "Nongshim RedForce", "Revenant XSpark", "Kryon Esports", "GodLike Esports", "MeatZn", "Bonkers", "Fancy United Esports", "Da Nang GrandStand", "Học Viện 96", "Saigon Phantom", "Shang", "AX ESPORTS", "Original Gaming", "Chiiwa Gang", "Fourdaboy", "Xipto Esports", "GODX", "MF TEAM", "theodore", "OverPowered Youths", "Salamander", "Young", "Frankie's Friends", "Maxxing", "Jade Lions", "MC3D Esports", "MIO AHP", "Vegetable Coconut Tree", "Fortune Puwa", "Oasis Gaming", "ZEXAR ESPORTS", "GOC Esports", "SIGN Esports", "RANKERS", "Trigger Point Esports", "TROOPERS", "Finishers", "KIWOOM DRX", "ToBe Gaming", "30 Attack", "Not Outdone Anywhere", "For You", "Dplus Esports", "DetonatioN FocusMe", "REJECT", "FENNEL", "LFT", "SCARZ", "amenochihare", "Sharper Esports"],
   "CN": ["A Team", "Victory No Limits Gaming", "KeepBest Gaming", "Second E-sport Club", "Any Questions Gaming", "Young Gaming", "FunPlus Phoenix", "Unsettled Resentment", "DMY", "WLH", "XXX", "Happy Vegetable Gaming", "JXG", "SAN", "ZOP", "NJB", "MXG", "ZGT", "Dragon Ranger Gaming", "Nova Esports"],
 };
 function territoryAllOrgs(r){ return [...(TEAM_REGIONS[r]||[]), ...(TERRITORY_CHALLENGERS[r]||[])]; }
@@ -49,6 +49,19 @@ Object.keys(TEAM_REGIONS).forEach(r=>territoryAllOrgs(r).forEach(o=>{ ORG_TERRIT
 function orgIsPartner(org){ const r=ORG_TERRITORY[org]; return !!(r && TEAM_REGIONS[r].includes(org)); }
 // Sub-regiões (circuitos de Open Qualifier) de cada território: o campeão de cada uma garante 1 vaga e os vices disputam as que sobram.
 const ASCENSAO_FIXED_GUESTS = { CN:["Dragon Ranger Gaming","Nova Esports"] };
+// SEA (Pacific): cada time vem de um qualifier nacional. Os campeões (Tailândia: os 2 qualifiers) e os
+// 2 convidados formam os SEA Qualifier Playoffs (8 times): 1º vai pro evento, 2º pro Last Chance.
+const ASCENSAO_SEA_FEEDERS = {
+  INV:["BOOM Team Secret","Sharper Esports"],
+  VN:["Fancy United Esports","Da Nang GrandStand","Học Viện 96","Saigon Phantom","Shang","AX ESPORTS","Original Gaming","Chiiwa Gang"],
+  TH:["Fourdaboy","Xipto Esports","GODX","MF TEAM","theodore","OverPowered Youths","Salamander","Young"],
+  SEA1:["Frankie's Friends","Maxxing","Jade Lions","MC3D Esports","MIO AHP","Vegetable Coconut Tree","Fortune Puwa","Oasis Gaming"],
+  SEA2:[],
+  ID:["Alter Ego × Kertanegara"],
+};
+const ASCENSAO_SEA_FEEDER_SLOTS = {VN:1, TH:2, SEA1:1, SEA2:1, ID:1};
+const ORG_FEEDER = {};
+Object.keys(ASCENSAO_SEA_FEEDERS).forEach(f=>ASCENSAO_SEA_FEEDERS[f].forEach(o=>{ ORG_FEEDER[o]=f; }));
 const ASCENSAO_SUB_SLOTS = {
   AMERICAS:{NA:1, BR:1, LATAM_N:1, LATAM_S:1},
   EMEA:{EU:2, TR:1, MENA:1},
@@ -69,7 +82,7 @@ const ORG_SUB = {};
     OCE:["MeatZn","TROOPERS","Finishers","Bonkers"],
     KR:["T1","Gen.G","Nongshim RedForce","KIWOOM DRX","VARREL","ToBe Gaming","30 Attack","Not Outdone Anywhere","For You","Dplus Esports"],
     JP:["ZETA DIVISION","Crazy Raccoon","DetonatioN FocusMe","QT DIG","REJECT","FENNEL","Murash Gaming","LFT","SCARZ","amenochihare"],
-    SEA:["Paper Rex","Rex Regum Qeon","FULL SENSE","GAM Esports","Alter Ego × Kertanegara","BOOM Esports","Fancy United Esports","Da Nang GrandStand","Học Viện 96","Saigon Phantom","Shang","AX ESPORTS","Original Gaming","Chiiwa Gang","Fourdaboy","Xipto Esports","GODX","MF TEAM","theodore","OverPowered Youths","Salamander","Young","Frankie's Friends","Maxxing","Jade Lions","MC3D Esports","MIO AHP","Vegetable Coconut Tree","Fortune Puwa","Oasis Gaming"],
+    SEA:["Paper Rex","Rex Regum Qeon","FULL SENSE","GAM Esports","Alter Ego × Kertanegara","Fancy United Esports","Da Nang GrandStand","Học Viện 96","Saigon Phantom","Shang","AX ESPORTS","Original Gaming","Chiiwa Gang","Fourdaboy","Xipto Esports","GODX","MF TEAM","theodore","OverPowered Youths","Salamander","Young","Frankie's Friends","Maxxing","Jade Lions","MC3D Esports","MIO AHP","Vegetable Coconut Tree","Fortune Puwa","Oasis Gaming","BOOM Team Secret","Sharper Esports"],
   };
   Object.entries(m).forEach(([s,l])=>l.forEach(o=>{ ORG_SUB[o]=s; }));
   territoryAllOrgs("CN").forEach(o=>{ ORG_SUB[o]="CN"; });

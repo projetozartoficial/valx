@@ -119,6 +119,7 @@ const ASCENSAO_TEAM_ROSTERS = {
   "LFT": {players:["fukukeN", "Anthem", "Medusa", "TENNN", "ryota-"], reserve:["winnable"], coach:null, ac:null},
   "SCARZ": {players:["gray", "yamahamu", "YamadaTaroNO1", "thiefy", "Kellan"], reserve:["SacrificE"], coach:null, ac:null},
   "amenochihare": {players:["Sayu", "yurimu", "yuki", "ayuta", "kellsea"], reserve:[], coach:null, ac:null},
+  "Sharper Esports": {players:["PTC", "Kadoom", "Apinya", "Laz", "niffy"], reserve:[], coach:null, ac:null},
   "Revenant XSpark": {players:["Lightningfast", "hellff", "Hoax", "deecee", "Venka"], reserve:[], coach:null, ac:null},
   "Kryon Esports": {players:["Kohliii", "r1seN", "Trinity", "Rinsat", "Dpwhyyy"], reserve:[], coach:null, ac:null},
   "GodLike Esports": {players:["sayoo", "Paradox", "RvK", "azys", "karam1l"], reserve:[], coach:null, ac:null},
@@ -162,7 +163,7 @@ const ASCENSAO_TEAM_ROSTERS = {
   "VARREL": {players:["Jinboong", "Foxy9", "Ash", "XuNa", "Raxcal"], reserve:[], coach:null, ac:null},
   "Murash Gaming": {players:["MrTenzouEz", "HoneyBunny", "Xdll", "Seoldam", "Caedye"], reserve:[], coach:"Lefiedot", ac:"mltdwn"},
   "Alter Ego × Kertanegara": {players:[null, null, "Gotten", "Nakya", "ValdyN"], reserve:["ray4c"], coach:"RBTX", ac:null},
-  "BOOM Esports": {players:["Xan", "kellyS", "iceyyzx", "natzVAL_", "NcSlasher"], reserve:[], coach:"meowvlrt", ac:null},
+  "BOOM Team Secret": {players:["NcSlasher", "natz", "Xan", "Iceyyy", "kellyS"], reserve:[], coach:"meowvlrt", ac:null},
   "QT DIG": {players:["Kippei", "misaya", "Yuran", "Meteor", "TenTen"], reserve:[], coach:null, ac:null},
   "Nongshim RedForce": {players:["Rb", "UdoTan", "Francis", "Ivy", "Xross"], reserve:[], coach:"Persia", ac:null},
   // ===== CN =====

@@ -277,6 +277,9 @@ const I18N = {
       `},
     ],
     changelogSections:[
+      {title:"v 1.23 → v 1.24", body:`
+• Pacific: os times do Sudeste Asiático agora jogam o qualifier do seu país (Vietnã, Tailândia, SEA 1, SEA 2, Indonésia). Os campeões (2 da Tailândia) e os convidados BOOM Team Secret e Sharper Esports disputam os SEA Qualifier Playoffs: o 1º vai pro evento e o 2º vai pro Last Chance.
+• BOOM Esports agora é BOOM Team Secret, com elenco atualizado; Sharper Esports entra no jogo.`},
       {title:"v 1.22 → v 1.23", body:`
         <p><strong>Japan Qualifier</strong> — entram DetonatioN FocusMe, REJECT, FENNEL, LFT, SCARZ e amenochihare. O Murash Gaming passa pro Japão, e o QT DIG ganha o elenco do qualifier.</p>
         <p><strong>Pacific</strong> — entram os times dos qualifiers do Vietnã, Tailândia 1, Sudeste Asiático 1, Sul da Ásia, Oceania e Coreia. O VARREL passa pra Coreia, com o elenco coreano do qualifier, e a Nongshim RedForce ganha o elenco completo.</p>
@@ -672,6 +675,9 @@ const I18N = {
       `},
     ],
     changelogSections:[
+      {title:"v 1.23 → v 1.24", body:`
+• Pacific: Southeast Asian teams now play their national qualifier (Vietnam, Thailand, SEA 1, SEA 2, Indonesia). The winners (2 from Thailand) and invited teams BOOM Team Secret and Sharper Esports play the SEA Qualifier Playoffs: 1st goes to the event, 2nd to the Last Chance.
+• BOOM Esports is now BOOM Team Secret with an updated roster; Sharper Esports joins the game.`},
       {title:"v 1.22 → v 1.23", body:`
         <p><strong>Japan Qualifier</strong> — DetonatioN FocusMe, REJECT, FENNEL, LFT, SCARZ and amenochihare join the game. Murash Gaming moves to Japan, and QT DIG gets its qualifier roster.</p>
         <p><strong>Pacific</strong> — teams from the Vietnam, Thailand 1, Southeast Asia 1, South Asia, Oceania and Korea qualifiers join the game. VARREL moves to Korea with its Korean qualifier roster, and Nongshim RedForce gets its full roster.</p>
@@ -1067,6 +1073,9 @@ const I18N = {
       `},
     ],
     changelogSections:[
+      {title:"v 1.23 → v 1.24", body:`
+• Pacific: los equipos del Sudeste Asiático ahora juegan el qualifier de su país (Vietnam, Tailandia, SEA 1, SEA 2, Indonesia). Los campeones (2 de Tailandia) y los invitados BOOM Team Secret y Sharper Esports juegan los SEA Qualifier Playoffs: el 1º va al evento y el 2º al Last Chance.
+• BOOM Esports ahora es BOOM Team Secret con plantilla actualizada; entra Sharper Esports.`},
       {title:"v 1.22 → v 1.23", body:`
         <p><strong>Japan Qualifier</strong> — entran DetonatioN FocusMe, REJECT, FENNEL, LFT, SCARZ y amenochihare. Murash Gaming pasa a Japón, y QT DIG recibe su plantilla del qualifier.</p>
         <p><strong>Pacific</strong> — entran los equipos de los qualifiers de Vietnam, Tailandia 1, Sudeste Asiático 1, Sur de Asia, Oceanía y Corea. VARREL pasa a Corea con su plantilla coreana del qualifier, y Nongshim RedForce recibe su plantilla completa.</p>
