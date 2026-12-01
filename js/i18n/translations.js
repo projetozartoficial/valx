@@ -277,6 +277,9 @@ const I18N = {
       `},
     ],
     changelogSections:[
+      {title:"v 1.22 → v 1.23", body:`
+        <p><strong>Pacific</strong> — entram os times dos qualifiers do Vietnã, Tailândia 1, Sudeste Asiático 1, Sul da Ásia, Oceania e Coreia. O VARREL passa pra Coreia, com o elenco coreano do qualifier, e a Nongshim RedForce ganha o elenco completo.</p>
+      `},
       {title:"v 1.21 → v 1.22", body:`
         <p><strong>Türkiye Qualifier</strong> — entram PCIFIC Esports, Fire Flux Esports e team apanthe. Eternal Fire, Misa Esports e Galatasaray Esports ganham os elencos do qualifier.</p>
         <p><strong>Europe Qualifier Playoffs</strong> — entram MIR, GIANTX, Enterprise Esports, xXxMasterProMegaTeamxXx, Pixel Lumina, CGN Esports e La Masia. A Aurora Gaming passa a jogar o qualifier da Europa. O Eintracht Frankfurt ganha o elenco completo, e os jogadores do F9 EICAR passam a usar os nomes do torneio (Yohpa, TITOUNE, poeth e Kajuks).</p>
@@ -668,6 +671,9 @@ const I18N = {
       `},
     ],
     changelogSections:[
+      {title:"v 1.22 → v 1.23", body:`
+        <p><strong>Pacific</strong> — teams from the Vietnam, Thailand 1, Southeast Asia 1, South Asia, Oceania and Korea qualifiers join the game. VARREL moves to Korea with its Korean qualifier roster, and Nongshim RedForce gets its full roster.</p>
+      `},
       {title:"v 1.21 → v 1.22", body:`
         <p><strong>Türkiye Qualifier</strong> — PCIFIC Esports, Fire Flux Esports and team apanthe join the game. Eternal Fire, Misa Esports and Galatasaray Esports get their qualifier rosters.</p>
         <p><strong>Europe Qualifier Playoffs</strong> — MIR, GIANTX, Enterprise Esports, xXxMasterProMegaTeamxXx, Pixel Lumina, CGN Esports and La Masia join the game. Aurora Gaming now plays the Europe qualifier. Eintracht Frankfurt gets its full roster, and F9 EICAR players now use their tournament names (Yohpa, TITOUNE, poeth and Kajuks).</p>
@@ -1059,6 +1065,9 @@ const I18N = {
       `},
     ],
     changelogSections:[
+      {title:"v 1.22 → v 1.23", body:`
+        <p><strong>Pacific</strong> — entran los equipos de los qualifiers de Vietnam, Tailandia 1, Sudeste Asiático 1, Sur de Asia, Oceanía y Corea. VARREL pasa a Corea con su plantilla coreana del qualifier, y Nongshim RedForce recibe su plantilla completa.</p>
+      `},
       {title:"v 1.21 → v 1.22", body:`
         <p><strong>Türkiye Qualifier</strong> — entran PCIFIC Esports, Fire Flux Esports y team apanthe. Eternal Fire, Misa Esports y Galatasaray Esports reciben sus plantillas del qualifier.</p>
         <p><strong>Europe Qualifier Playoffs</strong> — entran MIR, GIANTX, Enterprise Esports, xXxMasterProMegaTeamxXx, Pixel Lumina, CGN Esports y La Masia. Aurora Gaming pasa a jugar el qualifier de Europa. Eintracht Frankfurt recibe su plantilla completa, y los jugadores de F9 EICAR pasan a usar los nombres del torneo (Yohpa, TITOUNE, poeth y Kajuks).</p>

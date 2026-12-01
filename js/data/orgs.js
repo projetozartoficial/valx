@@ -40,7 +40,7 @@ const TEAM_REGIONS = {
 const TERRITORY_CHALLENGERS = {
   "AMERICAS": ["Shopify Rebellion", "Cloud9", "ENVY", "Shopify Rebellion Gold", "FlyQuest", "Masterclass", "Arashi", "2GAME Esports", "PxS' team", "Winthrop University", "9z", "Untamable Beasts", "Team Solid", "Yellow Dragon Gaming", "Evictix", "OAFS", "Wildcard", "YFP", "QoR", "Fluxo W7M", "Next", "ELEVATE", "University War", "LEONES", "FUEGO", "Chivas Esports", "Contra", "EL LEGADO", "counterfeit", "TIME DO B3M", "SÓ TEM VELHO", "Rejects", "BRASIL2002", "NXG", "X-MEN", "0 intelecto", "ARRANCA DREAMS", "Mafiosos", "Master Bank", "505", "Old School Krew", "Squirtle Rangers", "STREAMER ARENA", "ARG.MIX", "fracasados ny", "MALAJUNTA", "TRAMITE"],
   "EMEA": ["R8 Esports", "Barça eSports", "Mandatory", "Team Stallions", "Beşiktaş Esports", "UCAM Esports", "Aurora Gaming", "F9 EICAR", "NAVI Junior", "WIP Esports", "Joblife", "NKVT", "Eternal Fire", "Galatasaray Esports", "Eintracht Frankfurt", "Misa Esports", "Trigon Titans", "No Org No Problem", "Mix My Miks", "Gamax Esports", "MIR", "GIANTX", "Enterprise Esports", "xXxMasterProMegaTeamxXx", "Pixel Lumina", "CGN Esports", "La Masia", "PCIFIC Esports", "Fire Flux Esports", "team apanthe"],
-  "PACIFIC": ["VARREL", "Murash Gaming", "Alter Ego × Kertanegara", "BOOM Esports", "QT DIG", "Nongshim RedForce", "Revenant XSpark", "Kryon Esports", "GodLike Esports", "MeatZn", "Bonkers"],
+  "PACIFIC": ["VARREL", "Murash Gaming", "Alter Ego × Kertanegara", "BOOM Esports", "QT DIG", "Nongshim RedForce", "Revenant XSpark", "Kryon Esports", "GodLike Esports", "MeatZn", "Bonkers", "Fancy United Esports", "Da Nang GrandStand", "Học Viện 96", "Saigon Phantom", "Shang", "AX ESPORTS", "Original Gaming", "Chiiwa Gang", "Fourdaboy", "Xipto Esports", "GODX", "MF TEAM", "theodore", "OverPowered Youths", "Salamander", "Young", "Frankie's Friends", "Maxxing", "Jade Lions", "MC3D Esports", "MIO AHP", "Vegetable Coconut Tree", "Fortune Puwa", "Oasis Gaming", "ZEXAR ESPORTS", "GOC Esports", "SIGN Esports", "RANKERS", "Trigger Point Esports", "TROOPERS", "Finishers", "KIWOOM DRX", "ToBe Gaming", "30 Attack", "Not Outdone Anywhere", "For You", "Dplus Esports"],
   "CN": ["A Team", "Victory No Limits Gaming", "KeepBest Gaming", "Second E-sport Club", "Any Questions Gaming", "Young Gaming", "FunPlus Phoenix", "Unsettled Resentment", "DMY", "WLH", "XXX", "Happy Vegetable Gaming", "JXG", "SAN", "ZOP", "NJB", "MXG", "ZGT", "Dragon Ranger Gaming", "Nova Esports"],
 };
 function territoryAllOrgs(r){ return [...(TEAM_REGIONS[r]||[]), ...(TERRITORY_CHALLENGERS[r]||[])]; }
@@ -65,11 +65,11 @@ const ORG_SUB = {};
     EU:["Team Vitality","FNATIC","Team Liquid","Team Heretics","Karmine Corp","Gentle Mates","Barça eSports","Mandatory","UCAM Esports","F9 EICAR","NAVI Junior","WIP Esports","Joblife","NKVT","Eintracht Frankfurt","Aurora Gaming","MIR","GIANTX","Enterprise Esports","xXxMasterProMegaTeamxXx","Pixel Lumina","CGN Esports","La Masia"],
     TR:["FUT Esports","BBL Esports","R8 Esports","Beşiktaş Esports","Eternal Fire","Galatasaray Esports","Misa Esports","Trigon Titans","PCIFIC Esports","Fire Flux Esports","team apanthe"],
     MENA:["Team Stallions","No Org No Problem","Mix My Miks","Gamax Esports"],
-    SA:["Revenant XSpark","Kryon Esports","GodLike Esports"],
-    OCE:["MeatZn","Bonkers"],
-    KR:["T1","Gen.G","Murash Gaming","Nongshim RedForce"],
-    JP:["ZETA DIVISION","Crazy Raccoon","QT DIG","VARREL"],
-    SEA:["Paper Rex","Rex Regum Qeon","FULL SENSE","GAM Esports","Alter Ego × Kertanegara","BOOM Esports"],
+    SA:["GodLike Esports","Revenant XSpark","Kryon Esports","ZEXAR ESPORTS","GOC Esports","SIGN Esports","RANKERS","Trigger Point Esports"],
+    OCE:["MeatZn","TROOPERS","Finishers","Bonkers"],
+    KR:["T1","Gen.G","Murash Gaming","Nongshim RedForce","KIWOOM DRX","VARREL","ToBe Gaming","30 Attack","Not Outdone Anywhere","For You","Dplus Esports"],
+    JP:["ZETA DIVISION","Crazy Raccoon","QT DIG"],
+    SEA:["Paper Rex","Rex Regum Qeon","FULL SENSE","GAM Esports","Alter Ego × Kertanegara","BOOM Esports","Fancy United Esports","Da Nang GrandStand","Học Viện 96","Saigon Phantom","Shang","AX ESPORTS","Original Gaming","Chiiwa Gang","Fourdaboy","Xipto Esports","GODX","MF TEAM","theodore","OverPowered Youths","Salamander","Young","Frankie's Friends","Maxxing","Jade Lions","MC3D Esports","MIO AHP","Vegetable Coconut Tree","Fortune Puwa","Oasis Gaming"],
   };
   Object.entries(m).forEach(([s,l])=>l.forEach(o=>{ ORG_SUB[o]=s; }));
   territoryAllOrgs("CN").forEach(o=>{ ORG_SUB[o]="CN"; });
