@@ -73,7 +73,7 @@ const ASCENSAO_TEAM_ROSTERS = {
   "R8 Esports": {players:["AvovA", "d3murr", "Tenkai", "CHADONjr", "Keatz"], reserve:["BlockVALO", "TarboshEG", "Vandetaa420"], coach:null, ac:null},
   "Barça eSports": {players:["purp0", "Proxh", "MONSTEERR", "Pa1ze", "Fit1nho"], reserve:[], coach:"meisoN", ac:"xikii_gg"},
   "Mandatory": {players:["Veqaj", "Kicks", "MiniBoo", "RunneR", "starxo"], reserve:[], coach:"Larsson", ac:"SKAZZ"},
-  "No Org No Problem": {players:["SpYzera", "Sand", "Avvix", "AL7B", "Süsanô"], reserve:[], coach:null, ac:null},
+  "No Org No Problem": {players:["SpYzera", "Sand", "Avvix", "AL7B", "Süsanô"], reserve:["yellowflash"], coach:null, ac:null},
   "Mix My Miks": {players:["ip0TT", "Yuta", "nysHAA", "Tr0mA", "Neptunee"], reserve:[], coach:null, ac:null},
   "Gamax Esports": {players:["Depyro", "Shniider", "Yassien", "Heizzy", "Chaza"], reserve:[], coach:null, ac:null},
   "Revenant XSpark": {players:["Lightningfast", "hellff", "Hoax", "deecee", "Venka"], reserve:[], coach:null, ac:null},
