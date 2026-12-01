@@ -278,6 +278,7 @@ const I18N = {
     ],
     changelogSections:[
       {title:"v 1.22 → v 1.23", body:`
+        <p><strong>Japan Qualifier</strong> — entram DetonatioN FocusMe, REJECT, FENNEL, LFT, SCARZ e amenochihare. O Murash Gaming passa pro Japão, e o QT DIG ganha o elenco do qualifier.</p>
         <p><strong>Pacific</strong> — entram os times dos qualifiers do Vietnã, Tailândia 1, Sudeste Asiático 1, Sul da Ásia, Oceania e Coreia. O VARREL passa pra Coreia, com o elenco coreano do qualifier, e a Nongshim RedForce ganha o elenco completo.</p>
       `},
       {title:"v 1.21 → v 1.22", body:`
@@ -672,6 +673,7 @@ const I18N = {
     ],
     changelogSections:[
       {title:"v 1.22 → v 1.23", body:`
+        <p><strong>Japan Qualifier</strong> — DetonatioN FocusMe, REJECT, FENNEL, LFT, SCARZ and amenochihare join the game. Murash Gaming moves to Japan, and QT DIG gets its qualifier roster.</p>
         <p><strong>Pacific</strong> — teams from the Vietnam, Thailand 1, Southeast Asia 1, South Asia, Oceania and Korea qualifiers join the game. VARREL moves to Korea with its Korean qualifier roster, and Nongshim RedForce gets its full roster.</p>
       `},
       {title:"v 1.21 → v 1.22", body:`
@@ -1066,6 +1068,7 @@ const I18N = {
     ],
     changelogSections:[
       {title:"v 1.22 → v 1.23", body:`
+        <p><strong>Japan Qualifier</strong> — entran DetonatioN FocusMe, REJECT, FENNEL, LFT, SCARZ y amenochihare. Murash Gaming pasa a Japón, y QT DIG recibe su plantilla del qualifier.</p>
         <p><strong>Pacific</strong> — entran los equipos de los qualifiers de Vietnam, Tailandia 1, Sudeste Asiático 1, Sur de Asia, Oceanía y Corea. VARREL pasa a Corea con su plantilla coreana del qualifier, y Nongshim RedForce recibe su plantilla completa.</p>
       `},
       {title:"v 1.21 → v 1.22", body:`
