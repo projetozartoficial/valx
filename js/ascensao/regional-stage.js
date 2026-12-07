@@ -26,6 +26,7 @@ function setupAscensaoRegionalStage(precomputado, stageKey){
     }
     // salva o resultado dessa temporada no snapshot da carreira — a próxima temporada continua
     // dessas escalações, em vez de recalcular sempre a partir do banco original do zero.
+    if(c.atributos) ascensaoNewsMarket(regiao, transferencias, 4);
     territoryAllOrgs(regiao).forEach(org=>{
       if(transferencias[org]) c.orgRostersSnapshot[org] = {...c.orgRostersSnapshot[org], players: transferencias[org], coach: transferenciasCoach[org] || c.orgRostersSnapshot[org].coach};
     });

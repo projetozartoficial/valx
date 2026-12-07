@@ -51,7 +51,7 @@ function ascensaoJourneyPrefix(){
 }
 function ascensaoInitSeason(){
   const c = state.carreira;
-  c.seasonPoints = {}; c.seasonStages = []; c.eventRanking = {}; c.mastersField = {}; c.championsOrgs = null; c.championsQualified = false; c.qualifiers = {}; c.qualRank = {}; c.ewc = null;
+  c.seasonPoints = {}; c.seasonStages = []; c.eventRanking = {}; c.mastersField = {}; c.championsOrgs = null; c.championsQualified = false; c.qualifiers = {}; c.qualRank = {}; c.ewc = null; c.janelaMeio = false;
 }
 function ascensaoAddPoints(org, pts){
   const c = state.carreira;
@@ -68,6 +68,7 @@ function ascensaoRunSeasonMarket(ownTrans, ownCoach){
   Object.keys(TEAM_REGIONS).filter(r=>r!==c.regiao).forEach(r=>{
     const tr = simulateRegionalTransfers(r, null, used);
     const co = simulateRegionalCoachTransfers(r, null, tr, usedCoach);
+    if(c.atributos) ascensaoNewsMarket(r, tr, 1);
     territoryAllOrgs(r).forEach(org=>{
       if(tr[org]) c.orgRostersSnapshot[org] = {...c.orgRostersSnapshot[org], players: tr[org], coach: co[org] || c.orgRostersSnapshot[org].coach};
     });

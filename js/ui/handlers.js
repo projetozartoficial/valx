@@ -202,9 +202,21 @@ function attachHandlers(){
     const subKeys = Object.keys(ASCENSAO_SUB_SLOTS[c.regiao]);
     const noSub = o=> subKeys.length<=1 || ORG_SUB[o]===c.subregiao;
     const partners = TEAM_REGIONS[c.regiao].filter(noSub), challengers = (TERRITORY_CHALLENGERS[c.regiao]||[]).filter(noSub);
-    // parceiros têm mais chance (peso 3) do que os não parceiros (peso 1)
-    const pesos = [...partners.map(()=>3), ...challengers.map(()=>1)];
-    c.time = weightedSampleWithoutReplacement([...partners, ...challengers], pesos, 1)[0];
+    // A carreira começa de baixo: um time do Challengers da sub-região escolhida.
+    // Os parceiros só chamam depois, quando o jogador tiver fama e overall.
+    if(challengers.length){
+      c.time = challengers[Math.floor(Math.random()*challengers.length)];
+    } else {
+      const pesos = [...partners.map(()=>3), ...challengers.map(()=>1)];
+      c.time = weightedSampleWithoutReplacement([...partners, ...challengers], pesos, 1)[0];
+    }
+    c.funcaoAtual = null;
+    c.atributos = ascensaoStartingAttributes(c);
+    c.fama = ASC_START_FAME; c.quimica = 50; c.treinoFoco = ascensaoDefaultFocus(c); c.treinoPontos = 0;
+    c.noticias = []; c.ganhos = 0; c.timesDefendidos = [c.time];
+    c.contrato = ascensaoNewContract(c.time, 2, 2);
+    ascensaoEnsureCareerFields(c);
+    ascensaoNews(L3(`${c.nome} assina com ${c.time} até ${ascensaoYear(c.contrato.fim)}`, `${c.nome} signs with ${c.time} through ${ascensaoYear(c.contrato.fim)}`, `${c.nome} firma con ${c.time} hasta ${ascensaoYear(c.contrato.fim)}`), "contrato");
     state.screen = "ascensaoReveal";
     render();
   };
@@ -217,13 +229,28 @@ function attachHandlers(){
   if(ascensaoResumeBtn) ascensaoResumeBtn.onclick = ()=>{ ascensaoResumeCareer(); };
   const ascensaoContinueSameBtn = document.getElementById("ascensao-continue-same-btn");
   if(ascensaoContinueSameBtn) ascensaoContinueSameBtn.onclick = ()=>{
+    ascensaoEnsureCareerFields(state.carreira);
     if(ascensaoRollTransferOffer()){
       state.screen = "ascensaoOffer";
     } else {
+      ascensaoRenewIfNeeded();
       setupAscensaoRegionalStage();
     }
     render();
   };
+  const ascensaoRequestExitBtn = document.getElementById("ascensao-request-exit-btn");
+  if(ascensaoRequestExitBtn) ascensaoRequestExitBtn.onclick = ()=>{
+    const c = state.carreira;
+    c.pedidoSaida = !c.pedidoSaida;
+    if(c.pedidoSaida) ascensaoNews(L3(`${c.nome} pede pra sair do ${c.time}`, `${c.nome} asks to leave ${c.time}`, `${c.nome} pide salir de ${c.time}`), "contrato");
+    render();
+  };
+  document.querySelectorAll("[data-asctreino]").forEach(el=>{
+    el.onclick = ()=>{ state.carreira.treinoFoco = el.dataset.asctreino; render(); };
+  });
+  document.querySelectorAll("[data-ascentrevista]").forEach(el=>{
+    el.onclick = ()=>{ ascensaoAnswerInterview(el.dataset.ascentrevista); render(); };
+  });
   const ascensaoRoleSwitchYesBtn = document.getElementById("ascensao-roleswitch-yes");
   if(ascensaoRoleSwitchYesBtn) ascensaoRoleSwitchYesBtn.onclick = ()=>{
     const c = state.carreira;
@@ -243,18 +270,30 @@ function attachHandlers(){
   };
   document.querySelectorAll("[data-ascoferta]").forEach(el=>{
     el.onclick = ()=>{
-      const oferta = state.carreira.ofertas[parseInt(el.dataset.ascoferta,10)];
-      state.carreira.time = oferta.org;
-      state.carreira.regiao = oferta.regiao;
-      state.carreira.funcaoAtual = oferta.funcao;
-      state.carreira.ofertas = null;
-      setupAscensaoRegionalStage({fromOffer:true, transferencias: oferta.transferencias, transferenciasCoach: oferta.transferenciasCoach});
+      const c = state.carreira;
+      const oferta = c.ofertas[parseInt(el.dataset.ascoferta,10)];
+      ascensaoSignWith(oferta);
+      c.ofertas = null;
+      if(c.ofertasMidSeason && c.pendingAfterOffer){
+        const acao = c.pendingAfterOffer; c.pendingAfterOffer = null; c.ofertasMidSeason = false;
+        ascensaoStartStage(acao.key);
+      } else {
+        setupAscensaoRegionalStage({fromOffer:true, transferencias: oferta.transferencias, transferenciasCoach: oferta.transferenciasCoach});
+      }
       render();
     };
   });
   const ascensaoOfferDeclineBtn = document.getElementById("ascensao-offer-decline-btn");
   if(ascensaoOfferDeclineBtn) ascensaoOfferDeclineBtn.onclick = ()=>{
-    state.carreira.ofertas = null;
+    const c = state.carreira;
+    c.ofertas = null;
+    if(c.ofertasMidSeason && c.pendingAfterOffer){
+      const acao = c.pendingAfterOffer; c.pendingAfterOffer = null; c.ofertasMidSeason = false;
+      ascensaoStartStage(acao.key);
+      render();
+      return;
+    }
+    ascensaoRenewIfNeeded();
     setupAscensaoRegionalStage();
     render();
   };

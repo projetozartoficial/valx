@@ -552,6 +552,44 @@ button:focus:not(:focus-visible){outline:none;}
   .angle:focus-visible, .angle-sm:focus-visible{clip-path:none;}
   @media (prefers-reduced-motion: reduce){ *{transition:none !important;animation:none !important;scroll-behavior:auto !important;} }
   .field-hint{font-size:12.5px;color:var(--text-soft);margin:6px 0 0;}
+
+/* ===== Rumo à Ascensão: carreira do jogador ===== */
+.asc-card{background:var(--bg-panel-2);border:1px solid var(--line);padding:14px;margin-top:14px;border-radius:2px;}
+.asc-card-top{display:flex;gap:14px;align-items:center;}
+.asc-ovr{min-width:64px;text-align:center;border:1px solid var(--gold);padding:6px 4px;}
+.asc-ovr-v{font-family:var(--font-display);font-weight:700;font-size:30px;line-height:1;color:var(--gold);}
+.asc-ovr-l{font-size:11px;color:var(--muted);margin-top:2px;}
+.asc-card-info{flex:1;min-width:0;}
+.asc-card-name{font-family:var(--font-display);font-weight:700;font-size:17px;}
+.asc-card-sub{font-size:12px;color:var(--muted);margin:2px 0 6px;}
+.asc-fame{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center;font-size:12px;}
+.asc-fame-tier{grid-column:1 / -1;color:var(--gold);font-size:12px;}
+.asc-attrs{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;margin-top:12px;}
+@media (max-width:560px){.asc-attrs{grid-template-columns:1fr;}}
+.asc-attr{display:grid;grid-template-columns:118px 1fr 30px;gap:8px;align-items:center;font-size:13px;}
+.asc-attr-n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.asc-attr-v{text-align:right;}
+.asc-attr-bar{display:block;height:6px;background:var(--line-soft);border-radius:3px;overflow:hidden;}
+.asc-attr-bar>span{display:block;height:100%;background:var(--teal);}
+.asc-focus-tag{font-family:var(--font-mono);font-size:10px;color:var(--bg-panel-2);background:var(--teal);padding:0 4px;border-radius:2px;}
+.asc-box{background:var(--bg-panel-2);border:1px solid var(--line);padding:12px 14px;margin-top:14px;text-align:left;border-radius:2px;}
+.asc-box-title{font-family:var(--font-display);font-weight:700;font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:var(--crimson);}
+.asc-answer{display:block;width:100%;text-align:left;margin:6px 0;white-space:normal;}
+.asc-cal{margin-top:14px;text-align:left;}
+.asc-cal-title{font-size:11px;color:var(--muted);margin-bottom:6px;}
+.asc-cal-row{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;}
+.asc-cal-item{flex:1 0 92px;border:1px solid var(--line);padding:6px 8px;background:var(--bg-panel);}
+.asc-cal-item.done{border-color:var(--teal);}
+.asc-cal-item.next{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold);}
+.asc-cal-item.muted{opacity:.55;}
+.asc-cal-name{font-family:var(--font-display);font-weight:700;font-size:12px;}
+.asc-cal-st{font-size:10px;color:var(--muted);margin-top:2px;}
+.asc-wire{margin-top:14px;text-align:left;border-top:2px solid var(--line);padding-top:8px;}
+.asc-wire-title{font-family:var(--font-display);font-weight:700;font-size:15px;letter-spacing:.06em;margin-bottom:6px;}
+.asc-wire-item{display:flex;gap:10px;padding:6px 0;border-bottom:1px solid var(--line-soft);font-size:13px;}
+.asc-wire-y{color:var(--muted);font-size:11px;min-width:34px;padding-top:2px;}
+.asc-wire-item.titulo span:last-child,.asc-wire-item.premio span:last-child{color:var(--gold);}
+.asc-wire-item.contrato span:last-child{color:var(--teal);}
 </style>
 </head>
 <body>
@@ -569,7 +607,7 @@ button:focus:not(:focus-visible){outline:none;}
       <button type="button" class="ft-link" data-legal="refund">Política de Reembolso</button>
       <button type="button" class="ft-link" data-legal="cookies">Cookies</button>
       <button type="button" class="ft-link" id="cookie-prefs-btn">Preferências de cookies</button>
-      <button class="version-badge" id="version-badge-btn" type="button">v 1.25</button>
+      <button class="version-badge" id="version-badge-btn" type="button">v 1.26</button>
     </nav>
     <p class="ft-resp" id="ft-resp">Responsável: Grupo Zart · e-mail: projetozart@gmail.com</p>
   </footer>
@@ -2377,8 +2415,14 @@ const ASCENSAO_IGL_NEUTRAL_FUNCTIONS = ["duelist","sentinel"];
 // mais, opcional soma um pouco menos, mm sempre ajuda (mesmo fora da lista), IGL ajuda em
 // Iniciador/Flex/Controlador mas não soma nada em Duelista/Sentinela — nenhuma qualidade
 // nunca DIMINUI o overall, só ajuda mais, menos, ou nada.
+// Overall do jogador criado: vem dos atributos (que sobem com treino e experiência).
+// Carreiras antigas, sem atributos, usam a fórmula antiga pelas qualidades.
 function ascensaoCharacterOverall(){
   const c = state.carreira;
+  if(c && c.atributos) return ascensaoAttrOverall(c);
+  return ascensaoLegacyOverall(c);
+}
+function ascensaoLegacyOverall(c){
   let overall = 82;
   const essenciais = ASCENSAO_ESSENTIAL_QUALITIES[c.funcao] || [];
   const opcionais = ASCENSAO_OPTIONAL_QUALITIES[c.funcao] || [];
@@ -6403,6 +6447,12 @@ const I18N = {
       `},
     ],
     changelogSections:[
+      {title:"v 1.25 → v 1.26", body:`
+• Rumo à Ascensão virou carreira de verdade: seu jogador tem 6 atributos (Mira, Game Sense, Utilidade, Comunicação, Clutch e Consistência) e começa com uns 72 de overall. Depois de cada evento você escolhe onde treinar, e jogar também dá experiência.
+• Você começa num time do Challengers. A fama vem dos resultados, dos MVPs e das boas atuações, e com fama e overall os times parceiros começam a fazer proposta.
+• Contrato com duração e salário, janela de transferências no meio do ano e botão pra pedir pra sair do time.
+• Calendário da temporada, convocação pra ENC (precisa estar entre os melhores do país ou ter fama), entrevistas que mexem na fama e na química com o time.
+• Roster Wire com as notícias da sua carreira e do mercado, Melhores do Ano (Jogador do Ano e Seleção do Ano) e Hall da Fama no fim da carreira.`},
       {title:"v 1.24 → v 1.25", body:`
 • Elencos de 1º de dezembro em todas as regiões: parceiros, Swiss Stage das Américas (NA, Brasil, LATAM Norte e Sul), Europa, Turquia, Pacific e China. Entram SaD Esports, Xora Esports e Maryville University; QoR agora é QoR Gaming.
 • Jogadores que não estão nos elencos de 2027 nem na lista de agentes livres saíram do jogo. Ficaram só os necessários pra completar as seleções da ENC.`},
@@ -6804,6 +6854,12 @@ const I18N = {
       `},
     ],
     changelogSections:[
+      {title:"v 1.25 → v 1.26", body:`
+• Rumo à Ascensão is now a real career: your player has 6 attributes (Aim, Game Sense, Utility, Comms, Clutch and Consistency) and starts around 72 overall. After each event you pick what to train, and playing also gives experience.
+• You start on a Challengers team. Fame comes from results, MVPs and good performances, and with fame and overall the partner teams start making offers.
+• Contracts with length and salary, a mid-season transfer window and a button to ask to leave your team.
+• Season calendar, ENC call-ups (you need to be among your country's best or be famous), and interviews that affect fame and team chemistry.
+• Roster Wire with news from your career and the market, Best of the Year (Player of the Year and Team of the Year) and a Hall of Fame at the end.`},
       {title:"v 1.24 → v 1.25", body:`
 • December 1st rosters for every region: partners, Americas Swiss Stage (NA, Brazil, LATAM North and South), Europe, Türkiye, Pacific and China. SaD Esports, Xora Esports and Maryville University join; QoR is now QoR Gaming.
 • Players outside the 2027 rosters and the free-agent list were removed. Only those needed to complete ENC national teams remain.`},
@@ -7205,6 +7261,12 @@ const I18N = {
       `},
     ],
     changelogSections:[
+      {title:"v 1.25 → v 1.26", body:`
+• Rumo à Ascensão ahora es una carrera de verdad: tu jugador tiene 6 atributos (Puntería, Game Sense, Utilidad, Comunicación, Clutch y Consistencia) y empieza con unos 72 de overall. Después de cada evento eliges qué entrenar, y jugar también da experiencia.
+• Empiezas en un equipo de Challengers. La fama viene de los resultados, los MVP y las buenas actuaciones, y con fama y overall los equipos partner empiezan a hacer ofertas.
+• Contratos con duración y salario, ventana de fichajes a mitad de año y un botón para pedir salir del equipo.
+• Calendario de la temporada, convocatoria a la ENC (hay que estar entre los mejores del país o tener fama) y entrevistas que afectan la fama y la química con el equipo.
+• Roster Wire con noticias de tu carrera y del mercado, Mejores del Año (Jugador del Año y Equipo del Año) y Salón de la Fama al final.`},
       {title:"v 1.24 → v 1.25", body:`
 • Plantillas del 1 de diciembre en todas las regiones: partners, Swiss Stage de las Américas (NA, Brasil, LATAM Norte y Sur), Europa, Turquía, Pacific y China. Entran SaD Esports, Xora Esports y Maryville University; QoR ahora es QoR Gaming.
 • Los jugadores fuera de las plantillas 2027 y de la lista de agentes libres salieron del juego. Solo quedan los necesarios para completar las selecciones de la ENC.`},
@@ -7902,6 +7964,347 @@ function rankRegionalGroup(standings){
 }
 
 /* ==========================================================
+   career.js — Carreira do jogador no Rumo à Ascensão:
+   atributos + treino, fama, contrato, prêmios, Roster Wire e entrevistas
+   ========================================================== */
+
+/* ---------- Atributos e overall ---------- */
+const ASC_ATTRS = ["mira","gamesense","utilidade","comunicacao","clutch","consistencia"];
+const ASC_ATTR_NAMES = {
+  mira:["Mira","Aim","Puntería"], gamesense:["Game Sense","Game Sense","Game Sense"],
+  utilidade:["Utilidade","Utility","Utilidad"], comunicacao:["Comunicação","Comms","Comunicación"],
+  clutch:["Clutch","Clutch","Clutch"], consistencia:["Consistência","Consistency","Consistencia"],
+};
+function ascAttrName(a){ const n = ASC_ATTR_NAMES[a]||[a,a,a]; return L3(n[0],n[1],n[2]); }
+// Quanto cada atributo pesa no overall de cada função.
+const ASC_ROLE_WEIGHTS = {
+  duelist:   {mira:3,   gamesense:1.5, utilidade:0.5, comunicacao:0.5, clutch:1.5, consistencia:1},
+  sentinel:  {mira:2,   gamesense:2,   utilidade:1,   comunicacao:1,   clutch:1.5, consistencia:1.5},
+  controller:{mira:1.5, gamesense:2,   utilidade:2,   comunicacao:1.5, clutch:1,   consistencia:1},
+  initiator: {mira:1.5, gamesense:2,   utilidade:2.5, comunicacao:1.5, clutch:1,   consistencia:1},
+  flex:      {mira:2,   gamesense:2,   utilidade:1.5, comunicacao:1,   clutch:1,   consistencia:1.5},
+};
+// Qualidade escolhida na criação -> atributos que ela reforça.
+const ASC_QUALITY_ATTRS = {
+  mm:["mira","consistencia"], entry:["mira","gamesense"], operator:["mira","consistencia"],
+  clutch:["clutch","gamesense"], igl:["comunicacao","gamesense"], lurker:["gamesense","clutch"], utility:["utilidade","comunicacao"],
+};
+const ASC_ATTR_BASE = 67;
+const ASC_START_FAME = 5;
+function ascensaoStartingAttributes(c){
+  const a = {}; ASC_ATTRS.forEach(k=>a[k]=ASC_ATTR_BASE);
+  (c.qualidades||[]).forEach(q=>(ASC_QUALITY_ATTRS[q]||[]).forEach(k=>{ a[k] += 5; }));
+  (c.funcoesSecundarias||[]).forEach(()=>{ a.gamesense += 1; });
+  return a;
+}
+function ascensaoAttrOverall(c){
+  const w = ASC_ROLE_WEIGHTS[c.funcaoAtual||c.funcao] || ASC_ROLE_WEIGHTS.flex;
+  let s=0, t=0;
+  ASC_ATTRS.forEach(k=>{ s += (c.atributos[k]||60)*w[k]; t += w[k]; });
+  let ovr = s/t;
+  const q = c.quimica===undefined ? 50 : c.quimica;
+  if(q>=75) ovr += 1; else if(q<=25) ovr -= 1;
+  return Math.max(55, Math.min(99, Math.round(ovr)));
+}
+// Carreiras salvas antes dessa versão: os atributos começam todos iguais ao overall antigo,
+// então ninguém perde força ao continuar.
+function ascensaoEnsureCareerFields(c){
+  if(!c) return c;
+  if(!c.atributos){
+    const legacy = ascensaoLegacyOverall(c);
+    c.atributos = {}; ASC_ATTRS.forEach(k=>c.atributos[k]=legacy);
+    c.fama = c.fama!==undefined ? c.fama : Math.min(60, 10 + (c.historico||[]).reduce((n,h)=>n+ascensaoWorldTitleCount(h)*8+ascensaoRegionalTitleCount(h)*3,0));
+  }
+  if(c.fama===undefined) c.fama = ASC_START_FAME;
+  if(c.quimica===undefined) c.quimica = 50;
+  if(!c.treinoFoco) c.treinoFoco = ascensaoDefaultFocus(c);
+  if(!c.treinoPontos) c.treinoPontos = 0;
+  if(!c.contrato) c.contrato = {fim: c.temporada+1, salario: ascensaoSalary(c.time, c)};
+  if(!c.ganhos) c.ganhos = 0;
+  if(!c.noticias) c.noticias = [];
+  if(!c.premios) c.premios = {jogadorDoAno:0, selecao:0};
+  if(!c.temporadaStats) c.temporadaStats = {k:0,d:0,a:0,series:0,mvps:0};
+  if(!c.timesDefendidos) c.timesDefendidos = c.time ? [c.time] : [];
+  if(!c.maxOverall) c.maxOverall = ascensaoAttrOverall(c);
+  if(!c.maxFama) c.maxFama = c.fama;
+  return c;
+}
+function ascensaoDefaultFocus(c){
+  const w = ASC_ROLE_WEIGHTS[c.funcao] || ASC_ROLE_WEIGHTS.flex;
+  return ASC_ATTRS.slice().sort((a,b)=>w[b]-w[a])[0];
+}
+// Cada ponto de treino rende menos quanto mais alto o atributo já está.
+function ascensaoTrainGain(v){ return v<75 ? 1 : v<85 ? 0.7 : v<92 ? 0.45 : 0.25; }
+// Experiência de jogo: cada série jogada sobe um pouco todos os atributos.
+function ascensaoApplyExperience(series){
+  const c = state.carreira;
+  if(!c || !c.atributos || !series) return;
+  ASC_ATTRS.forEach(k=>{ c.atributos[k] = Math.min(99, c.atributos[k] + series*0.09*ascensaoTrainGain(c.atributos[k])); });
+}
+function ascensaoApplyTraining(){
+  const c = state.carreira;
+  if(!c || !c.atributos || !c.treinoPontos) return null;
+  let foco = c.treinoFoco || ascensaoDefaultFocus(c);
+  if(c.atributos[foco]>=99){
+    // atributo no máximo: o treino vai pro atributo mais importante da função que ainda pode subir
+    const w = ASC_ROLE_WEIGHTS[c.funcaoAtual||c.funcao] || ASC_ROLE_WEIGHTS.flex;
+    const alt = ASC_ATTRS.filter(k=>c.atributos[k]<99).sort((a,b)=>w[b]-w[a])[0];
+    if(alt){ foco = alt; c.treinoFoco = alt; }
+  }
+  const antes = c.atributos[foco];
+  for(let i=0;i<c.treinoPontos;i++) c.atributos[foco] = Math.min(99, c.atributos[foco] + ascensaoTrainGain(c.atributos[foco]));
+  const ganho = {attr:foco, de:Math.round(antes), para:Math.round(c.atributos[foco]), pontos:c.treinoPontos};
+  c.treinoPontos = 0;
+  c.maxOverall = Math.max(c.maxOverall||0, ascensaoAttrOverall(c));
+  return ganho;
+}
+
+/* ---------- Fama ---------- */
+function ascensaoAddFame(d){
+  const c = state.carreira;
+  c.fama = Math.max(0, Math.min(100, Math.round(((c.fama||0) + d)*10)/10));
+  c.maxFama = Math.max(c.maxFama||0, c.fama);
+}
+function ascensaoFameTier(f){
+  if(f>=75) return L3("Estrela mundial","World star","Estrella mundial");
+  if(f>=50) return L3("Nome conhecido no VCT","Known VCT name","Nombre conocido en el VCT");
+  if(f>=25) return L3("Promessa em alta","Rising prospect","Promesa en alza");
+  return L3("Desconhecido","Unknown","Desconocido");
+}
+const ASC_FAME_TABLE = {
+  qualifier:{champion:3, runnerup:2, playoffs:0, groups:-1},
+  regional:{champion:6, runnerup:3, playoffs:1, groups:-1},
+  masters:{champion:12, runnerup:7, playoffs:3, groups:1},
+  ewc:{champion:12, runnerup:7, playoffs:3, groups:1},
+  mundial:{champion:18, runnerup:10, playoffs:5, groups:2},
+  worldcup:{champion:15, runnerup:8, playoffs:4, groups:1},
+};
+
+/* ---------- Contrato e salário ---------- */
+// Salário anual em milhares de dólares.
+function ascensaoSalary(org, c, ovr){
+  ovr = ovr || (c.atributos ? ascensaoAttrOverall(c) : 75);
+  const base = org && orgIsPartner(org) ? 60 : 12;
+  return Math.max(8, Math.round(base * (1 + Math.max(0,ovr-70)/10) * (1 + (c.fama||0)/50)));
+}
+function ascensaoMoney(k){
+  return k>=1000 ? "US$ "+(k/1000).toFixed(1).replace(".",",")+" mi" : "US$ "+k+" mil";
+}
+function ascensaoYear(temp){ return 2026 + temp; }
+function ascensaoNewContract(org, minDur, maxDur){
+  const c = state.carreira;
+  const dur = minDur + Math.floor(Math.random()*(maxDur-minDur+1));
+  return {fim: c.temporada + dur - 1, salario: ascensaoSalary(org, c), duracao: dur};
+}
+function ascensaoContractActive(c){ return c.contrato && c.contrato.fim >= c.temporada; }
+
+/* ---------- Roster Wire (notícias) ---------- */
+function ascensaoNews(texto, tipo){
+  const c = state.carreira;
+  if(!c) return;
+  if(!c.noticias) c.noticias = [];
+  const item = {temporada:c.temporada, ano:ascensaoYear(c.temporada), texto, tipo:tipo||"info"};
+  c.noticias.unshift(item);
+  if(c.noticias.length>80) c.noticias.length = 80;
+  if(!c.noticiasEtapa) c.noticiasEtapa = [];
+  c.noticiasEtapa.push(item);
+}
+// Movimentações de mercado dos parceiros de um território (compara o elenco antigo com o novo).
+function ascensaoNewsMarket(regiao, transferencias, max){
+  const c = state.carreira;
+  if(!c || !c.orgRostersSnapshot) return;
+  let n = 0;
+  for(const org of shuffle((TEAM_REGIONS[regiao]||[]).slice())){
+    if(n>=max) break;
+    const antes = new Set(((c.orgRostersSnapshot[org]||{}).players||[]).filter(Boolean).map(x=>x.toLowerCase()));
+    const novos = (transferencias[org]||[]).filter(x=>x && !antes.has(x.toLowerCase()));
+    if(org===c.time) continue;
+    novos.slice(0,1).forEach(p=>{
+      ascensaoNews(L3(`${p} → ${org}`, `${p} → ${org}`, `${p} → ${org}`), "mercado");
+      n++;
+    });
+  }
+}
+
+/* ---------- Desempenho na etapa (chamado em todo fim de etapa) ---------- */
+function ascensaoPhaseFameKey(phase){
+  if(["qualifier","qualifierLC","qualifierLF","qualifierSP","ewcQualifier","encQualifier"].includes(phase)) return "qualifier";
+  return phase || "regional";
+}
+function ascensaoPlacementType(endInfo){
+  if(!endInfo) return "groups";
+  if(endInfo.type==="champion" || endInfo.type==="runnerup" || endInfo.type==="groups") return endInfo.type;
+  return "playoffs";
+}
+function ascensaoCareerStageEnd(nomeEtapa, journeySlice, mvp){
+  const c = state.carreira;
+  if(!c || !c.atributos) return null;
+  const tr = state.tournament || {};
+  const phase = tr.ascensaoPhase;
+  const endInfo = state.endInfo;
+  const tipo = ascensaoPlacementType(endInfo);
+  const me = ((state.campaignStats && state.campaignStats.us) || []).find(p=>p.isCharacter);
+  const series = (journeySlice||[]).length;
+  const k = me ? me.k : 0, d = me ? me.d : 0, a = me ? me.a : 0;
+  const rating = series ? (k + 0.4*a) / Math.max(1, d) : 0;
+  const isMvp = !!(mvp && mvp.isCharacter);
+  // pontos de treino
+  let pontos = 1 + Math.floor(series/3);
+  if(rating>=1.2) pontos += 1;
+  if(isMvp) pontos += 1;
+  if(tipo==="champion") pontos += 1;
+  c.treinoPontos = (c.treinoPontos||0) + pontos;
+  ascensaoApplyExperience(series);
+  // fama
+  const tabela = ASC_FAME_TABLE[ascensaoPhaseFameKey(phase)] || ASC_FAME_TABLE.regional;
+  let dFama = tabela[tipo]||0;
+  if(isMvp) dFama += 4;
+  if(series && rating>=1.25) dFama += 2;
+  else if(series && rating<0.8) dFama -= 1;
+  if(series && rating>=1.1) dFama += series*0.15; // jogar bem chama atenção mesmo perdendo
+  const famaAntes = c.fama;
+  ascensaoAddFame(dFama);
+  // estatísticas da temporada
+  const ts = c.temporadaStats || (c.temporadaStats = {k:0,d:0,a:0,series:0,mvps:0});
+  ts.k += k; ts.d += d; ts.a += a; ts.series += series; if(isMvp) ts.mvps++;
+  // notícias
+  const timeNome = phase==="worldcup" || phase==="encQualifier" ? c.nacao : c.time;
+  if(tipo==="champion" && phase!=="qualifier" && ascensaoPhaseFameKey(phase)!=="qualifier"){
+    ascensaoNews(L3(`${timeNome} é campeã do ${nomeEtapa}`, `${timeNome} win ${nomeEtapa}`, `${timeNome} gana ${nomeEtapa}`), "titulo");
+  }
+  if(isMvp) ascensaoNews(L3(`${c.nome} é eleito MVP do ${nomeEtapa}`, `${c.nome} named ${nomeEtapa} MVP`, `${c.nome} es elegido MVP de ${nomeEtapa}`), "premio");
+  // entrevista: sempre depois de título, às vezes nas outras etapas
+  let entrevista = null;
+  if(series>0 && (tipo==="champion" || Math.random()<0.35)) entrevista = ascensaoPickInterview(tipo, nomeEtapa);
+  return {pontos, rating: Math.round(rating*100)/100, k, d, a, series, dFama: Math.round((c.fama-famaAntes)*10)/10, entrevista};
+}
+
+/* ---------- Entrevistas ---------- */
+function ascensaoPickInterview(tipo, nomeEtapa){
+  const venceu = tipo==="champion";
+  const pergunta = venceu
+    ? L3(`O que esse título do ${nomeEtapa} significa pra você?`, `What does this ${nomeEtapa} title mean to you?`, `¿Qué significa este título de ${nomeEtapa} para ti?`)
+    : tipo==="runnerup"
+      ? L3("Bateu na trave. O que faltou na final?", "So close. What was missing in the final?", "Por poco. ¿Qué faltó en la final?")
+      : L3(`Como você avalia a campanha no ${nomeEtapa}?`, `How do you rate your ${nomeEtapa} run?`, `¿Cómo evalúas la campaña en ${nomeEtapa}?`);
+  return {pergunta, opcoes:[
+    {id:"humilde", texto: venceu ? L3("Mérito do time inteiro, eu só fiz minha parte.","It's the whole team's merit, I just did my part.","Es mérito de todo el equipo, solo hice mi parte.")
+                                 : L3("A culpa é de todos, inclusive minha. Vamos voltar mais fortes.","We all share the blame, me included. We'll come back stronger.","La culpa es de todos, incluida la mía. Volveremos más fuertes.")},
+    {id:"confiante", texto: venceu ? L3("Eu sabia que a gente ia ganhar. E isso é só o começo.","I knew we'd win. And this is just the start.","Sabía que íbamos a ganar. Y esto es solo el comienzo.")
+                                   : L3("Eu fiz o meu. No próximo evento a história vai ser outra.","I did my job. Next event will be different.","Hice lo mío. En el próximo evento será distinto.")},
+    {id:"polemica", texto: venceu ? L3("Ninguém nessa região chega perto da gente. Podem anotar.","Nobody in this region comes close to us. Write it down.","Nadie en esta región se nos acerca. Anótenlo.")
+                                  : L3("Tem gente no meu time que precisa treinar mais.","Some people on my team need to practice more.","Hay gente en mi equipo que necesita entrenar más.")},
+  ]};
+}
+const ASC_INTERVIEW_EFFECTS = {humilde:{fama:1, quimica:6}, confiante:{fama:3, quimica:1}, polemica:{fama:6, quimica:-10}};
+function ascensaoAnswerInterview(id){
+  const c = state.carreira;
+  const s = c.stageSummary;
+  if(!s || !s.carreira || !s.carreira.entrevista || s.carreira.entrevistaResp) return;
+  const ef = ASC_INTERVIEW_EFFECTS[id]; if(!ef) return;
+  ascensaoAddFame(ef.fama);
+  c.quimica = Math.max(0, Math.min(100, (c.quimica===undefined?50:c.quimica) + ef.quimica));
+  s.carreira.entrevistaResp = id;
+  if(id==="polemica") ascensaoNews(L3(`${c.nome} causa polêmica em entrevista`, `${c.nome} sparks controversy in interview`, `${c.nome} causa polémica en una entrevista`), "entrevista");
+}
+
+/* ---------- Propostas por fama ---------- */
+// Que times aceitam fazer proposta pro jogador, dado o nível de fama e o overall dele.
+function ascensaoOfferAllowed(org, c, strengthRank){
+  const partner = orgIsPartner(org);
+  const ovr = ascensaoAttrOverall(c);
+  if(!partner) return c.fama < 70 && ovr < 88; // estrelas não vão mais pra time de Challengers
+  if(ovr < 76) return false;
+  if(c.fama >= 50 || ovr >= 87) return true;
+  // olheiros: overall alto também chama atenção dos parceiros mais fracos do território
+  if(c.fama >= 25 || ovr >= 80) return strengthRank >= 0.5;
+  return false;
+}
+function ascensaoOfferWeightByFame(org, c, strengthRank){
+  const partner = orgIsPartner(org);
+  const ovr = ascensaoAttrOverall(c);
+  if(!partner) return (c.fama < 25 && ovr < 81) ? 3 : ovr >= 84 ? 0.4 : 1;
+  if(c.fama >= 75) return 6 + (1-strengthRank)*6; // os grandes disputam a estrela
+  return 6;
+}
+
+/* ---------- Calendário ---------- */
+function ascensaoCalendarHTML(){
+  const c = state.carreira;
+  if(!c) return "";
+  const feitos = {};
+  (c.seasonStages||[]).forEach(s=>{ if(ASCENSAO_STAGE_SEQ.includes(s.key)) feitos[s.key] = s; });
+  let proximoMarcado = false;
+  const itens = ASCENSAO_STAGE_SEQ.map(k=>{
+    const s = feitos[k];
+    let cls = "", txt = "";
+    if(s && s.notQualified){ cls = "muted"; txt = L3("fora","out","fuera"); }
+    else if(s){ cls = "done"; txt = s.placement ? ascensaoRegionalPlacementLabel(s.placement, null, true) : (s.resultado ? ascensaoResultLabel(s.resultado) : "✓"); }
+    else if(!proximoMarcado){ cls = "next"; txt = L3("próximo","next","siguiente"); proximoMarcado = true; }
+    return `<div class="asc-cal-item ${cls}"><div class="asc-cal-name">${ascensaoStageName(k)}</div><div class="asc-cal-st mono">${txt}</div></div>`;
+  });
+  if(isAscensaoWorldCupSeason(c.temporada)) itens.push(`<div class="asc-cal-item ${proximoMarcado?'':'next'}"><div class="asc-cal-name">ENC</div><div class="asc-cal-st mono">${L3("seleções","nations","selecciones")}</div></div>`);
+  return `<div class="asc-cal" aria-label="${L3("Calendário da temporada","Season calendar","Calendario de la temporada")}">
+    <div class="asc-cal-title mono">${L3("Calendário","Calendar","Calendario")} ${ascensaoYear(c.temporada)}</div>
+    <div class="asc-cal-row">${itens.join("")}</div></div>`;
+}
+
+/* ---------- Convocação pra ENC ---------- */
+function ascensaoCalledUp(){
+  const c = state.carreira;
+  if(!c.atributos) return true;
+  const ovr = ascensaoAttrOverall(c);
+  const pool = ascensaoSelecaoPlayerObjects(c.nacao).map(p=>p.overall).sort((a,b)=>b-a);
+  if(pool.length<5) return true;
+  if(c.fama>=55) return true;
+  return ovr >= pool[4] - 1;
+}
+
+/* ---------- Prêmios da temporada ---------- */
+function ascensaoSeasonAwards(){
+  const c = state.carreira;
+  const ts = c.temporadaStats || {k:0,d:0,a:0,series:0,mvps:0};
+  const rating = ts.series ? (ts.k + 0.4*ts.a)/Math.max(1, ts.d) : 0;
+  const pts = c.seasonPoints || {};
+  const titulosAno = (c.seasonStages||[]).filter(s=>s.placement && s.placement.type==="champion" && ["masters1","masters2","ewc"].includes(s.key)).length
+    + ((c.seasonStages||[]).some(s=>s.key==="champions" && s.resultado==="champion") ? 2 : 0);
+  const lista = [];
+  const snap = c.orgRostersSnapshot || ASCENSAO_TEAM_ROSTERS;
+  Object.values(TEAM_REGIONS).flat().forEach(org=>{
+    ((snap[org]||{}).players||[]).filter(Boolean).forEach(n=>{
+      const p = poolGet(n); if(!p) return;
+      lista.push({nome:p.name, time:org, score: p.overall + (pts[org]||0)/4 + Math.random()*3});
+    });
+  });
+  const ovr = ascensaoAttrOverall(c);
+  const meuScore = ovr + (pts[c.time]||0)/4 + (rating-1)*12 + ts.mvps*2 + titulosAno*3;
+  lista.push({nome:c.nome, time:c.time, score:meuScore, eu:true});
+  lista.sort((a,b)=>b.score-a.score);
+  const pos = lista.findIndex(x=>x.eu) + 1;
+  const r = {pos, top: lista.slice(0,5).map(x=>({nome:x.nome, time:x.time, eu:!!x.eu})), rating: Math.round(rating*100)/100,
+             k:ts.k, d:ts.d, a:ts.a, series:ts.series, mvps:ts.mvps, jogadorDoAno: pos===1, selecao: pos<=5};
+  if(r.jogadorDoAno){ c.premios.jogadorDoAno++; ascensaoAddFame(8); ascensaoNews(L3(`${c.nome} é o Jogador do Ano de ${ascensaoYear(c.temporada)}`, `${c.nome} is the ${ascensaoYear(c.temporada)} Player of the Year`, `${c.nome} es el Jugador del Año ${ascensaoYear(c.temporada)}`), "premio"); }
+  else if(r.selecao){ c.premios.selecao++; ascensaoAddFame(4); ascensaoNews(L3(`${c.nome} entra na Seleção do Ano (#${pos})`, `${c.nome} makes the Team of the Year (#${pos})`, `${c.nome} entra en el Equipo del Año (#${pos})`), "premio"); }
+  c.temporadaStats = {k:0,d:0,a:0,series:0,mvps:0};
+  return r;
+}
+
+/* ---------- Hall da Fama ---------- */
+function ascensaoLegacy(){
+  const c = state.carreira;
+  const mundial = c.historico.reduce((n,h)=>n+ascensaoWorldTitleCount(h),0);
+  const regional = c.historico.reduce((n,h)=>n+ascensaoRegionalTitleCount(h),0);
+  const copa = c.historico.filter(h=>h.copaResultado==="champion").length;
+  const pr = c.premios || {jogadorDoAno:0, selecao:0};
+  const score = mundial*10 + regional*3 + copa*8 + (c.mvpCount||0)*2 + pr.jogadorDoAno*6 + pr.selecao*2 + Math.max(0,(c.maxOverall||80)-80);
+  const nivel = score>=80 ? L3("Lenda do VALORANT","VALORANT Legend","Leyenda de VALORANT")
+    : score>=45 ? L3("Hall da Fama","Hall of Fame","Salón de la Fama")
+    : score>=20 ? L3("Carreira de respeito","Respected career","Carrera respetable")
+    : L3("Carreira modesta","Modest career","Carrera modesta");
+  return {score, nivel, mundial, regional, copa};
+}
+
+/* ==========================================================
    qualifiers.js — Open Qualifiers por sub-região (Ascensão)
    ========================================================== */
 
@@ -8307,6 +8710,7 @@ function setupAscensaoRegionalStage(precomputado, stageKey){
     }
     // salva o resultado dessa temporada no snapshot da carreira — a próxima temporada continua
     // dessas escalações, em vez de recalcular sempre a partir do banco original do zero.
+    if(c.atributos) ascensaoNewsMarket(regiao, transferencias, 4);
     territoryAllOrgs(regiao).forEach(org=>{
       if(transferencias[org]) c.orgRostersSnapshot[org] = {...c.orgRostersSnapshot[org], players: transferencias[org], coach: transferenciasCoach[org] || c.orgRostersSnapshot[org].coach};
     });
@@ -9230,6 +9634,44 @@ function regionalTeamSelectHTML(){
    screens-ascensao.js — Telas do Rumo à Ascensão
    ========================================================== */
 
+// Cartão do jogador: overall, atributos, fama, química e contrato.
+function ascensaoPlayerCardHTML(opts){
+  opts = opts || {};
+  const c = state.carreira;
+  if(!c || !c.atributos) return "";
+  const ovr = ascensaoAttrOverall(c);
+  const barras = ASC_ATTRS.map(k=>{
+    const v = Math.round(c.atributos[k]);
+    const foco = c.treinoFoco===k;
+    return `<div class="asc-attr"><span class="asc-attr-n">${ascAttrName(k)}${foco?' <span class="asc-focus-tag">'+L3("treino","training","entreno")+'</span>':''}</span>
+      <span class="asc-attr-bar" aria-hidden="true"><span style="width:${Math.max(0,Math.min(100,(v-50)*2))}%"></span></span><span class="asc-attr-v mono">${v}</span></div>`;
+  }).join("");
+  const q = c.quimica===undefined?50:c.quimica;
+  const contratoTxt = c.contrato ? `${L3("até","through","hasta")} ${ascensaoYear(c.contrato.fim)} · ${ascensaoMoney(c.contrato.salario)}/${L3("ano","yr","año")}` : "—";
+  return `<div class="asc-card">
+    <div class="asc-card-top">
+      <div class="asc-ovr"><div class="asc-ovr-v">${ovr}</div><div class="asc-ovr-l mono">OVR</div></div>
+      <div class="asc-card-info">
+        <div class="asc-card-name">${c.nome} ${countryFlag(c.nacionalidade)}</div>
+        <div class="mono asc-card-sub">${roleLabel(c.funcaoAtual||c.funcao)} · ${c.time}</div>
+        <div class="asc-fame"><span class="mono">${L3("Fama","Fame","Fama")} ${Math.round(c.fama)}</span><span class="asc-attr-bar" aria-hidden="true"><span style="width:${Math.round(c.fama)}%;background:var(--gold)"></span></span><span class="asc-fame-tier">${ascensaoFameTier(c.fama)}</span></div>
+      </div>
+    </div>
+    <div class="asc-attrs">${barras}</div>
+    <div class="test-stats" style="margin-top:10px;">
+      <div class="test-stat-row"><span>${L3("Química com o time","Team chemistry","Química con el equipo")}</span><span class="mono">${q}${q>=75?' (+1 OVR)':q<=25?' (−1 OVR)':''}</span></div>
+      <div class="test-stat-row"><span>${L3("Contrato","Contract","Contrato")}</span><span class="mono">${contratoTxt}</span></div>
+      ${opts.ganhos ? `<div class="test-stat-row"><span>${L3("Ganhos na carreira","Career earnings","Ganancias en la carrera")}</span><span class="mono">${ascensaoMoney(c.ganhos||0)}</span></div>` : ''}
+    </div>
+  </div>`;
+}
+function ascensaoWireHTML(items, titulo){
+  if(!items || !items.length) return "";
+  return `<div class="asc-wire">
+    <div class="asc-wire-title">${titulo || "ROSTER WIRE"}</div>
+    ${items.map(n=>`<div class="asc-wire-item ${n.tipo}"><span class="mono asc-wire-y">${n.ano}</span><span>${n.texto}</span></div>`).join("")}
+  </div>`;
+}
 function ascensaoCreateHTML(){
   const c = state.carreira || {nome:"", funcao:null, funcoesSecundarias:[], qualidades:[], regiao:null, nacao:null, nacionalidade:null};
   const roleOptionsHTML = SLOT_ORDER.map(rk=>`
@@ -9315,6 +9757,8 @@ function ascensaoRevealHTML(){
       ${(()=>{ const r=(c.orgRostersSnapshot||ASCENSAO_TEAM_ROSTERS)[c.time]; const hc=r&&r.coach, ac=r&&r.ac; return (hc?`<div class="test-stat-row"><span>Head Coach</span><span class="mono">${hc}</span></div>`:'')+(ac?`<div class="test-stat-row"><span>Assistant Coach</span><span class="mono">${ac}</span></div>`:''); })()}
       <div class="test-stat-row"><span>${t("ascensaoNationLabel")}</span><span class="mono">${countryFlag(c.nacionalidade)} ${countryName(c.nacionalidade)}</span></div>
     </div>
+    ${c.atributos ? `<p class="lead" style="margin-top:14px;">${L3("Você começa no Challengers, como um desconhecido. Treine, ganhe experiência e fama, e os times parceiros vão começar a te chamar.","You start in Challengers as an unknown. Train, gain experience and fame, and partner teams will start calling.","Empiezas en Challengers como un desconocido. Entrena, gana experiencia y fama, y los equipos partner empezarán a llamarte.")}</p>
+    <div style="text-align:left;">${ascensaoPlayerCardHTML()}</div>${ascensaoCalendarHTML()}` : ''}
     <div class="btn-row" style="justify-content:center;margin-top:18px;">
       <button class="btn" id="ascensao-start-season-btn">${t("ascensaoStartSeasonBtn")}</button>
     </div>
@@ -9363,6 +9807,7 @@ function ascensaoResultLabel(resultado){
     eliminatedPlayoffs: t("ascensaoRegionalPlayoffsTitle"),
     qualified: t("ascensaoQualifiedTitle"),
     notQualified: L3("Não classificou nos qualificatórios","Did not qualify","No clasificó en los clasificatorios"),
+    notCalled: L3("Não convocado","Not called up","No convocado"),
   }[resultado];
 }
 function ascensaoRoleSwitchHTML(){
@@ -9401,6 +9846,7 @@ function ascensaoOfferHTML(){
       <p style="font-family:var(--font-display);font-weight:700;color:var(--crimson);margin:0 0 8px;font-size:13px;">${t("ascensaoOfferRoleLabel")}: ${roleLabel(oferta.funcao)}</p>
       <p style="font-family:var(--font-display);color:var(--text);margin:0 0 10px;font-size:13px;">${t("ascensaoOfferCoachLabel")}: ${oferta.coach||"—"} ${oferta.coach?countryFlag(COACH_COUNTRY[oferta.coach.toLowerCase()]):''}</p>
       ${acHTML}${ratingHTML}
+      ${oferta.contrato ? `<p class="mono" style="color:var(--gold);font-size:12px;margin:0 0 8px;">${L3("Contrato","Contract","Contrato")}: ${oferta.contrato.duracao} ${oferta.contrato.duracao===1?L3("temporada","season","temporada"):L3("temporadas","seasons","temporadas")} · ${ascensaoMoney(oferta.contrato.salario)}/${L3("ano","yr","año")}${oferta.parceiro?' · '+L3("time parceiro","partner team","equipo partner"):' · Challengers'}</p>` : ''}
       <div class="test-stats">${jogadoresHTML}</div>
       <div class="btn-row" style="margin-top:10px;">
         <button class="btn" data-ascoferta="${i}">${t("ascensaoOfferAcceptBtn")}</button>
@@ -9410,10 +9856,11 @@ function ascensaoOfferHTML(){
   return `
   <div class="panel angle" style="text-align:center;">
     <h1 class="hero" style="font-size:22px;">${t("ascensaoOfferTitle")}</h1>
-    <p class="lead" style="margin-top:8px;">${t("ascensaoOfferLead")(c.ofertas.length)}</p>
+    <p class="lead" style="margin-top:8px;">${c.ofertasMidSeason ? L3("Janela do meio do ano: ","Mid-season window: ","Ventana de mitad de año: ") : ''}${t("ascensaoOfferLead")(c.ofertas.length)}</p>
+    ${c.atributos ? `<p class="mono" style="color:var(--muted);font-size:12px;margin:0;">${L3("Fama","Fame","Fama")} ${Math.round(c.fama)} · ${ascensaoFameTier(c.fama)} · OVR ${ascensaoAttrOverall(c)}${c.contrato && !c.ofertasMidSeason ? ' · '+(ascensaoContractActive(c) ? L3("contrato até ","contract through ","contrato hasta ")+ascensaoYear(c.contrato.fim) : L3("contrato encerrado","contract expired","contrato terminado")) : ''}</p>` : ''}
     <div style="margin-top:14px;max-height:420px;overflow-y:auto;">${ofertasHTML}</div>
     <div class="btn-row" style="justify-content:center;margin-top:8px;">
-      <button class="btn secondary" id="ascensao-offer-decline-btn">${t("ascensaoOfferDeclineBtn")}</button>
+      <button class="btn secondary" id="ascensao-offer-decline-btn">${c.atributos ? (!c.ofertasMidSeason && !ascensaoContractActive(c) ? L3("Renovar com ","Re-sign with ","Renovar con ")+c.time : L3("Ficar no ","Stay at ","Quedarse en ")+c.time) : t("ascensaoOfferDeclineBtn")}</button>
     </div>
   </div>
   `;
@@ -9445,11 +9892,39 @@ function ascensaoStageSummaryHTML(){
       <div class="mvp-kda">${s.mvp.k}/${s.mvp.d}/${s.mvp.a}</div>
     </div>` : ''}
     ${partidasHTML}
+    ${ascensaoSummaryCareerHTML(s)}
     <div class="btn-row" style="justify-content:center;margin-top:18px;">
       <button class="btn" id="ascensao-stage-continue-btn">${t("ascensaoStageContinueBtn")}</button>
     </div>
   </div>
   `;
+}
+function ascensaoSummaryCareerHTML(s){
+  const c = state.carreira;
+  const cr = s.carreira;
+  if(!cr) return "";
+  const desempenho = cr.series ? `<div class="test-stats" style="margin-top:14px;text-align:left;">
+      <div class="test-stat-row"><span>${L3("Seu desempenho","Your performance","Tu rendimiento")}</span><span class="mono">${cr.k}/${cr.d}/${cr.a} · rating ${cr.rating.toFixed(2)}</span></div>
+      <div class="test-stat-row"><span>${L3("Fama","Fame","Fama")}</span><span class="mono" style="color:${cr.dFama>=0?'var(--teal)':'var(--crimson)'}">${cr.dFama>=0?'+':''}${cr.dFama} → ${Math.round(c.fama)}</span></div>
+    </div>` : `<div class="test-stats" style="margin-top:14px;text-align:left;"><div class="test-stat-row"><span>${L3("Fama","Fame","Fama")}</span><span class="mono">${cr.dFama>=0?'+':''}${cr.dFama} → ${Math.round(c.fama)}</span></div></div>`;
+  const treinoBtns = ASC_ATTRS.map(k=>`<button class="team-option angle-sm ${c.treinoFoco===k?'selected':''}" data-asctreino="${k}" aria-pressed="${c.treinoFoco===k}">${ascAttrName(k)} <span class="mono">${Math.round(c.atributos[k])}</span></button>`).join("");
+  const treino = c.treinoPontos ? `<div class="asc-box">
+      <div class="asc-box-title">${L3("Treino","Training","Entrenamiento")}: ${c.treinoPontos} ${c.treinoPontos===1?L3("ponto","point","punto"):L3("pontos","points","puntos")}</div>
+      <p class="lead" style="margin:4px 0 8px;font-size:13px;">${L3("Escolha o foco antes de seguir. Quanto mais alto o atributo, menos ele sobe.","Pick a focus before moving on. The higher the attribute, the slower it grows.","Elige el foco antes de seguir. Cuanto más alto el atributo, menos sube.")}</p>
+      <div class="selecao-grid">${treinoBtns}</div></div>` : "";
+  let entrevista = "";
+  if(cr.entrevista){
+    if(cr.entrevistaResp){
+      const op = cr.entrevista.opcoes.find(o=>o.id===cr.entrevistaResp);
+      entrevista = `<div class="asc-box"><div class="asc-box-title">${L3("Entrevista","Interview","Entrevista")}</div><p style="margin:4px 0;color:var(--muted);">${cr.entrevista.pergunta}</p><p style="margin:4px 0;">“${op.texto}”</p></div>`;
+    } else {
+      entrevista = `<div class="asc-box"><div class="asc-box-title">${L3("Entrevista pós-jogo","Post-match interview","Entrevista post-partido")}</div>
+        <p style="margin:4px 0 8px;">${cr.entrevista.pergunta}</p>
+        ${cr.entrevista.opcoes.map(o=>`<button class="team-option angle-sm asc-answer" data-ascentrevista="${o.id}">“${o.texto}”</button>`).join("")}
+        <p class="field-hint">${L3("Respostas humildes ajudam a química; polêmicas dão fama, mas irritam o time.","Humble answers help chemistry; spicy ones bring fame but annoy the team.","Las respuestas humildes ayudan a la química; las polémicas dan fama pero molestan al equipo.")}</p></div>`;
+    }
+  }
+  return `${ascensaoCalendarHTML()}${desempenho}${treino}${entrevista}${ascensaoWireHTML(s.noticias)}`;
 }
 function ascensaoSeasonHTML(){
   const c = state.carreira;
@@ -9495,18 +9970,35 @@ function ascensaoSeasonHTML(){
       ${lastEntry.copaResultado ? `<div class="test-stat-row"><span>${t("ascensaoWorldCupLabel")}</span><span class="mono" style="color:var(--teal);">${ascensaoResultLabel(lastEntry.copaResultado)}</span></div>` : ''}
     </div>
     ${partidasHTML}
+    ${c.atributos ? `<div style="text-align:left;">${ascensaoPlayerCardHTML({ganhos:true})}</div>` : ''}
+    ${lastEntry.premio ? ascensaoAwardsHTML(lastEntry) : ''}
+    ${c.atributos ? ascensaoWireHTML((c.noticias||[]).filter(n=>n.temporada===lastEntry.temporada).slice(0,12), "ROSTER WIRE · "+ascensaoYear(lastEntry.temporada)) : ''}
     <div class="history-list" style="text-align:left;margin-top:18px;max-height:220px;overflow-y:auto;">${historicoHTML}</div>
+    ${!isOver && c.atributos ? `<p class="field-hint" style="margin-top:12px;">${ascensaoContractActive(c) ? (c.pedidoSaida ? L3("Você pediu pra sair: vão chegar propostas de outros times.","You asked to leave: offers from other teams will come.","Pediste salir: llegarán ofertas de otros equipos.") : L3("Com contrato em vigor, propostas só aparecem às vezes.","With a contract in place, offers only come sometimes.","Con contrato vigente, las ofertas solo llegan a veces.")) : L3("Seu contrato acabou: você vai receber propostas.","Your contract is over: you'll receive offers.","Tu contrato terminó: recibirás ofertas.")}</p>` : ''}
     <div class="btn-row sticky-back" style="flex-wrap:wrap;">
       ${isOver ? `
         <button class="btn" id="ascensao-finish-btn">${t("ascensaoSeeFinalBtn")}</button>
       ` : `
         <button class="btn" id="ascensao-continue-same-btn">${t("ascensaoContinueSameBtn")(lastEntry.time)}</button>
+        ${c.atributos && ascensaoContractActive(c) ? `<button class="btn secondary" id="ascensao-request-exit-btn" aria-pressed="${!!c.pedidoSaida}">${c.pedidoSaida ? L3("Cancelar pedido de saída","Cancel exit request","Cancelar pedido de salida") : L3("Pedir pra sair do ","Ask to leave ","Pedir salir de ")+c.time}</button>` : ''}
       `}
     </div>
   </div>
   `;
 }
 
+function ascensaoAwardsHTML(h){
+  const p = h.premio;
+  const destaque = p.jogadorDoAno ? L3("JOGADOR DO ANO","PLAYER OF THE YEAR","JUGADOR DEL AÑO") : p.selecao ? L3("SELEÇÃO DO ANO","TEAM OF THE YEAR","EQUIPO DEL AÑO") : null;
+  return `<div class="asc-box" style="text-align:left;">
+    <div class="asc-box-title">${L3("Melhores do ano","Best of the year","Mejores del año")} ${ascensaoYear(h.temporada)}</div>
+    ${destaque ? `<p style="font-family:var(--font-display);font-weight:700;color:var(--gold);margin:6px 0;">${destaque}</p>` : ''}
+    <div class="test-stats">
+      ${p.top.map((x,i)=>`<div class="test-stat-row"><span${x.eu?' style="color:var(--gold);font-weight:700;"':''}>${i+1}. ${x.nome}</span><span class="mono">${x.time}</span></div>`).join("")}
+      ${p.pos>5 ? `<div class="test-stat-row"><span style="color:var(--gold);font-weight:700;">${p.pos<=50 ? p.pos+'. '+state.carreira.nome : state.carreira.nome+' — '+L3('fora do top 50','outside the top 50','fuera del top 50')}</span><span class="mono">${h.time}</span></div>` : ''}
+      <div class="test-stat-row"><span>${L3("Sua temporada","Your season","Tu temporada")}</span><span class="mono">${p.k}/${p.d}/${p.a} · rating ${p.rating.toFixed(2)} · ${p.mvps} MVP</span></div>
+    </div></div>`;
+}
 function regionalStandingsHTML(){
   const tr = state.tournament;
   const n = tr.regionalFormat.qualifiersPerGroup;
@@ -9589,6 +10081,7 @@ function ascensaoFinalHTML(){
       <div class="test-stat-row"><span>${t("ascensaoRegionalLabel")}</span><span class="mono" style="color:var(--gold);">${regionalTitles}</span></div>
       <div class="test-stat-row"><span>${t("ascensaoWorldCupLabel")}</span><span class="mono" style="color:var(--gold);">${copaTitles}</span></div>
     </div>
+    ${c.atributos ? ascensaoHallHTML() : ''}
     <div class="history-list" style="text-align:left;margin-top:18px;max-height:340px;overflow-y:auto;">${historicoHTML}</div>
     <div class="btn-row" style="justify-content:center;margin-top:18px;">
       <button class="btn" id="ascensao-restart-btn">${t("playAgain")}</button>
@@ -9603,6 +10096,24 @@ function ascensaoFinalHTML(){
     </div>
   </div>
   `;
+}
+
+function ascensaoHallHTML(){
+  const c = state.carreira;
+  const L = ascensaoLegacy();
+  const pr = c.premios || {jogadorDoAno:0, selecao:0};
+  return `<div class="asc-box asc-hall">
+    <div class="asc-box-title">${L3("Hall da Fama","Hall of Fame","Salón de la Fama")}</div>
+    <p style="font-family:var(--font-display);font-weight:700;font-size:20px;color:var(--gold);margin:6px 0 10px;">${L.nivel}</p>
+    <div class="test-stats" style="text-align:left;">
+      <div class="test-stat-row"><span>${L3("Jogador do Ano","Player of the Year","Jugador del Año")}</span><span class="mono">${pr.jogadorDoAno}</span></div>
+      <div class="test-stat-row"><span>${L3("Seleção do Ano","Team of the Year","Equipo del Año")}</span><span class="mono">${pr.selecao}</span></div>
+      <div class="test-stat-row"><span>MVPs</span><span class="mono">${c.mvpCount||0}</span></div>
+      <div class="test-stat-row"><span>${L3("Overall máximo","Peak overall","Overall máximo")}</span><span class="mono">${c.maxOverall||ascensaoAttrOverall(c)}</span></div>
+      <div class="test-stat-row"><span>${L3("Fama máxima","Peak fame","Fama máxima")}</span><span class="mono">${Math.round(c.maxFama||c.fama)}</span></div>
+      <div class="test-stat-row"><span>${L3("Times defendidos","Teams played for","Equipos defendidos")}</span><span class="mono">${(c.timesDefendidos||[]).join(", ")}</span></div>
+      <div class="test-stat-row"><span>${L3("Ganhos na carreira","Career earnings","Ganancias en la carrera")}</span><span class="mono">${ascensaoMoney(c.ganhos||0)}</span></div>
+    </div></div>`;
 }
 
 /* ==========================================================
@@ -10148,9 +10659,21 @@ function attachHandlers(){
     const subKeys = Object.keys(ASCENSAO_SUB_SLOTS[c.regiao]);
     const noSub = o=> subKeys.length<=1 || ORG_SUB[o]===c.subregiao;
     const partners = TEAM_REGIONS[c.regiao].filter(noSub), challengers = (TERRITORY_CHALLENGERS[c.regiao]||[]).filter(noSub);
-    // parceiros têm mais chance (peso 3) do que os não parceiros (peso 1)
-    const pesos = [...partners.map(()=>3), ...challengers.map(()=>1)];
-    c.time = weightedSampleWithoutReplacement([...partners, ...challengers], pesos, 1)[0];
+    // A carreira começa de baixo: um time do Challengers da sub-região escolhida.
+    // Os parceiros só chamam depois, quando o jogador tiver fama e overall.
+    if(challengers.length){
+      c.time = challengers[Math.floor(Math.random()*challengers.length)];
+    } else {
+      const pesos = [...partners.map(()=>3), ...challengers.map(()=>1)];
+      c.time = weightedSampleWithoutReplacement([...partners, ...challengers], pesos, 1)[0];
+    }
+    c.funcaoAtual = null;
+    c.atributos = ascensaoStartingAttributes(c);
+    c.fama = ASC_START_FAME; c.quimica = 50; c.treinoFoco = ascensaoDefaultFocus(c); c.treinoPontos = 0;
+    c.noticias = []; c.ganhos = 0; c.timesDefendidos = [c.time];
+    c.contrato = ascensaoNewContract(c.time, 2, 2);
+    ascensaoEnsureCareerFields(c);
+    ascensaoNews(L3(`${c.nome} assina com ${c.time} até ${ascensaoYear(c.contrato.fim)}`, `${c.nome} signs with ${c.time} through ${ascensaoYear(c.contrato.fim)}`, `${c.nome} firma con ${c.time} hasta ${ascensaoYear(c.contrato.fim)}`), "contrato");
     state.screen = "ascensaoReveal";
     render();
   };
@@ -10163,13 +10686,28 @@ function attachHandlers(){
   if(ascensaoResumeBtn) ascensaoResumeBtn.onclick = ()=>{ ascensaoResumeCareer(); };
   const ascensaoContinueSameBtn = document.getElementById("ascensao-continue-same-btn");
   if(ascensaoContinueSameBtn) ascensaoContinueSameBtn.onclick = ()=>{
+    ascensaoEnsureCareerFields(state.carreira);
     if(ascensaoRollTransferOffer()){
       state.screen = "ascensaoOffer";
     } else {
+      ascensaoRenewIfNeeded();
       setupAscensaoRegionalStage();
     }
     render();
   };
+  const ascensaoRequestExitBtn = document.getElementById("ascensao-request-exit-btn");
+  if(ascensaoRequestExitBtn) ascensaoRequestExitBtn.onclick = ()=>{
+    const c = state.carreira;
+    c.pedidoSaida = !c.pedidoSaida;
+    if(c.pedidoSaida) ascensaoNews(L3(`${c.nome} pede pra sair do ${c.time}`, `${c.nome} asks to leave ${c.time}`, `${c.nome} pide salir de ${c.time}`), "contrato");
+    render();
+  };
+  document.querySelectorAll("[data-asctreino]").forEach(el=>{
+    el.onclick = ()=>{ state.carreira.treinoFoco = el.dataset.asctreino; render(); };
+  });
+  document.querySelectorAll("[data-ascentrevista]").forEach(el=>{
+    el.onclick = ()=>{ ascensaoAnswerInterview(el.dataset.ascentrevista); render(); };
+  });
   const ascensaoRoleSwitchYesBtn = document.getElementById("ascensao-roleswitch-yes");
   if(ascensaoRoleSwitchYesBtn) ascensaoRoleSwitchYesBtn.onclick = ()=>{
     const c = state.carreira;
@@ -10189,18 +10727,30 @@ function attachHandlers(){
   };
   document.querySelectorAll("[data-ascoferta]").forEach(el=>{
     el.onclick = ()=>{
-      const oferta = state.carreira.ofertas[parseInt(el.dataset.ascoferta,10)];
-      state.carreira.time = oferta.org;
-      state.carreira.regiao = oferta.regiao;
-      state.carreira.funcaoAtual = oferta.funcao;
-      state.carreira.ofertas = null;
-      setupAscensaoRegionalStage({fromOffer:true, transferencias: oferta.transferencias, transferenciasCoach: oferta.transferenciasCoach});
+      const c = state.carreira;
+      const oferta = c.ofertas[parseInt(el.dataset.ascoferta,10)];
+      ascensaoSignWith(oferta);
+      c.ofertas = null;
+      if(c.ofertasMidSeason && c.pendingAfterOffer){
+        const acao = c.pendingAfterOffer; c.pendingAfterOffer = null; c.ofertasMidSeason = false;
+        ascensaoStartStage(acao.key);
+      } else {
+        setupAscensaoRegionalStage({fromOffer:true, transferencias: oferta.transferencias, transferenciasCoach: oferta.transferenciasCoach});
+      }
       render();
     };
   });
   const ascensaoOfferDeclineBtn = document.getElementById("ascensao-offer-decline-btn");
   if(ascensaoOfferDeclineBtn) ascensaoOfferDeclineBtn.onclick = ()=>{
-    state.carreira.ofertas = null;
+    const c = state.carreira;
+    c.ofertas = null;
+    if(c.ofertasMidSeason && c.pendingAfterOffer){
+      const acao = c.pendingAfterOffer; c.pendingAfterOffer = null; c.ofertasMidSeason = false;
+      ascensaoStartStage(acao.key);
+      render();
+      return;
+    }
+    ascensaoRenewIfNeeded();
     setupAscensaoRegionalStage();
     render();
   };
@@ -10777,6 +11327,9 @@ function ascensaoShowStageSummary(nomeCompeticao, regionalPlacement, resultadoGe
     journey: state.journey.slice(state.journeyStageStart || 0),
     mvp: mvp || null,
   };
+  c.stageSummary.carreira = ascensaoCareerStageEnd(nomeCompeticao, c.stageSummary.journey, mvp);
+  c.stageSummary.noticias = (c.noticiasEtapa||[]).slice();
+  c.noticiasEtapa = [];
   c.pendingNextAction = proximaAcao;
   state.screen = "ascensaoStageSummary";
 }
@@ -10786,6 +11339,22 @@ function ascensaoAdvanceFromSummary(){
   const acao = c.pendingNextAction;
   c.pendingNextAction = null;
   c.stageSummary = null;
+  c.ultimoTreino = ascensaoApplyTraining();
+  // Janela de transferências do meio do ano: antes da Cup 1.
+  if(acao.type==="stage" && acao.key==="cup1" && !c.janelaMeio && c.atributos){
+    c.janelaMeio = true;
+    if(ascensaoRollTransferOffer({midSeason:true})){
+      c.pendingAfterOffer = acao;
+      state.screen = "ascensaoOffer";
+      return;
+    }
+  }
+  if(acao.type==="worldcup" && !ascensaoCalledUp()){
+    ascensaoNews(L3(`${c.nome} fica fora da convocação de ${c.nacao} pra ENC`, `${c.nome} left out of the ${c.nacao} ENC squad`, `${c.nome} queda fuera de la convocatoria de ${c.nacao} para la ENC`), "selecao");
+    ascensaoFinishSeason(acao.regionalPlacement, acao.qualificou, acao.mundialResultado, "notCalled");
+    return;
+  }
+  if(acao.type==="worldcup") ascensaoNews(L3(`${c.nome} é convocado por ${c.nacao} pra ENC`, `${c.nome} called up by ${c.nacao} for the ENC`, `${c.nome} es convocado por ${c.nacao} para la ENC`), "selecao");
   if(acao.type==="stage"){
     ascensaoStartStage(acao.key);
   } else if(acao.type==="mundial"){
@@ -11006,18 +11575,40 @@ function weightedSampleWithoutReplacement(items, weights, count){
   }
   return resultado;
 }
-function ascensaoRollTransferOffer(){
+// Propostas de transferência. Quem oferece depende da fama e do overall do jogador
+// (time de Challengers no começo, parceiros depois), e quantas vêm depende do contrato:
+// contrato acabando (ou pedido pra sair) sempre traz propostas; contrato em vigor, só às vezes.
+// opts.midSeason: janela do meio do ano — usa os elencos que já estão valendo na temporada.
+function ascensaoRollTransferOffer(opts){
+  opts = opts || {};
   const c = state.carreira;
+  ascensaoEnsureCareerFields(c);
   const baseRosters = c.orgRostersSnapshot || ASCENSAO_TEAM_ROSTERS;
+  // força relativa de cada parceiro dentro do território (0 = mais forte, 1 = mais fraco)
+  const rankDe = {};
+  Object.keys(TEAM_REGIONS).forEach(r=>{
+    const ps = TEAM_REGIONS[r].slice().sort((a,b)=>ascensaoOrgStrength(b)-ascensaoOrgStrength(a));
+    ps.forEach((o,i)=>{ rankDe[o] = ps.length>1 ? i/(ps.length-1) : 0; });
+  });
   const candidatos = Object.keys(TEAM_REGIONS).flatMap(regiao=>territoryAllOrgs(regiao).map(org=>({org,regiao})))
-    .filter(o=>o.org!==c.time && baseRosters[o.org]);
+    .filter(o=>o.org!==c.time && baseRosters[o.org] && ascensaoOfferAllowed(o.org, c, rankDe[o.org]||0));
   if(candidatos.length===0) return false;
-  // quantidade de ofertas da temporada: 0 (10%), 1 (42%), 2 (26%), 3 (12%), 4 (6%), 5 (4%)
-  const sorteioQtd = Math.random()*100;
-  const quantidade = Math.min(candidatos.length, sorteioQtd<10 ? 0 : sorteioQtd<52 ? 1 : sorteioQtd<78 ? 2 : sorteioQtd<90 ? 3 : sorteioQtd<96 ? 4 : 5);
-  if(quantidade===0) return false;
+  const livre = !ascensaoContractActive(c) || c.pedidoSaida;
+  let quantidade;
+  if(opts.midSeason){
+    const chance = 0.12 + (c.fama||0)/250 + (c.pedidoSaida ? 0.4 : 0);
+    if(Math.random() >= chance) return false;
+    quantidade = Math.random()<0.7 ? 1 : 2;
+  } else if(livre){
+    quantidade = 2 + Math.floor(Math.random()*3); // 2 a 4
+  } else {
+    const chance = 0.25 + (c.fama||0)/200;
+    if(Math.random() >= chance) return false;
+    quantidade = Math.random()<0.6 ? 1 : 2;
+  }
+  quantidade = Math.min(candidatos.length, quantidade);
   const minhaRegiaoDeCasa = COUNTRY_TO_REGION[c.nacionalidade];
-  const pesos = candidatos.map(o=>ascensaoOrgOfferWeight(o.regiao, c.regiao, minhaRegiaoDeCasa, o.org));
+  const pesos = candidatos.map(o=>ascensaoOrgOfferWeight(o.regiao, c.regiao, minhaRegiaoDeCasa, o.org) * ascensaoOfferWeightByFame(o.org, c, rankDe[o.org]||0));
   // sorteia bem mais candidatos do que precisa, porque alguns vão ser descartados por não
   // terem vaga pra nenhuma função que o craque escolheu (principal ou secundária).
   const sorteados = weightedSampleWithoutReplacement(candidatos, pesos, Math.min(candidatos.length, quantidade*3));
@@ -11029,8 +11620,13 @@ function ascensaoRollTransferOffer(){
   for(const o of sorteados){
     if(ofertasComFuncao.length>=quantidade) break;
     if(!transferenciasPorRegiao[o.regiao]){
-      transferenciasPorRegiao[o.regiao] = simulateRegionalTransfers(o.regiao, o.regiao===c.regiao ? c.time : null);
-      transferenciasCoachPorRegiao[o.regiao] = simulateRegionalCoachTransfers(o.regiao, o.regiao===c.regiao ? c.time : null, transferenciasPorRegiao[o.regiao]);
+      if(opts.midSeason && c.marketNow && c.marketNow[o.regiao]){
+        transferenciasPorRegiao[o.regiao] = c.marketNow[o.regiao].transferencias;
+        transferenciasCoachPorRegiao[o.regiao] = c.marketNow[o.regiao].transferenciasCoach;
+      } else {
+        transferenciasPorRegiao[o.regiao] = simulateRegionalTransfers(o.regiao, o.regiao===c.regiao ? c.time : null);
+        transferenciasCoachPorRegiao[o.regiao] = simulateRegionalCoachTransfers(o.regiao, o.regiao===c.regiao ? c.time : null, transferenciasPorRegiao[o.regiao]);
+      }
     }
     const jogadores = transferenciasPorRegiao[o.regiao][o.org] || baseRosters[o.org].players;
     const coach = transferenciasCoachPorRegiao[o.regiao][o.org] || baseRosters[o.org].coach;
@@ -11042,12 +11638,37 @@ function ascensaoRollTransferOffer(){
     // guarda a simulação exata do mercado dessa região: se o jogador aceitar, o time fica
     // EXATAMENTE como a prévia mostrou (mesmo elenco, mesmo técnico), sem sortear de novo.
     const elenco = rosterComPersonagem.map((p,i)=>({role:SLOT_ORDER[i], nome:p.name, isCharacter:!!p.isCharacter, country:p.country||PLAYER_COUNTRY[(p.name||'').toLowerCase()]||null, overall:p.overall}));
+    const contrato = ascensaoNewContract(o.org, 1, 3);
     ofertasComFuncao.push({ org: o.org, regiao: o.regiao, jogadores, coach, ac: (baseRosters[o.org] && baseRosters[o.org].ac) || null, funcao: funcaoNaOferta, elenco, rating: teamOverall(rosterComPersonagem),
-      transferencias: transferenciasPorRegiao[o.regiao], transferenciasCoach: transferenciasCoachPorRegiao[o.regiao] });
+      transferencias: transferenciasPorRegiao[o.regiao], transferenciasCoach: transferenciasCoachPorRegiao[o.regiao], contrato, parceiro: orgIsPartner(o.org) });
   }
   if(ofertasComFuncao.length===0) return false;
   c.ofertas = ofertasComFuncao;
+  c.ofertasMidSeason = !!opts.midSeason;
   return true;
+}
+// Fecha a ida pra um time novo (proposta aceita): contrato, química zerada e notícia.
+function ascensaoSignWith(oferta){
+  const c = state.carreira;
+  const antigo = c.time;
+  c.time = oferta.org;
+  c.regiao = oferta.regiao;
+  c.funcaoAtual = oferta.funcao;
+  c.contrato = oferta.contrato || ascensaoNewContract(oferta.org, 1, 2);
+  c.quimica = 45;
+  c.pedidoSaida = false;
+  if(!c.timesDefendidos) c.timesDefendidos = [];
+  if(!c.timesDefendidos.includes(oferta.org)) c.timesDefendidos.push(oferta.org);
+  ascensaoNews(L3(`${c.nome}: ${antigo} → ${oferta.org} (até ${ascensaoYear(c.contrato.fim)})`, `${c.nome}: ${antigo} → ${oferta.org} (through ${ascensaoYear(c.contrato.fim)})`, `${c.nome}: ${antigo} → ${oferta.org} (hasta ${ascensaoYear(c.contrato.fim)})`), "contrato");
+}
+// Contrato acabou e o jogador ficou: renova com o time atual.
+function ascensaoRenewIfNeeded(){
+  const c = state.carreira;
+  ascensaoEnsureCareerFields(c);
+  c.pedidoSaida = false;
+  if(ascensaoContractActive(c)) return;
+  c.contrato = ascensaoNewContract(c.time, 1, 3);
+  ascensaoNews(L3(`${c.nome} renova com ${c.time} até ${ascensaoYear(c.contrato.fim)}`, `${c.nome} re-signs with ${c.time} through ${ascensaoYear(c.contrato.fim)}`, `${c.nome} renueva con ${c.time} hasta ${ascensaoYear(c.contrato.fim)}`), "contrato");
 }
 // Atualiza a "forma" de cada organização com base no retrospecto REAL dela na temporada
 // inteira (todas as vitórias e derrotas, não só contra o jogador) — quem teve mais derrota
@@ -11068,6 +11689,16 @@ function ascensaoUpdateOrgForm(){
 function ascensaoFinishSeason(regionalPlacement, regionalQualificou, mundialResultado, copaResultado){
   const c = state.carreira;
   const entry = {temporada:c.temporada, time:c.time, regiao:c.regiao, regionalPlacement, regionalQualificou, journey: state.journey, stages: (c.seasonStages||[]).slice()};
+  if(c.atributos){
+    ascensaoEnsureCareerFields(c);
+    entry.premio = ascensaoSeasonAwards();
+    entry.overall = ascensaoAttrOverall(c);
+    entry.fama = Math.round(c.fama);
+    c.ganhos += c.contrato.salario;
+    entry.salario = c.contrato.salario;
+    ascensaoAddFame(-(c.fama*0.1)); // fama cai um pouco de um ano pro outro se não for renovada
+    if(c.contrato.fim===c.temporada) ascensaoNews(L3(`Contrato de ${c.nome} com ${c.time} chega ao fim`, `${c.nome}'s ${c.time} contract expires`, `Termina el contrato de ${c.nome} con ${c.time}`), "contrato");
+  }
   if(mundialResultado) entry.mundialResultado = mundialResultado;
   if(copaResultado) entry.copaResultado = copaResultado;
   c.historico.push(entry);
@@ -11131,7 +11762,7 @@ function ascensaoJourneyPrefix(){
 }
 function ascensaoInitSeason(){
   const c = state.carreira;
-  c.seasonPoints = {}; c.seasonStages = []; c.eventRanking = {}; c.mastersField = {}; c.championsOrgs = null; c.championsQualified = false; c.qualifiers = {}; c.qualRank = {}; c.ewc = null;
+  c.seasonPoints = {}; c.seasonStages = []; c.eventRanking = {}; c.mastersField = {}; c.championsOrgs = null; c.championsQualified = false; c.qualifiers = {}; c.qualRank = {}; c.ewc = null; c.janelaMeio = false;
 }
 function ascensaoAddPoints(org, pts){
   const c = state.carreira;
@@ -11148,6 +11779,7 @@ function ascensaoRunSeasonMarket(ownTrans, ownCoach){
   Object.keys(TEAM_REGIONS).filter(r=>r!==c.regiao).forEach(r=>{
     const tr = simulateRegionalTransfers(r, null, used);
     const co = simulateRegionalCoachTransfers(r, null, tr, usedCoach);
+    if(c.atributos) ascensaoNewsMarket(r, tr, 1);
     territoryAllOrgs(r).forEach(org=>{
       if(tr[org]) c.orgRostersSnapshot[org] = {...c.orgRostersSnapshot[org], players: tr[org], coach: co[org] || c.orgRostersSnapshot[org].coach};
     });
@@ -11610,7 +12242,7 @@ async function ascensaoResumeCareer(){
     const raw = await storageGetValue(ASCENSAO_SAVE_KEY);
     if(!raw) return false;
     const d = JSON.parse(raw);
-    state.carreira = d.carreira;
+    state.carreira = ascensaoEnsureCareerFields(d.carreira);
     state.difficulty = null;
     state.journey = (d.carreira.historico[d.carreira.historico.length-1] || {}).journey || [];
     ascensaoLastSavedTemp = d.carreira.temporada;

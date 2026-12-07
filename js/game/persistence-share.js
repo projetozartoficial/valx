@@ -169,7 +169,7 @@ async function ascensaoResumeCareer(){
     const raw = await storageGetValue(ASCENSAO_SAVE_KEY);
     if(!raw) return false;
     const d = JSON.parse(raw);
-    state.carreira = d.carreira;
+    state.carreira = ascensaoEnsureCareerFields(d.carreira);
     state.difficulty = null;
     state.journey = (d.carreira.historico[d.carreira.historico.length-1] || {}).journey || [];
     ascensaoLastSavedTemp = d.carreira.temporada;

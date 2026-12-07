@@ -277,6 +277,12 @@ const I18N = {
       `},
     ],
     changelogSections:[
+      {title:"v 1.25 → v 1.26", body:`
+• Rumo à Ascensão virou carreira de verdade: seu jogador tem 6 atributos (Mira, Game Sense, Utilidade, Comunicação, Clutch e Consistência) e começa com uns 72 de overall. Depois de cada evento você escolhe onde treinar, e jogar também dá experiência.
+• Você começa num time do Challengers. A fama vem dos resultados, dos MVPs e das boas atuações, e com fama e overall os times parceiros começam a fazer proposta.
+• Contrato com duração e salário, janela de transferências no meio do ano e botão pra pedir pra sair do time.
+• Calendário da temporada, convocação pra ENC (precisa estar entre os melhores do país ou ter fama), entrevistas que mexem na fama e na química com o time.
+• Roster Wire com as notícias da sua carreira e do mercado, Melhores do Ano (Jogador do Ano e Seleção do Ano) e Hall da Fama no fim da carreira.`},
       {title:"v 1.24 → v 1.25", body:`
 • Elencos de 1º de dezembro em todas as regiões: parceiros, Swiss Stage das Américas (NA, Brasil, LATAM Norte e Sul), Europa, Turquia, Pacific e China. Entram SaD Esports, Xora Esports e Maryville University; QoR agora é QoR Gaming.
 • Jogadores que não estão nos elencos de 2027 nem na lista de agentes livres saíram do jogo. Ficaram só os necessários pra completar as seleções da ENC.`},
@@ -678,6 +684,12 @@ const I18N = {
       `},
     ],
     changelogSections:[
+      {title:"v 1.25 → v 1.26", body:`
+• Rumo à Ascensão is now a real career: your player has 6 attributes (Aim, Game Sense, Utility, Comms, Clutch and Consistency) and starts around 72 overall. After each event you pick what to train, and playing also gives experience.
+• You start on a Challengers team. Fame comes from results, MVPs and good performances, and with fame and overall the partner teams start making offers.
+• Contracts with length and salary, a mid-season transfer window and a button to ask to leave your team.
+• Season calendar, ENC call-ups (you need to be among your country's best or be famous), and interviews that affect fame and team chemistry.
+• Roster Wire with news from your career and the market, Best of the Year (Player of the Year and Team of the Year) and a Hall of Fame at the end.`},
       {title:"v 1.24 → v 1.25", body:`
 • December 1st rosters for every region: partners, Americas Swiss Stage (NA, Brazil, LATAM North and South), Europe, Türkiye, Pacific and China. SaD Esports, Xora Esports and Maryville University join; QoR is now QoR Gaming.
 • Players outside the 2027 rosters and the free-agent list were removed. Only those needed to complete ENC national teams remain.`},
@@ -1079,6 +1091,12 @@ const I18N = {
       `},
     ],
     changelogSections:[
+      {title:"v 1.25 → v 1.26", body:`
+• Rumo à Ascensão ahora es una carrera de verdad: tu jugador tiene 6 atributos (Puntería, Game Sense, Utilidad, Comunicación, Clutch y Consistencia) y empieza con unos 72 de overall. Después de cada evento eliges qué entrenar, y jugar también da experiencia.
+• Empiezas en un equipo de Challengers. La fama viene de los resultados, los MVP y las buenas actuaciones, y con fama y overall los equipos partner empiezan a hacer ofertas.
+• Contratos con duración y salario, ventana de fichajes a mitad de año y un botón para pedir salir del equipo.
+• Calendario de la temporada, convocatoria a la ENC (hay que estar entre los mejores del país o tener fama) y entrevistas que afectan la fama y la química con el equipo.
+• Roster Wire con noticias de tu carrera y del mercado, Mejores del Año (Jugador del Año y Equipo del Año) y Salón de la Fama al final.`},
       {title:"v 1.24 → v 1.25", body:`
 • Plantillas del 1 de diciembre en todas las regiones: partners, Swiss Stage de las Américas (NA, Brasil, LATAM Norte y Sur), Europa, Turquía, Pacific y China. Entran SaD Esports, Xora Esports y Maryville University; QoR ahora es QoR Gaming.
 • Los jugadores fuera de las plantillas 2027 y de la lista de agentes libres salieron del juego. Solo quedan los necesarios para completar las selecciones de la ENC.`},

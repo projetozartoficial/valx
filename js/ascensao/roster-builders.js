@@ -114,8 +114,14 @@ const ASCENSAO_IGL_NEUTRAL_FUNCTIONS = ["duelist","sentinel"];
 // mais, opcional soma um pouco menos, mm sempre ajuda (mesmo fora da lista), IGL ajuda em
 // Iniciador/Flex/Controlador mas não soma nada em Duelista/Sentinela — nenhuma qualidade
 // nunca DIMINUI o overall, só ajuda mais, menos, ou nada.
+// Overall do jogador criado: vem dos atributos (que sobem com treino e experiência).
+// Carreiras antigas, sem atributos, usam a fórmula antiga pelas qualidades.
 function ascensaoCharacterOverall(){
   const c = state.carreira;
+  if(c && c.atributos) return ascensaoAttrOverall(c);
+  return ascensaoLegacyOverall(c);
+}
+function ascensaoLegacyOverall(c){
   let overall = 82;
   const essenciais = ASCENSAO_ESSENTIAL_QUALITIES[c.funcao] || [];
   const opcionais = ASCENSAO_OPTIONAL_QUALITIES[c.funcao] || [];

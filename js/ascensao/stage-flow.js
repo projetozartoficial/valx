@@ -160,6 +160,9 @@ function ascensaoShowStageSummary(nomeCompeticao, regionalPlacement, resultadoGe
     journey: state.journey.slice(state.journeyStageStart || 0),
     mvp: mvp || null,
   };
+  c.stageSummary.carreira = ascensaoCareerStageEnd(nomeCompeticao, c.stageSummary.journey, mvp);
+  c.stageSummary.noticias = (c.noticiasEtapa||[]).slice();
+  c.noticiasEtapa = [];
   c.pendingNextAction = proximaAcao;
   state.screen = "ascensaoStageSummary";
 }
@@ -169,6 +172,22 @@ function ascensaoAdvanceFromSummary(){
   const acao = c.pendingNextAction;
   c.pendingNextAction = null;
   c.stageSummary = null;
+  c.ultimoTreino = ascensaoApplyTraining();
+  // Janela de transferências do meio do ano: antes da Cup 1.
+  if(acao.type==="stage" && acao.key==="cup1" && !c.janelaMeio && c.atributos){
+    c.janelaMeio = true;
+    if(ascensaoRollTransferOffer({midSeason:true})){
+      c.pendingAfterOffer = acao;
+      state.screen = "ascensaoOffer";
+      return;
+    }
+  }
+  if(acao.type==="worldcup" && !ascensaoCalledUp()){
+    ascensaoNews(L3(`${c.nome} fica fora da convocação de ${c.nacao} pra ENC`, `${c.nome} left out of the ${c.nacao} ENC squad`, `${c.nome} queda fuera de la convocatoria de ${c.nacao} para la ENC`), "selecao");
+    ascensaoFinishSeason(acao.regionalPlacement, acao.qualificou, acao.mundialResultado, "notCalled");
+    return;
+  }
+  if(acao.type==="worldcup") ascensaoNews(L3(`${c.nome} é convocado por ${c.nacao} pra ENC`, `${c.nome} called up by ${c.nacao} for the ENC`, `${c.nome} es convocado por ${c.nacao} para la ENC`), "selecao");
   if(acao.type==="stage"){
     ascensaoStartStage(acao.key);
   } else if(acao.type==="mundial"){
@@ -389,18 +408,40 @@ function weightedSampleWithoutReplacement(items, weights, count){
   }
   return resultado;
 }
-function ascensaoRollTransferOffer(){
+// Propostas de transferência. Quem oferece depende da fama e do overall do jogador
+// (time de Challengers no começo, parceiros depois), e quantas vêm depende do contrato:
+// contrato acabando (ou pedido pra sair) sempre traz propostas; contrato em vigor, só às vezes.
+// opts.midSeason: janela do meio do ano — usa os elencos que já estão valendo na temporada.
+function ascensaoRollTransferOffer(opts){
+  opts = opts || {};
   const c = state.carreira;
+  ascensaoEnsureCareerFields(c);
   const baseRosters = c.orgRostersSnapshot || ASCENSAO_TEAM_ROSTERS;
+  // força relativa de cada parceiro dentro do território (0 = mais forte, 1 = mais fraco)
+  const rankDe = {};
+  Object.keys(TEAM_REGIONS).forEach(r=>{
+    const ps = TEAM_REGIONS[r].slice().sort((a,b)=>ascensaoOrgStrength(b)-ascensaoOrgStrength(a));
+    ps.forEach((o,i)=>{ rankDe[o] = ps.length>1 ? i/(ps.length-1) : 0; });
+  });
   const candidatos = Object.keys(TEAM_REGIONS).flatMap(regiao=>territoryAllOrgs(regiao).map(org=>({org,regiao})))
-    .filter(o=>o.org!==c.time && baseRosters[o.org]);
+    .filter(o=>o.org!==c.time && baseRosters[o.org] && ascensaoOfferAllowed(o.org, c, rankDe[o.org]||0));
   if(candidatos.length===0) return false;
-  // quantidade de ofertas da temporada: 0 (10%), 1 (42%), 2 (26%), 3 (12%), 4 (6%), 5 (4%)
-  const sorteioQtd = Math.random()*100;
-  const quantidade = Math.min(candidatos.length, sorteioQtd<10 ? 0 : sorteioQtd<52 ? 1 : sorteioQtd<78 ? 2 : sorteioQtd<90 ? 3 : sorteioQtd<96 ? 4 : 5);
-  if(quantidade===0) return false;
+  const livre = !ascensaoContractActive(c) || c.pedidoSaida;
+  let quantidade;
+  if(opts.midSeason){
+    const chance = 0.12 + (c.fama||0)/250 + (c.pedidoSaida ? 0.4 : 0);
+    if(Math.random() >= chance) return false;
+    quantidade = Math.random()<0.7 ? 1 : 2;
+  } else if(livre){
+    quantidade = 2 + Math.floor(Math.random()*3); // 2 a 4
+  } else {
+    const chance = 0.25 + (c.fama||0)/200;
+    if(Math.random() >= chance) return false;
+    quantidade = Math.random()<0.6 ? 1 : 2;
+  }
+  quantidade = Math.min(candidatos.length, quantidade);
   const minhaRegiaoDeCasa = COUNTRY_TO_REGION[c.nacionalidade];
-  const pesos = candidatos.map(o=>ascensaoOrgOfferWeight(o.regiao, c.regiao, minhaRegiaoDeCasa, o.org));
+  const pesos = candidatos.map(o=>ascensaoOrgOfferWeight(o.regiao, c.regiao, minhaRegiaoDeCasa, o.org) * ascensaoOfferWeightByFame(o.org, c, rankDe[o.org]||0));
   // sorteia bem mais candidatos do que precisa, porque alguns vão ser descartados por não
   // terem vaga pra nenhuma função que o craque escolheu (principal ou secundária).
   const sorteados = weightedSampleWithoutReplacement(candidatos, pesos, Math.min(candidatos.length, quantidade*3));
@@ -412,8 +453,13 @@ function ascensaoRollTransferOffer(){
   for(const o of sorteados){
     if(ofertasComFuncao.length>=quantidade) break;
     if(!transferenciasPorRegiao[o.regiao]){
-      transferenciasPorRegiao[o.regiao] = simulateRegionalTransfers(o.regiao, o.regiao===c.regiao ? c.time : null);
-      transferenciasCoachPorRegiao[o.regiao] = simulateRegionalCoachTransfers(o.regiao, o.regiao===c.regiao ? c.time : null, transferenciasPorRegiao[o.regiao]);
+      if(opts.midSeason && c.marketNow && c.marketNow[o.regiao]){
+        transferenciasPorRegiao[o.regiao] = c.marketNow[o.regiao].transferencias;
+        transferenciasCoachPorRegiao[o.regiao] = c.marketNow[o.regiao].transferenciasCoach;
+      } else {
+        transferenciasPorRegiao[o.regiao] = simulateRegionalTransfers(o.regiao, o.regiao===c.regiao ? c.time : null);
+        transferenciasCoachPorRegiao[o.regiao] = simulateRegionalCoachTransfers(o.regiao, o.regiao===c.regiao ? c.time : null, transferenciasPorRegiao[o.regiao]);
+      }
     }
     const jogadores = transferenciasPorRegiao[o.regiao][o.org] || baseRosters[o.org].players;
     const coach = transferenciasCoachPorRegiao[o.regiao][o.org] || baseRosters[o.org].coach;
@@ -425,12 +471,37 @@ function ascensaoRollTransferOffer(){
     // guarda a simulação exata do mercado dessa região: se o jogador aceitar, o time fica
     // EXATAMENTE como a prévia mostrou (mesmo elenco, mesmo técnico), sem sortear de novo.
     const elenco = rosterComPersonagem.map((p,i)=>({role:SLOT_ORDER[i], nome:p.name, isCharacter:!!p.isCharacter, country:p.country||PLAYER_COUNTRY[(p.name||'').toLowerCase()]||null, overall:p.overall}));
+    const contrato = ascensaoNewContract(o.org, 1, 3);
     ofertasComFuncao.push({ org: o.org, regiao: o.regiao, jogadores, coach, ac: (baseRosters[o.org] && baseRosters[o.org].ac) || null, funcao: funcaoNaOferta, elenco, rating: teamOverall(rosterComPersonagem),
-      transferencias: transferenciasPorRegiao[o.regiao], transferenciasCoach: transferenciasCoachPorRegiao[o.regiao] });
+      transferencias: transferenciasPorRegiao[o.regiao], transferenciasCoach: transferenciasCoachPorRegiao[o.regiao], contrato, parceiro: orgIsPartner(o.org) });
   }
   if(ofertasComFuncao.length===0) return false;
   c.ofertas = ofertasComFuncao;
+  c.ofertasMidSeason = !!opts.midSeason;
   return true;
+}
+// Fecha a ida pra um time novo (proposta aceita): contrato, química zerada e notícia.
+function ascensaoSignWith(oferta){
+  const c = state.carreira;
+  const antigo = c.time;
+  c.time = oferta.org;
+  c.regiao = oferta.regiao;
+  c.funcaoAtual = oferta.funcao;
+  c.contrato = oferta.contrato || ascensaoNewContract(oferta.org, 1, 2);
+  c.quimica = 45;
+  c.pedidoSaida = false;
+  if(!c.timesDefendidos) c.timesDefendidos = [];
+  if(!c.timesDefendidos.includes(oferta.org)) c.timesDefendidos.push(oferta.org);
+  ascensaoNews(L3(`${c.nome}: ${antigo} → ${oferta.org} (até ${ascensaoYear(c.contrato.fim)})`, `${c.nome}: ${antigo} → ${oferta.org} (through ${ascensaoYear(c.contrato.fim)})`, `${c.nome}: ${antigo} → ${oferta.org} (hasta ${ascensaoYear(c.contrato.fim)})`), "contrato");
+}
+// Contrato acabou e o jogador ficou: renova com o time atual.
+function ascensaoRenewIfNeeded(){
+  const c = state.carreira;
+  ascensaoEnsureCareerFields(c);
+  c.pedidoSaida = false;
+  if(ascensaoContractActive(c)) return;
+  c.contrato = ascensaoNewContract(c.time, 1, 3);
+  ascensaoNews(L3(`${c.nome} renova com ${c.time} até ${ascensaoYear(c.contrato.fim)}`, `${c.nome} re-signs with ${c.time} through ${ascensaoYear(c.contrato.fim)}`, `${c.nome} renueva con ${c.time} hasta ${ascensaoYear(c.contrato.fim)}`), "contrato");
 }
 // Atualiza a "forma" de cada organização com base no retrospecto REAL dela na temporada
 // inteira (todas as vitórias e derrotas, não só contra o jogador) — quem teve mais derrota
@@ -451,6 +522,16 @@ function ascensaoUpdateOrgForm(){
 function ascensaoFinishSeason(regionalPlacement, regionalQualificou, mundialResultado, copaResultado){
   const c = state.carreira;
   const entry = {temporada:c.temporada, time:c.time, regiao:c.regiao, regionalPlacement, regionalQualificou, journey: state.journey, stages: (c.seasonStages||[]).slice()};
+  if(c.atributos){
+    ascensaoEnsureCareerFields(c);
+    entry.premio = ascensaoSeasonAwards();
+    entry.overall = ascensaoAttrOverall(c);
+    entry.fama = Math.round(c.fama);
+    c.ganhos += c.contrato.salario;
+    entry.salario = c.contrato.salario;
+    ascensaoAddFame(-(c.fama*0.1)); // fama cai um pouco de um ano pro outro se não for renovada
+    if(c.contrato.fim===c.temporada) ascensaoNews(L3(`Contrato de ${c.nome} com ${c.time} chega ao fim`, `${c.nome}'s ${c.time} contract expires`, `Termina el contrato de ${c.nome} con ${c.time}`), "contrato");
+  }
   if(mundialResultado) entry.mundialResultado = mundialResultado;
   if(copaResultado) entry.copaResultado = copaResultado;
   c.historico.push(entry);
