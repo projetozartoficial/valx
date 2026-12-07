@@ -607,7 +607,7 @@ button:focus:not(:focus-visible){outline:none;}
       <button type="button" class="ft-link" data-legal="refund">Política de Reembolso</button>
       <button type="button" class="ft-link" data-legal="cookies">Cookies</button>
       <button type="button" class="ft-link" id="cookie-prefs-btn">Preferências de cookies</button>
-      <button class="version-badge" id="version-badge-btn" type="button">v 1.26</button>
+      <button class="version-badge" id="version-badge-btn" type="button">v 1.27</button>
     </nav>
     <p class="ft-resp" id="ft-resp">Responsável: Grupo Zart · e-mail: projetozart@gmail.com</p>
   </footer>
@@ -2796,7 +2796,7 @@ function simulateRegionalTransfers(regiao, excludeOrg, usadosGlobalmente){
     const vaga = {};
     let pool = [...agentesLivresDaRegiao];
     const CHANCE_LIBERAR_ALEATORIO = 0.2;
-    const CHANCE_PARTICIPAR_DO_MERCADO = 0.78;
+    const CHANCE_PARTICIPAR_DO_MERCADO = 0.45;
     const orgsParticipando = orgs.filter(()=>Math.random()<CHANCE_PARTICIPAR_DO_MERCADO);
     orgsParticipando.forEach(org=>{
       const elenco = rosterCopies[org].map((nome,idx)=>({nome, idx, overall:overallDe(nome)}));
@@ -2841,7 +2841,7 @@ function simulateRegionalTransfers(regiao, excludeOrg, usadosGlobalmente){
       const fitLiberado = orgTransferFit(playerTransferPrefs(vaga[org].nome.toLowerCase()), org);
       for(const candidato of opcoes){
         // jogadores priorizam times da própria região/circuito ou vizinhos: transferência sem sentido quase nunca rola
-        if(transferSemSentido(candidato, org) && Math.random()<0.95) continue;
+        if(transferSemSentido(candidato, org)) continue;
         if(fitLiberado>0 && Math.random()<0.7 && orgTransferFit(playerTransferPrefs(candidato.toLowerCase()), org)===0) continue;
         const tentativa = [...rosterCopies[org]];
         tentativa[vaga[org].idx] = candidato;
@@ -6447,6 +6447,10 @@ const I18N = {
       `},
     ],
     changelogSections:[
+      {title:"v 1.26 → v 1.27", body:`
+• Rumo à Ascensão: o jogador evolui bem mais rápido. Treinando bem, chega a uns 84 de overall na 2ª temporada, ganha proposta de time parceiro por volta da 4ª e vira estrela lá pela 6ª.
+• Propostas com mais sentido: só chegam de times do território onde você joga ou do circuito do seu país. Ir pra outro continente só acontece quando você é estrela e o time é parceiro. Com contrato em vigor, as propostas são raras.
+• Mercado dos outros times mais calmo: menos trocas por temporada e nenhuma transferência pra circuito sem ligação com o jogador.`},
       {title:"v 1.25 → v 1.26", body:`
 • Rumo à Ascensão virou carreira de verdade: seu jogador tem 6 atributos (Mira, Game Sense, Utilidade, Comunicação, Clutch e Consistência) e começa com uns 72 de overall. Depois de cada evento você escolhe onde treinar, e jogar também dá experiência.
 • Você começa num time do Challengers. A fama vem dos resultados, dos MVPs e das boas atuações, e com fama e overall os times parceiros começam a fazer proposta.
@@ -6854,6 +6858,10 @@ const I18N = {
       `},
     ],
     changelogSections:[
+      {title:"v 1.26 → v 1.27", body:`
+• Rumo à Ascensão: your player grows much faster. Training well, you reach around 84 overall in season 2, get a partner-team offer around season 4 and become a star by season 6.
+• Offers make more sense: they only come from teams in your current territory or your country's circuit. Moving to another continent only happens when you're a star and the team is a partner. With a contract in place, offers are rare.
+• Calmer market for the other teams: fewer moves per season and no transfers to circuits unrelated to the player.`},
       {title:"v 1.25 → v 1.26", body:`
 • Rumo à Ascensão is now a real career: your player has 6 attributes (Aim, Game Sense, Utility, Comms, Clutch and Consistency) and starts around 72 overall. After each event you pick what to train, and playing also gives experience.
 • You start on a Challengers team. Fame comes from results, MVPs and good performances, and with fame and overall the partner teams start making offers.
@@ -7261,6 +7269,10 @@ const I18N = {
       `},
     ],
     changelogSections:[
+      {title:"v 1.26 → v 1.27", body:`
+• Rumo à Ascensão: tu jugador evoluciona mucho más rápido. Entrenando bien, llegas a unos 84 de overall en la 2ª temporada, recibes oferta de un equipo partner hacia la 4ª y te vuelves estrella hacia la 6ª.
+• Ofertas con más sentido: solo llegan de equipos de tu territorio o del circuito de tu país. Ir a otro continente solo pasa si eres estrella y el equipo es partner. Con contrato vigente, las ofertas son raras.
+• Mercado de los otros equipos más tranquilo: menos traspasos por temporada y ninguno a circuitos sin relación con el jugador.`},
       {title:"v 1.25 → v 1.26", body:`
 • Rumo à Ascensão ahora es una carrera de verdad: tu jugador tiene 6 atributos (Puntería, Game Sense, Utilidad, Comunicación, Clutch y Consistencia) y empieza con unos 72 de overall. Después de cada evento eliges qué entrenar, y jugar también da experiencia.
 • Empiezas en un equipo de Challengers. La fama viene de los resultados, los MVP y las buenas actuaciones, y con fama y overall los equipos partner empiezan a hacer ofertas.
@@ -8034,12 +8046,12 @@ function ascensaoDefaultFocus(c){
   return ASC_ATTRS.slice().sort((a,b)=>w[b]-w[a])[0];
 }
 // Cada ponto de treino rende menos quanto mais alto o atributo já está.
-function ascensaoTrainGain(v){ return v<75 ? 1 : v<85 ? 0.7 : v<92 ? 0.45 : 0.25; }
+function ascensaoTrainGain(v){ return v<78 ? 1.3 : v<86 ? 0.8 : v<92 ? 0.45 : 0.2; }
 // Experiência de jogo: cada série jogada sobe um pouco todos os atributos.
 function ascensaoApplyExperience(series){
   const c = state.carreira;
   if(!c || !c.atributos || !series) return;
-  ASC_ATTRS.forEach(k=>{ c.atributos[k] = Math.min(99, c.atributos[k] + series*0.09*ascensaoTrainGain(c.atributos[k])); });
+  ASC_ATTRS.forEach(k=>{ c.atributos[k] = Math.min(99, c.atributos[k] + series*0.14*ascensaoTrainGain(c.atributos[k])); });
 }
 function ascensaoApplyTraining(){
   const c = state.carreira;
@@ -8149,7 +8161,7 @@ function ascensaoCareerStageEnd(nomeEtapa, journeySlice, mvp){
   const rating = series ? (k + 0.4*a) / Math.max(1, d) : 0;
   const isMvp = !!(mvp && mvp.isCharacter);
   // pontos de treino
-  let pontos = 1 + Math.floor(series/3);
+  let pontos = 2 + Math.floor(series/3);
   if(rating>=1.2) pontos += 1;
   if(isMvp) pontos += 1;
   if(tipo==="champion") pontos += 1;
@@ -8215,9 +8227,9 @@ function ascensaoOfferAllowed(org, c, strengthRank){
   const ovr = ascensaoAttrOverall(c);
   if(!partner) return c.fama < 70 && ovr < 88; // estrelas não vão mais pra time de Challengers
   if(ovr < 76) return false;
-  if(c.fama >= 50 || ovr >= 87) return true;
+  if(c.fama >= 50 || ovr >= 85) return true;
   // olheiros: overall alto também chama atenção dos parceiros mais fracos do território
-  if(c.fama >= 25 || ovr >= 80) return strengthRank >= 0.5;
+  if(c.fama >= 20 || ovr >= 79) return strengthRank >= 0.5;
   return false;
 }
 function ascensaoOfferWeightByFame(org, c, strengthRank){
@@ -8226,6 +8238,17 @@ function ascensaoOfferWeightByFame(org, c, strengthRank){
   if(!partner) return (c.fama < 25 && ovr < 81) ? 3 : ovr >= 84 ? 0.4 : 1;
   if(c.fama >= 75) return 6 + (1-strengthRank)*6; // os grandes disputam a estrela
   return 6;
+}
+
+// Proposta só faz sentido se o time é do território onde o jogador já joga ou de um circuito
+// ligado à nacionalidade dele. Ir pra outro continente só acontece com estrela em time parceiro.
+function ascensaoOfferMakesSense(org, c){
+  const terr = ORG_TERRITORY[org];
+  const prefs = countryTransferPrefs(c.nacionalidade) || [];
+  const casa = prefs.includes(ORG_SUB[org]) || COUNTRY_TO_REGION[c.nacionalidade]===terr;
+  if(casa) return true;
+  if(terr===c.regiao) return orgIsPartner(org) || ORG_SUB[org]===ORG_SUB[c.time];
+  return orgIsPartner(org) && c.fama >= 60;
 }
 
 /* ---------- Calendário ---------- */
@@ -11591,20 +11614,20 @@ function ascensaoRollTransferOffer(opts){
     ps.forEach((o,i)=>{ rankDe[o] = ps.length>1 ? i/(ps.length-1) : 0; });
   });
   const candidatos = Object.keys(TEAM_REGIONS).flatMap(regiao=>territoryAllOrgs(regiao).map(org=>({org,regiao})))
-    .filter(o=>o.org!==c.time && baseRosters[o.org] && ascensaoOfferAllowed(o.org, c, rankDe[o.org]||0));
+    .filter(o=>o.org!==c.time && baseRosters[o.org] && ascensaoOfferAllowed(o.org, c, rankDe[o.org]||0) && ascensaoOfferMakesSense(o.org, c));
   if(candidatos.length===0) return false;
   const livre = !ascensaoContractActive(c) || c.pedidoSaida;
   let quantidade;
   if(opts.midSeason){
-    const chance = 0.12 + (c.fama||0)/250 + (c.pedidoSaida ? 0.4 : 0);
+    const chance = 0.06 + (c.fama||0)/400 + (c.pedidoSaida ? 0.4 : 0);
     if(Math.random() >= chance) return false;
     quantidade = Math.random()<0.7 ? 1 : 2;
   } else if(livre){
-    quantidade = 2 + Math.floor(Math.random()*3); // 2 a 4
+    quantidade = 1 + Math.floor(Math.random()*3); // 1 a 3
   } else {
-    const chance = 0.25 + (c.fama||0)/200;
+    const chance = 0.12 + (c.fama||0)/300;
     if(Math.random() >= chance) return false;
-    quantidade = Math.random()<0.6 ? 1 : 2;
+    quantidade = 1;
   }
   quantidade = Math.min(candidatos.length, quantidade);
   const minhaRegiaoDeCasa = COUNTRY_TO_REGION[c.nacionalidade];

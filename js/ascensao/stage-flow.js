@@ -424,20 +424,20 @@ function ascensaoRollTransferOffer(opts){
     ps.forEach((o,i)=>{ rankDe[o] = ps.length>1 ? i/(ps.length-1) : 0; });
   });
   const candidatos = Object.keys(TEAM_REGIONS).flatMap(regiao=>territoryAllOrgs(regiao).map(org=>({org,regiao})))
-    .filter(o=>o.org!==c.time && baseRosters[o.org] && ascensaoOfferAllowed(o.org, c, rankDe[o.org]||0));
+    .filter(o=>o.org!==c.time && baseRosters[o.org] && ascensaoOfferAllowed(o.org, c, rankDe[o.org]||0) && ascensaoOfferMakesSense(o.org, c));
   if(candidatos.length===0) return false;
   const livre = !ascensaoContractActive(c) || c.pedidoSaida;
   let quantidade;
   if(opts.midSeason){
-    const chance = 0.12 + (c.fama||0)/250 + (c.pedidoSaida ? 0.4 : 0);
+    const chance = 0.06 + (c.fama||0)/400 + (c.pedidoSaida ? 0.4 : 0);
     if(Math.random() >= chance) return false;
     quantidade = Math.random()<0.7 ? 1 : 2;
   } else if(livre){
-    quantidade = 2 + Math.floor(Math.random()*3); // 2 a 4
+    quantidade = 1 + Math.floor(Math.random()*3); // 1 a 3
   } else {
-    const chance = 0.25 + (c.fama||0)/200;
+    const chance = 0.12 + (c.fama||0)/300;
     if(Math.random() >= chance) return false;
-    quantidade = Math.random()<0.6 ? 1 : 2;
+    quantidade = 1;
   }
   quantidade = Math.min(candidatos.length, quantidade);
   const minhaRegiaoDeCasa = COUNTRY_TO_REGION[c.nacionalidade];

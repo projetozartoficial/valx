@@ -69,12 +69,12 @@ function ascensaoDefaultFocus(c){
   return ASC_ATTRS.slice().sort((a,b)=>w[b]-w[a])[0];
 }
 // Cada ponto de treino rende menos quanto mais alto o atributo já está.
-function ascensaoTrainGain(v){ return v<75 ? 1 : v<85 ? 0.7 : v<92 ? 0.45 : 0.25; }
+function ascensaoTrainGain(v){ return v<78 ? 1.3 : v<86 ? 0.8 : v<92 ? 0.45 : 0.2; }
 // Experiência de jogo: cada série jogada sobe um pouco todos os atributos.
 function ascensaoApplyExperience(series){
   const c = state.carreira;
   if(!c || !c.atributos || !series) return;
-  ASC_ATTRS.forEach(k=>{ c.atributos[k] = Math.min(99, c.atributos[k] + series*0.09*ascensaoTrainGain(c.atributos[k])); });
+  ASC_ATTRS.forEach(k=>{ c.atributos[k] = Math.min(99, c.atributos[k] + series*0.14*ascensaoTrainGain(c.atributos[k])); });
 }
 function ascensaoApplyTraining(){
   const c = state.carreira;
@@ -184,7 +184,7 @@ function ascensaoCareerStageEnd(nomeEtapa, journeySlice, mvp){
   const rating = series ? (k + 0.4*a) / Math.max(1, d) : 0;
   const isMvp = !!(mvp && mvp.isCharacter);
   // pontos de treino
-  let pontos = 1 + Math.floor(series/3);
+  let pontos = 2 + Math.floor(series/3);
   if(rating>=1.2) pontos += 1;
   if(isMvp) pontos += 1;
   if(tipo==="champion") pontos += 1;
@@ -250,9 +250,9 @@ function ascensaoOfferAllowed(org, c, strengthRank){
   const ovr = ascensaoAttrOverall(c);
   if(!partner) return c.fama < 70 && ovr < 88; // estrelas não vão mais pra time de Challengers
   if(ovr < 76) return false;
-  if(c.fama >= 50 || ovr >= 87) return true;
+  if(c.fama >= 50 || ovr >= 85) return true;
   // olheiros: overall alto também chama atenção dos parceiros mais fracos do território
-  if(c.fama >= 25 || ovr >= 80) return strengthRank >= 0.5;
+  if(c.fama >= 20 || ovr >= 79) return strengthRank >= 0.5;
   return false;
 }
 function ascensaoOfferWeightByFame(org, c, strengthRank){
@@ -261,6 +261,17 @@ function ascensaoOfferWeightByFame(org, c, strengthRank){
   if(!partner) return (c.fama < 25 && ovr < 81) ? 3 : ovr >= 84 ? 0.4 : 1;
   if(c.fama >= 75) return 6 + (1-strengthRank)*6; // os grandes disputam a estrela
   return 6;
+}
+
+// Proposta só faz sentido se o time é do território onde o jogador já joga ou de um circuito
+// ligado à nacionalidade dele. Ir pra outro continente só acontece com estrela em time parceiro.
+function ascensaoOfferMakesSense(org, c){
+  const terr = ORG_TERRITORY[org];
+  const prefs = countryTransferPrefs(c.nacionalidade) || [];
+  const casa = prefs.includes(ORG_SUB[org]) || COUNTRY_TO_REGION[c.nacionalidade]===terr;
+  if(casa) return true;
+  if(terr===c.regiao) return orgIsPartner(org) || ORG_SUB[org]===ORG_SUB[c.time];
+  return orgIsPartner(org) && c.fama >= 60;
 }
 
 /* ---------- Calendário ---------- */

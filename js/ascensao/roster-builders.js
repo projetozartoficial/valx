@@ -495,7 +495,7 @@ function simulateRegionalTransfers(regiao, excludeOrg, usadosGlobalmente){
     const vaga = {};
     let pool = [...agentesLivresDaRegiao];
     const CHANCE_LIBERAR_ALEATORIO = 0.2;
-    const CHANCE_PARTICIPAR_DO_MERCADO = 0.78;
+    const CHANCE_PARTICIPAR_DO_MERCADO = 0.45;
     const orgsParticipando = orgs.filter(()=>Math.random()<CHANCE_PARTICIPAR_DO_MERCADO);
     orgsParticipando.forEach(org=>{
       const elenco = rosterCopies[org].map((nome,idx)=>({nome, idx, overall:overallDe(nome)}));
@@ -540,7 +540,7 @@ function simulateRegionalTransfers(regiao, excludeOrg, usadosGlobalmente){
       const fitLiberado = orgTransferFit(playerTransferPrefs(vaga[org].nome.toLowerCase()), org);
       for(const candidato of opcoes){
         // jogadores priorizam times da própria região/circuito ou vizinhos: transferência sem sentido quase nunca rola
-        if(transferSemSentido(candidato, org) && Math.random()<0.95) continue;
+        if(transferSemSentido(candidato, org)) continue;
         if(fitLiberado>0 && Math.random()<0.7 && orgTransferFit(playerTransferPrefs(candidato.toLowerCase()), org)===0) continue;
         const tentativa = [...rosterCopies[org]];
         tentativa[vaga[org].idx] = candidato;

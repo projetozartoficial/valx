@@ -277,6 +277,10 @@ const I18N = {
       `},
     ],
     changelogSections:[
+      {title:"v 1.26 → v 1.27", body:`
+• Rumo à Ascensão: o jogador evolui bem mais rápido. Treinando bem, chega a uns 84 de overall na 2ª temporada, ganha proposta de time parceiro por volta da 4ª e vira estrela lá pela 6ª.
+• Propostas com mais sentido: só chegam de times do território onde você joga ou do circuito do seu país. Ir pra outro continente só acontece quando você é estrela e o time é parceiro. Com contrato em vigor, as propostas são raras.
+• Mercado dos outros times mais calmo: menos trocas por temporada e nenhuma transferência pra circuito sem ligação com o jogador.`},
       {title:"v 1.25 → v 1.26", body:`
 • Rumo à Ascensão virou carreira de verdade: seu jogador tem 6 atributos (Mira, Game Sense, Utilidade, Comunicação, Clutch e Consistência) e começa com uns 72 de overall. Depois de cada evento você escolhe onde treinar, e jogar também dá experiência.
 • Você começa num time do Challengers. A fama vem dos resultados, dos MVPs e das boas atuações, e com fama e overall os times parceiros começam a fazer proposta.
@@ -684,6 +688,10 @@ const I18N = {
       `},
     ],
     changelogSections:[
+      {title:"v 1.26 → v 1.27", body:`
+• Rumo à Ascensão: your player grows much faster. Training well, you reach around 84 overall in season 2, get a partner-team offer around season 4 and become a star by season 6.
+• Offers make more sense: they only come from teams in your current territory or your country's circuit. Moving to another continent only happens when you're a star and the team is a partner. With a contract in place, offers are rare.
+• Calmer market for the other teams: fewer moves per season and no transfers to circuits unrelated to the player.`},
       {title:"v 1.25 → v 1.26", body:`
 • Rumo à Ascensão is now a real career: your player has 6 attributes (Aim, Game Sense, Utility, Comms, Clutch and Consistency) and starts around 72 overall. After each event you pick what to train, and playing also gives experience.
 • You start on a Challengers team. Fame comes from results, MVPs and good performances, and with fame and overall the partner teams start making offers.
@@ -1091,6 +1099,10 @@ const I18N = {
       `},
     ],
     changelogSections:[
+      {title:"v 1.26 → v 1.27", body:`
+• Rumo à Ascensão: tu jugador evoluciona mucho más rápido. Entrenando bien, llegas a unos 84 de overall en la 2ª temporada, recibes oferta de un equipo partner hacia la 4ª y te vuelves estrella hacia la 6ª.
+• Ofertas con más sentido: solo llegan de equipos de tu territorio o del circuito de tu país. Ir a otro continente solo pasa si eres estrella y el equipo es partner. Con contrato vigente, las ofertas son raras.
+• Mercado de los otros equipos más tranquilo: menos traspasos por temporada y ninguno a circuitos sin relación con el jugador.`},
       {title:"v 1.25 → v 1.26", body:`
 • Rumo à Ascensão ahora es una carrera de verdad: tu jugador tiene 6 atributos (Puntería, Game Sense, Utilidad, Comunicación, Clutch y Consistencia) y empieza con unos 72 de overall. Después de cada evento eliges qué entrenar, y jugar también da experiencia.
 • Empiezas en un equipo de Challengers. La fama viene de los resultados, los MVP y las buenas actuaciones, y con fama y overall los equipos partner empiezan a hacer ofertas.
