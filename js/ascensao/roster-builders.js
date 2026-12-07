@@ -320,6 +320,8 @@ function simulateRegionalCoachTransfers(regiao, excludeOrg, transferenciasDeJoga
     if(paisCoach){
       const regiaoDoPais = COUNTRY_TO_REGION[paisCoach];
       const fitCo = orgTransferFit(coachTransferPrefs(nomeCoach.toLowerCase()), orgAlvo);
+      // técnico de outro continente sem ligação com o circuito do time: não faz sentido (ex.: HC chinês num time do Brasil)
+      if(fitCo===0 && regiaoDoPais && regiaoDoPais!==regiao && !(ASCENSAO_REGION_PROXIMITY[regiao]||[]).includes(regiaoDoPais)) return -100;
       if(fitCo!==null){ if(fitCo>0) pontos += fitCo; else if(regiaoDoPais===regiao) pontos += 3; }
       else if(regiaoDoPais===regiao) pontos += 15;
       else if((ASCENSAO_REGION_PROXIMITY[regiao]||[]).includes(regiaoDoPais)) pontos += 6;
@@ -358,7 +360,7 @@ function simulateRegionalCoachTransfers(regiao, excludeOrg, transferenciasDeJoga
     ordemCoach.forEach(org=>{
       const meuAntigo = meuOriginal[org];
       const opcoes = shuffle(mercado.filter(c=>c!==meuAntigo)).sort((a,b)=>pontuaCandidatoCoach(b,org)-pontuaCandidatoCoach(a,org));
-      const qualificados = opcoes.filter(c=>pontuaCandidatoCoach(c,org) > pontuaCandidatoCoach(meuAntigo,org)).slice(0,10);
+      const qualificados = opcoes.filter(c=>pontuaCandidatoCoach(c,org) > -100 && pontuaCandidatoCoach(c,org) > pontuaCandidatoCoach(meuAntigo,org)).slice(0,10);
       let contratado = null;
       if(qualificados.length>0){
         const pesos = qualificados.map((_,i)=>Math.sqrt(qualificados.length-i));
@@ -378,7 +380,8 @@ function simulateRegionalCoachTransfers(regiao, excludeOrg, transferenciasDeJoga
       } else {
         // meu técnico original já foi levado por outro time antes de mim, e eu não achei
         // ninguém melhor — fico com quem sobrou no mercado (ou sem técnico, em último caso).
-        const sobra = mercado[0] || null;
+        const ordenados = mercado.slice().sort((a,b)=>pontuaCandidatoCoach(b,org)-pontuaCandidatoCoach(a,org));
+        const sobra = (ordenados[0] && pontuaCandidatoCoach(ordenados[0],org)>-100) ? ordenados[0] : null;
         coachCopies[org] = sobra;
         if(sobra) mercado = mercado.filter(c=>c!==sobra);
       }

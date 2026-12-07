@@ -277,6 +277,8 @@ const I18N = {
       `},
     ],
     changelogSections:[
+      {title:"v 1.27 → v 1.28", body:`
+• Rumo à Ascensão: o mercado de técnicos não contrata mais HC de outro continente sem ligação com o circuito do time (ex.: técnico chinês num time do Brasil). Os técnicos reais dos times continuam onde estão.`},
       {title:"v 1.26 → v 1.27", body:`
 • Rumo à Ascensão: o jogador evolui bem mais rápido. Treinando bem, chega a uns 84 de overall na 2ª temporada, ganha proposta de time parceiro por volta da 4ª e vira estrela lá pela 6ª.
 • Propostas com mais sentido: só chegam de times do território onde você joga ou do circuito do seu país. Ir pra outro continente só acontece quando você é estrela e o time é parceiro. Com contrato em vigor, as propostas são raras.
@@ -688,6 +690,8 @@ const I18N = {
       `},
     ],
     changelogSections:[
+      {title:"v 1.27 → v 1.28", body:`
+• Rumo à Ascensão: the coach market no longer hires head coaches from another continent with no tie to the team's circuit (e.g. a Chinese coach on a Brazilian team). Teams' real coaches stay where they are.`},
       {title:"v 1.26 → v 1.27", body:`
 • Rumo à Ascensão: your player grows much faster. Training well, you reach around 84 overall in season 2, get a partner-team offer around season 4 and become a star by season 6.
 • Offers make more sense: they only come from teams in your current territory or your country's circuit. Moving to another continent only happens when you're a star and the team is a partner. With a contract in place, offers are rare.
@@ -1099,6 +1103,8 @@ const I18N = {
       `},
     ],
     changelogSections:[
+      {title:"v 1.27 → v 1.28", body:`
+• Rumo à Ascensão: el mercado de técnicos ya no contrata HC de otro continente sin relación con el circuito del equipo (ej.: un técnico chino en un equipo de Brasil). Los técnicos reales de los equipos siguen donde están.`},
       {title:"v 1.26 → v 1.27", body:`
 • Rumo à Ascensão: tu jugador evoluciona mucho más rápido. Entrenando bien, llegas a unos 84 de overall en la 2ª temporada, recibes oferta de un equipo partner hacia la 4ª y te vuelves estrella hacia la 6ª.
 • Ofertas con más sentido: solo llegan de equipos de tu territorio o del circuito de tu país. Ir a otro continente solo pasa si eres estrella y el equipo es partner. Con contrato vigente, las ofertas son raras.
