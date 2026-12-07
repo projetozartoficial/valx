@@ -95,6 +95,7 @@ function lxNextLot(){
     if(L.teams.some(t=>lxCanUse(t, lot))){ L.lot = lot; break; }
   }
   L.price = 0; L.leader = null; L.bids = [];
+  L.yourSlot = null;
   L.timer = L.cfg.seconds;
   const you = L.teams[0];
   L.passed = !lxCanUse(you, L.lot) || lxMaxBid(you)<1;
@@ -157,7 +158,9 @@ function lxBotsAct(dt){
 
 function lxAssign(team, lot, price){
   const fits = lxFitSlots(team, lot);
-  const slot = fits[0];
+  const L = state.leilao;
+  // você escolhe a função quando o jogador faz mais de uma; os bots ficam com a primeira
+  const slot = (team.isYou && L && L.yourSlot && fits.includes(L.yourSlot)) ? L.yourSlot : fits[0];
   team.slots[slot] = lot.kind==="coach" ? {coach:lot.name} : {p:lot.p};
   team.prices[slot] = price;
   team.money -= price; team.spent += price;
@@ -371,6 +374,7 @@ function leilaoLiveHTML(){
       <button class="btn secondary" id="lx-pass-btn">${LX("Passar","Pass","Pasar")}</button>
     </div>
     <div class="lx-note" id="lx-note"></div>
+    <div class="lx-slotpick" id="lx-slotpick" role="group" aria-label="${LX("Função do jogador no seu time","Player's role on your team","Función del jugador en tu equipo")}"></div>
     <div class="lx-bids" id="lx-bids"></div>
   </div>
 
@@ -422,11 +426,33 @@ function lxPaintLive(){
   else if(L.leader===you.id) nota = LX("Você está na frente.","You are leading.","Vas ganando.");
   else if(L.passed) nota = LX("Você passou esse lote.","You passed on this lot.","Pasaste este lote.");
   else if(L.price+1>max) nota = LX("O lance passou do seu máximo.","The bid is above your max.","La puja supera tu máximo.");
-  else nota = LX("Vai pra: ","Goes to: ","Va a: ") + lxFitSlots(you, L.lot).map(lxSlotLabel).slice(0,1).join("");
+  else nota = LX("Vai pra: ","Goes to: ","Va a: ") + lxSlotLabel(lxYourSlot(you, L.lot));
   document.getElementById("lx-note").textContent = nota;
+  lxPaintSlotPick(you, podeUsar);
   document.getElementById("lx-bids").innerHTML = L.bids.map(b=>`<div class="lx-bid ${b.you?"you":""}"><span>${b.name}</span><span class="mono">${lxMoney(b.amount)}</span></div>`).join("");
 }
 
+// Função em que o jogador do lote vai entrar no seu time (a escolhida, ou a primeira que cabe).
+function lxYourSlot(you, lot){
+  const L = state.leilao;
+  const fits = lxFitSlots(you, lot);
+  return (L.yourSlot && fits.includes(L.yourSlot)) ? L.yourSlot : fits[0];
+}
+// Botões pra escolher a função quando o jogador do lote serve em mais de uma vaga.
+function lxPaintSlotPick(you, podeUsar){
+  const L = state.leilao;
+  const el = document.getElementById("lx-slotpick");
+  if(!el) return;
+  const fits = (podeUsar && L.lot && L.lot.kind!=="coach") ? lxFitSlots(you, L.lot) : [];
+  const atual = fits.length>1 ? lxYourSlot(you, L.lot) : "";
+  const sig = fits.join(",")+"|"+atual;
+  if(el.dataset.sig===sig) return;
+  el.dataset.sig = sig;
+  if(fits.length<2){ el.innerHTML = ""; return; }
+  el.innerHTML = `<span class="lx-slotpick-l mono">${LX("Se ganhar, ele joga de:","If you win, he plays:","Si ganas, juega de:")}</span>`+
+    fits.map(f=>`<button class="lx-slotbtn ${f===atual?"selected":""}" data-lxslot="${f}" aria-pressed="${f===atual}">${lxSlotLabel(f)}</button>`).join("");
+  el.querySelectorAll("[data-lxslot]").forEach(b=>b.onclick = ()=>{ state.leilao.yourSlot = b.dataset.lxslot; lxPaintLive(); });
+}
 function leilaoTeamsHTML(){
   const L = state.leilao;
   const ord = L.teams.slice().sort((a,b)=>b.power-a.power);

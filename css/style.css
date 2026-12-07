@@ -570,3 +570,9 @@ button:focus:not(:focus-visible){outline:none;}
 .asc-wire-y{color:var(--muted);font-size:11px;min-width:34px;padding-top:2px;}
 .asc-wire-item.titulo span:last-child,.asc-wire-item.premio span:last-child{color:var(--gold);}
 .asc-wire-item.contrato span:last-child{color:var(--teal);}
+.lx-slotpick{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px;}
+.lx-slotpick:empty{display:none;}
+.lx-slotpick-l{font-size:11px;color:var(--muted);margin-right:4px;}
+.lx-slotbtn{background:var(--bg-panel-2);border:1px solid var(--line);color:var(--text);font-family:var(--font-display);font-weight:600;font-size:13px;padding:7px 12px;border-radius:var(--radius-pill,999px);cursor:pointer;}
+.lx-slotbtn.selected{border-color:var(--teal);color:var(--teal);background:var(--teal-soft);}
+.lx-slotbtn:focus-visible{outline:2px solid var(--teal);outline-offset:2px;}

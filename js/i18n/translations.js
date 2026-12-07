@@ -277,6 +277,9 @@ const I18N = {
       `},
     ],
     changelogSections:[
+      {title:"v 1.28 → v 1.29", body:`
+• Reconstrução voltou a abrir (um erro nos dados impedia o modo de carregar).
+• Leilão: quando o jogador do lote serve em mais de uma função no seu time, você escolhe em qual ele vai jogar se ganhar.`},
       {title:"v 1.27 → v 1.28", body:`
 • Rumo à Ascensão: o mercado de técnicos não contrata mais HC de outro continente sem ligação com o circuito do time (ex.: técnico chinês num time do Brasil). Os técnicos reais dos times continuam onde estão.`},
       {title:"v 1.26 → v 1.27", body:`
@@ -690,6 +693,9 @@ const I18N = {
       `},
     ],
     changelogSections:[
+      {title:"v 1.28 → v 1.29", body:`
+• Rebuild mode opens again (a data error kept it from loading).
+• Auction: when the player on the block fits more than one role on your team, you pick which one he plays if you win.`},
       {title:"v 1.27 → v 1.28", body:`
 • Rumo à Ascensão: the coach market no longer hires head coaches from another continent with no tie to the team's circuit (e.g. a Chinese coach on a Brazilian team). Teams' real coaches stay where they are.`},
       {title:"v 1.26 → v 1.27", body:`
@@ -1103,6 +1109,9 @@ const I18N = {
       `},
     ],
     changelogSections:[
+      {title:"v 1.28 → v 1.29", body:`
+• Reconstrucción vuelve a abrir (un error en los datos impedía cargar el modo).
+• Subasta: cuando el jugador del lote sirve en más de una función de tu equipo, eliges en cuál juega si ganas.`},
       {title:"v 1.27 → v 1.28", body:`
 • Rumo à Ascensão: el mercado de técnicos ya no contrata HC de otro continente sin relación con el circuito del equipo (ej.: un técnico chino en un equipo de Brasil). Los técnicos reales de los equipos siguen donde están.`},
       {title:"v 1.26 → v 1.27", body:`
