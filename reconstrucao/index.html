@@ -2,6 +2,9 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
+  <!-- Segurança: só carrega código, imagens e conexões do próprio site (e as fontes do Google, com aceite). -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#0B1440">
   <title>VALX Reconstrução, da Zart Jogos — monte o elenco ideal do seu time em 2027</title>
@@ -405,6 +408,8 @@
   .history-meta{color:var(--muted);font-size:10.5px;}
 /* ========== 17. RODAPÉ E REDES SOCIAIS ========== */
   .footer-social{display:flex;justify-content:center;margin-top:22px;}
+  .disclaimer a{color:var(--teal);text-decoration:underline;}
+  .disclaimer a:hover{color:var(--text);}
   .social-link{
     width:44px;height:44px;border-radius:13px;background:var(--bg-panel);border:1px solid var(--line);
     display:flex;align-items:center;justify-content:center;color:var(--text);
@@ -4849,11 +4854,13 @@ function playerRegion(name){
 }
 
 /* ---------------- BANDEIRAS ---------------- */
+// nome do país pro leitor de tela (Intl já sabe os nomes em português)
+function flagLabel(cc){ try{ return new Intl.DisplayNames([(window.VALX_LANG||"pt")], {type:"region"}).of(cc) || cc; }catch(e){ return cc; } }
 function countryFlag(code){
   if(!code) return "";
   const cc = code.toUpperCase();
   const svg = FLAG_SVG[cc];
-  if(svg) return `<svg viewBox="0 0 30 20" width="16" height="11" class="flag-img" style="vertical-align:middle;border-radius:1px;">${svg}</svg>`;
+  if(svg) return `<svg viewBox="0 0 30 20" width="16" height="11" class="flag-img" role="img" aria-label="${flagLabel(cc)}" focusable="false" style="vertical-align:middle;border-radius:1px;">${svg}</svg>`;
   return `<span class="flag-fallback" style="display:inline-block;">${cc}</span>`;
 }
 function playerFlag(name){ return countryFlag(PLAYER_COUNTRY[String(name).toLowerCase()]); }
@@ -4994,7 +5001,34 @@ const BUDGETS = [
 /* ---------------- ESTADO ---------------- */
 let S = {screen:"intro", region:null, plan:null, sheet:null, toast:null, market:null, finalImg:null, viewing:null};
 const STORE_KEY = "valx_reconstrucao_v1";
-function loadStore(){ try{ return JSON.parse(localStorage.getItem(STORE_KEY)) || {drafts:{}, gallery:[]}; }catch(e){ return {drafts:{}, gallery:[]}; } }
+// O que vem do localStorage pode ter sido alterado: só aceita planos de organizações que existem,
+// com jogadores e técnicos do banco do jogo e números válidos. O resto é descartado.
+function cleanPlan(pl){
+  if(!pl || typeof pl!=="object" || !ASCENSAO_TEAM_ROSTERS[pl.org]) return null;
+  const okP = n=> typeof n==="string" && !!poolGet(n);
+  const okC = n=> n==null || (typeof n==="string" && /^[^<>&"'`]{1,40}$/.test(n));
+  const num = (v,d)=> (typeof v==="number" && isFinite(v) && v>=0 && v<1e10) ? v : d;
+  const slots = Array.isArray(pl.slots) ? pl.slots.slice(0,5).map(n=>okP(n)?n:null) : [null,null,null,null,null];
+  while(slots.length<5) slots.push(null);
+  return {
+    org: pl.org, region: ORG_TERRITORY[pl.org],
+    budgetKey: BUDGETS.some(b=>b.key===pl.budgetKey) ? pl.budgetKey : null,
+    budget: pl.budget===Infinity || pl.budget===null ? pl.budget : num(pl.budget, 0),
+    slots, bench: Array.isArray(pl.bench) ? pl.bench.filter(okP).slice(0,12) : [],
+    coach: okC(pl.coach) ? pl.coach : null, ac: okC(pl.ac) ? pl.ac : null,
+    orig: pl.orig && Array.isArray(pl.orig.players) ? {players: pl.orig.players.filter(okP), coach: okC(pl.orig.coach)?pl.orig.coach:null, ac: okC(pl.orig.ac)?pl.orig.ac:null} : {players:[], coach:null, ac:null},
+    createdAt: num(pl.createdAt, Date.now()), updatedAt: num(pl.updatedAt, Date.now()),
+  };
+}
+function loadStore(){
+  try{
+    const raw = JSON.parse(localStorage.getItem(STORE_KEY)) || {};
+    const drafts = {};
+    Object.keys(raw.drafts||{}).forEach(k=>{ const c = cleanPlan(raw.drafts[k]); if(c && c.org===k) drafts[k] = Object.assign({}, raw.drafts[k], c); });
+    const gallery = (Array.isArray(raw.gallery)?raw.gallery:[]).map(g=>{ const c = cleanPlan(g); return c && c.budgetKey ? Object.assign({}, g, c) : null; }).filter(Boolean).slice(0,30);
+    return {drafts, gallery};
+  }catch(e){ return {drafts:{}, gallery:[]}; }
+}
 function saveStore(st){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(st)); }catch(e){} }
 let STORE = loadStore();
 function saveDraft(){
@@ -5163,9 +5197,12 @@ function introHTML(){
     <div class="how-step"><b>3</b><span>Venda, contrate e troque o técnico. Química, composição e força são as mesmas do VALX.</span></div>
     <div class="how-step"><b>4</b><span>Veja onde seu time ficaria no território e baixe o card.</span></div>
   </div>
+  <p class="disclaimer">Responsável: Grupo Zart · e-mail: <a href="mailto:projetozart@gmail.com">projetozart@gmail.com</a> ·
+    <a href="../#privacidade" data-legal-link="privacy">Política de Privacidade</a> · <a href="../#termos" data-legal-link="terms">Termos de Uso</a> ·
+    <a href="../#reembolso" data-legal-link="refund">Política de Reembolso</a> · <a href="../#cookies" data-legal-link="cookies">Cookies</a></p>
   <p class="disclaimer">Ratings e valores de mercado são estimativas de fã para fins de jogo, não números oficiais. Projeto de fã, sem vínculo com a Riot Games.</p>
-  <div class="footer-social"><a class="social-link" href="https://x.com/wasmorf1" target="_blank" rel="noopener noreferrer" aria-label="X do criador">
-    <svg width="20" height="20" viewBox="0 0 32 32" fill="none"><path d="M6 6 L26 26 M26 6 L6 26" stroke="#F5F5F5" stroke-width="4.5" stroke-linecap="square"/></svg></a></div>`;
+  <div class="footer-social"><a class="social-link" href="https://x.com/wasmorf1" target="_blank" rel="noopener noreferrer" aria-label="Perfil do criador no X (abre outro site em nova aba)">
+    <svg width="20" height="20" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><path d="M6 6 L26 26 M26 6 L6 26" stroke="#F5F5F5" stroke-width="4.5" stroke-linecap="square"/></svg></a></div>`;
 }
 
 /* ---- ESCOLHA DE ORG ---- */
@@ -5663,6 +5700,12 @@ async function showFinal(plan, viewing){
 
 /* ---------------- AÇÕES ---------------- */
 function attach(){
+  // Links legais: dentro do VALX abrem a página legal do jogo; sozinha, a página segue o link normal.
+  document.querySelectorAll("[data-legal-link]").forEach(a=>{
+    a.addEventListener("click", e=>{
+      try{ if(window.parent!==window && typeof window.parent.openLegal==="function"){ e.preventDefault(); const P = window.parent, k = a.dataset.legalLink; P.setTimeout(()=>{ P.closeReconstrucao(); P.openLegal(k); }, 0); } }catch(err){}
+    });
+  });
   document.querySelectorAll("[data-act]").forEach(el=>{
     el.addEventListener("click", e=>{ e.stopPropagation(); handle(el.dataset.act, el); });
   });

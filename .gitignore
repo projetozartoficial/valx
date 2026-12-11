@@ -1,0 +1,7 @@
+# Segredos e arquivos locais — nunca vão para o repositório
+.env
+.env.*
+*.pem
+*.key
+node_modules/
+.DS_Store

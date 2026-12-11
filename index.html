@@ -2,6 +2,9 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
+  <!-- Segurança: só carrega código, imagens e conexões do próprio site (e as fontes do Google, com aceite). -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#0B1440">
   <title>VALX, da Zart Jogos — simulador fan-made de VALORANT</title>
@@ -17,7 +20,7 @@
 
   <!-- Google Fonts só é carregado depois do aceite no aviso de cookies (js/ui/legal.js). -->
 
-  <link rel="stylesheet" href="css/style.css?v=1.29">
+  <link rel="stylesheet" href="css/style.css?v=1.30">
 </head>
 <body>
   <a class="skip-link" id="skip-link" href="#app">Pular para o conteúdo</a>
@@ -33,8 +36,9 @@
       <button type="button" class="ft-link" data-legal="terms">Termos de Uso</button>
       <button type="button" class="ft-link" data-legal="refund">Política de Reembolso</button>
       <button type="button" class="ft-link" data-legal="cookies">Cookies</button>
+      <button type="button" class="ft-link" data-legal="accessibility">Acessibilidade</button>
       <button type="button" class="ft-link" id="cookie-prefs-btn">Preferências de cookies</button>
-      <button class="version-badge" id="version-badge-btn" type="button">v 1.29</button>
+      <button class="version-badge" id="version-badge-btn" type="button">v 1.30</button>
     </nav>
     <p class="ft-resp" id="ft-resp">Responsável: Grupo Zart · e-mail: projetozart@gmail.com</p>
   </footer>
@@ -63,39 +67,39 @@
       window.addEventListener("unhandledrejection", function(ev){ show("Promise: " + (ev.reason && (ev.reason.stack||ev.reason.message) || ev.reason)); });
     })();
   </script>
-  <script src="js/data/players.js?v=1.29" defer></script>
-  <script src="js/data/orgs.js?v=1.29" defer></script>
-  <script src="js/data/rosters.js?v=1.29" defer></script>
-  <script src="js/ascensao/roster-builders.js?v=1.29" defer></script>
-  <script src="js/data/staff.js?v=1.29" defer></script>
-  <script src="js/data/player-info.js?v=1.29" defer></script>
-  <script src="js/game/chemistry.js?v=1.29" defer></script>
-  <script src="js/ui/flags.js?v=1.29" defer></script>
-  <script src="js/game/composition.js?v=1.29" defer></script>
-  <script src="js/game/formats.js?v=1.29" defer></script>
-  <script src="js/i18n/translations.js?v=1.29" defer></script>
-  <script src="js/game/state.js?v=1.29" defer></script>
-  <script src="js/game/engine.js?v=1.29" defer></script>
-  <script src="js/game/regional-standings.js?v=1.29" defer></script>
-  <script src="js/ascensao/career.js?v=1.29" defer></script>
-  <script src="js/ascensao/qualifiers.js?v=1.29" defer></script>
-  <script src="js/ascensao/regional-stage.js?v=1.29" defer></script>
-  <script src="js/game/regional-mode.js?v=1.29" defer></script>
-  <script src="js/game/bracket.js?v=1.29" defer></script>
-  <script src="js/ui/render-core.js?v=1.29" defer></script>
-  <script src="js/ui/screens-main.js?v=1.29" defer></script>
-  <script src="js/ui/screens-select.js?v=1.29" defer></script>
-  <script src="js/ui/screens-ascensao.js?v=1.29" defer></script>
-  <script src="js/ui/screens-draft-match.js?v=1.29" defer></script>
-  <script src="js/ui/handlers.js?v=1.29" defer></script>
-  <script src="js/game/match-flow.js?v=1.29" defer></script>
-  <script src="js/ascensao/stage-flow.js?v=1.29" defer></script>
-  <script src="js/ascensao/season.js?v=1.29" defer></script>
-  <script src="js/game/persistence-share.js?v=1.29" defer></script>
-  <script src="js/game/reconstrucao-embed.js?v=1.29" defer></script>
-  <script src="js/game/leilao.js?v=1.29" defer></script>
-  <script src="js/ui/legal.js?v=1.29" defer></script>
-  <script src="js/game/match-stats.js?v=1.29" defer></script>
-  <script src="js/main.js?v=1.29" defer></script>
+  <script src="js/data/players.js?v=1.30" defer></script>
+  <script src="js/data/orgs.js?v=1.30" defer></script>
+  <script src="js/data/rosters.js?v=1.30" defer></script>
+  <script src="js/ascensao/roster-builders.js?v=1.30" defer></script>
+  <script src="js/data/staff.js?v=1.30" defer></script>
+  <script src="js/data/player-info.js?v=1.30" defer></script>
+  <script src="js/game/chemistry.js?v=1.30" defer></script>
+  <script src="js/ui/flags.js?v=1.30" defer></script>
+  <script src="js/game/composition.js?v=1.30" defer></script>
+  <script src="js/game/formats.js?v=1.30" defer></script>
+  <script src="js/i18n/translations.js?v=1.30" defer></script>
+  <script src="js/game/state.js?v=1.30" defer></script>
+  <script src="js/game/engine.js?v=1.30" defer></script>
+  <script src="js/game/regional-standings.js?v=1.30" defer></script>
+  <script src="js/ascensao/career.js?v=1.30" defer></script>
+  <script src="js/ascensao/qualifiers.js?v=1.30" defer></script>
+  <script src="js/ascensao/regional-stage.js?v=1.30" defer></script>
+  <script src="js/game/regional-mode.js?v=1.30" defer></script>
+  <script src="js/game/bracket.js?v=1.30" defer></script>
+  <script src="js/ui/render-core.js?v=1.30" defer></script>
+  <script src="js/ui/screens-main.js?v=1.30" defer></script>
+  <script src="js/ui/screens-select.js?v=1.30" defer></script>
+  <script src="js/ui/screens-ascensao.js?v=1.30" defer></script>
+  <script src="js/ui/screens-draft-match.js?v=1.30" defer></script>
+  <script src="js/ui/handlers.js?v=1.30" defer></script>
+  <script src="js/game/match-flow.js?v=1.30" defer></script>
+  <script src="js/ascensao/stage-flow.js?v=1.30" defer></script>
+  <script src="js/ascensao/season.js?v=1.30" defer></script>
+  <script src="js/game/persistence-share.js?v=1.30" defer></script>
+  <script src="js/game/reconstrucao-embed.js?v=1.30" defer></script>
+  <script src="js/game/leilao.js?v=1.30" defer></script>
+  <script src="js/ui/legal.js?v=1.30" defer></script>
+  <script src="js/game/match-stats.js?v=1.30" defer></script>
+  <script src="js/main.js?v=1.30" defer></script>
 </body>
 </html>

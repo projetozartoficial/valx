@@ -277,6 +277,10 @@ const I18N = {
       `},
     ],
     changelogSections:[
+      {title:"v 1.29 → v 1.30", body:`
+• Segurança: nomes digitados (jogador da Ascensão e apelido do Leilão) e saves guardados no navegador agora viram só texto, nunca código. O site também ganhou uma política de segurança que bloqueia scripts, imagens e conexões de outros sites.
+• Nova página de Acessibilidade no rodapé. As bandeiras agora têm nome pro leitor de tela, e o calendário da carreira ficou com mais contraste.
+• Links pra outros sites agora avisam que abrem fora do VALX. A Reconstrução ganhou rodapé com o responsável e as páginas legais.`},
       {title:"v 1.28 → v 1.29", body:`
 • Reconstrução voltou a abrir (um erro nos dados impedia o modo de carregar).
 • Leilão: quando o jogador do lote serve em mais de uma função no seu time, você escolhe em qual ele vai jogar se ganhar.`},
@@ -693,6 +697,10 @@ const I18N = {
       `},
     ],
     changelogSections:[
+      {title:"v 1.29 → v 1.30", body:`
+• Security: typed names (Ascension player and Auction nickname) and saves kept in the browser are now shown only as text, never as code. The site also got a security policy that blocks scripts, images and connections from other sites.
+• New Accessibility page in the footer. Flags now have names for screen readers, and the career calendar has better contrast.
+• Links to other sites now say they open outside VALX. Rebuild mode got a footer with the responsible party and the legal pages.`},
       {title:"v 1.28 → v 1.29", body:`
 • Rebuild mode opens again (a data error kept it from loading).
 • Auction: when the player on the block fits more than one role on your team, you pick which one he plays if you win.`},
@@ -1109,6 +1117,10 @@ const I18N = {
       `},
     ],
     changelogSections:[
+      {title:"v 1.29 → v 1.30", body:`
+• Seguridad: los nombres escritos (jugador de Ascenso y apodo de la Subasta) y las partidas guardadas en el navegador ahora se muestran solo como texto, nunca como código. El sitio también tiene una política de seguridad que bloquea scripts, imágenes y conexiones de otros sitios.
+• Nueva página de Accesibilidad en el pie. Las banderas ahora tienen nombre para el lector de pantalla y el calendario de la carrera tiene más contraste.
+• Los enlaces a otros sitios ahora avisan que abren fuera de VALX. Reconstrucción ganó un pie con el responsable y las páginas legales.`},
       {title:"v 1.28 → v 1.29", body:`
 • Reconstrucción vuelve a abrir (un error en los datos impedía cargar el modo).
 • Subasta: cuando el jugador del lote sirve en más de una función de tu equipo, eliges en cuál juega si ganas.`},

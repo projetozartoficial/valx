@@ -150,7 +150,9 @@ function attachHandlers(){
   };
   const ascensaoNameInput = document.getElementById("ascensao-name-input");
   if(ascensaoNameInput) ascensaoNameInput.oninput = ()=>{
-    state.carreira.nome = ascensaoNameInput.value;
+    const limpo = sanitizeUserText(ascensaoNameInput.value, 20);
+    if(limpo!==ascensaoNameInput.value.slice(0,20)) ascensaoNameInput.value = limpo;
+    state.carreira.nome = limpo;
     const btn = document.getElementById("ascensao-confirm-btn");
     if(btn) btn.disabled = !(state.carreira.nome.trim().length>0 && state.carreira.funcao && state.carreira.regiao && state.carreira.nacionalidade && (Object.keys(ASCENSAO_SUB_SLOTS[state.carreira.regiao]).length<=1 || state.carreira.subregiao));
   };
@@ -198,6 +200,7 @@ function attachHandlers(){
   });
   const ascensaoConfirmBtn = document.getElementById("ascensao-confirm-btn");
   if(ascensaoConfirmBtn) ascensaoConfirmBtn.onclick = ()=>{
+    state.carreira.nome = sanitizeUserText(state.carreira.nome, 20).trim() || "Player";
     const c = state.carreira;
     const subKeys = Object.keys(ASCENSAO_SUB_SLOTS[c.regiao]);
     const noSub = o=> subKeys.length<=1 || ORG_SUB[o]===c.subregiao;

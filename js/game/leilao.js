@@ -69,7 +69,7 @@ function lxStart(cfg){
     const isYou = i===0;
     teams.push({
       id: "t"+i, isYou,
-      name: isYou ? (cfg.nick.trim() || LX("Você","You","Tú")) : ("Bot " + (nomes[i-1] || ("#"+i))),
+      name: isYou ? (sanitizeUserText(cfg.nick, 16).trim() || LX("Você","You","Tú")) : ("Bot " + (nomes[i-1] || ("#"+i))),
       money: cfg.budget, spent: 0, slots: {}, prices: {},
       style: 0.8 + Math.random()*0.5,       // quão "gastador" o bot é
       starLover: Math.random()<0.35          // alguns bots topam estourar o saldo num craque
@@ -327,8 +327,8 @@ function leilaoSetupHTML(){
       "Todos empiezan con el mismo saldo. Jugadores y entrenadores se sortean uno a uno y gana la puja más alta. Arma Duelista, Iniciador, Controlador, Centinela, Flex y Entrenador, y luego juega la liga contra los bots.")}</p>
 
     <label class="test-slot-label" for="lx-nick" style="display:block;margin:6px 0 6px;">${LX("Seu apelido","Your nickname","Tu apodo")}</label>
-    <input type="text" id="lx-nick" class="lx-input" maxlength="16" value="${(c.nick||"").replace(/"/g,"&quot;")}" placeholder="${LX("Você","You","Tú")}" aria-describedby="lx-nick-hint" autocomplete="off"/>
-    <p class="field-hint" id="lx-nick-hint">${LG("Fica salvo só no seu aparelho, nunca é enviado.","Saved only on your device, never sent.","Se guarda solo en tu dispositivo, nunca se envía.")} <button type="button" class="inline-link" data-legal="privacy">${LG("Política de Privacidade","Privacy Policy","Política de Privacidad")}</button></p>
+    <input type="text" id="lx-nick" class="lx-input" maxlength="16" value="${escapeHTML(c.nick||"")}" placeholder="${LX("Você","You","Tú")}" aria-describedby="lx-nick-hint" autocomplete="off"/>
+    <p class="field-hint" id="lx-nick-hint">${LG("Não é salvo nem enviado: fica só nesta partida, no seu aparelho.","Not saved or sent: it stays in this game only, on your device.","No se guarda ni se envía: queda solo en esta partida, en tu dispositivo.")} <button type="button" class="inline-link" data-legal="privacy">${LG("Política de Privacidade","Privacy Policy","Política de Privacidad")}</button></p>
 
     <div class="lx-field-label mono">${LX("PARTICIPANTES (VOCÊ + BOTS)","PLAYERS (YOU + BOTS)","PARTICIPANTES (TÚ + BOTS)")}</div>
     <div class="lx-stepper">
@@ -551,7 +551,7 @@ function leilaoScreenHTML(){
 function leilaoAttachHandlers(){
   const c = state.leilaoCfg;
   const nick = document.getElementById("lx-nick");
-  if(nick) nick.oninput = ()=>{ c.nick = nick.value; };
+  if(nick) nick.oninput = ()=>{ const limpo = sanitizeUserText(nick.value, 16); if(limpo!==nick.value.slice(0,16)) nick.value = limpo; c.nick = limpo; };
   document.querySelectorAll("[data-lxstep]").forEach(b=>b.onclick = ()=>{
     c.participants = Math.max(4, Math.min(16, c.participants + parseInt(b.dataset.lxstep,10))); render();
   });

@@ -150,11 +150,12 @@ function creatorHTML(){
   <div class="panel angle" style="text-align:center;">
     <h1 class="hero" style="font-size:22px;">${t("creatorTitle")}</h1>
     <p class="lead" style="margin-top:10px;">${t("creatorBody")}</p>
-    <a class="social-link" href="https://x.com/wasmorf1?s=11" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter) profile" style="margin:18px auto 0;">
-      <svg width="20" height="20" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <a class="social-link" href="https://x.com/wasmorf1?s=11" target="_blank" rel="noopener noreferrer" aria-label="${LG("Perfil do criador no X (abre outro site em nova aba)","Creator's profile on X (opens another site in a new tab)","Perfil del creador en X (abre otro sitio en una pestaña nueva)")}" style="margin:18px auto 0;">
+      <svg width="20" height="20" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
         <path d="M6 6 L26 26 M26 6 L6 26" stroke="#F5F5F5" stroke-width="4.5" stroke-linecap="square"/>
       </svg>
     </a>
+    <p class="field-hint" style="text-align:center;">${LG("O link abre o X, um site de terceiros.","The link opens X, a third-party site.","El enlace abre X, un sitio de terceros.")}</p>
     <div class="btn-row" style="justify-content:center;margin-top:18px;">
       <button class="btn" id="creator-back-btn">${t("rulesBackBtn")}</button>
     </div>

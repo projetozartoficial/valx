@@ -75,7 +75,7 @@ function ascensaoCreateHTML(){
     <p class="lead">${t("ascensaoCreateLead")}</p>
 
     <label class="test-slot-label" for="ascensao-name-input" style="display:block;margin:14px 0 6px;">${t("ascensaoNameLabel")}</label>
-    <input type="text" id="ascensao-name-input" value="${c.nome.replace(/"/g,'&quot;')}" maxlength="20"
+    <input type="text" id="ascensao-name-input" value="${escapeHTML(c.nome)}" maxlength="20"
       placeholder="${t("ascensaoNamePlaceholder")}"
       aria-describedby="ascensao-name-hint" autocomplete="off"
       style="width:100%;box-sizing:border-box;background:var(--bg-panel-2);border:1px solid var(--line);color:var(--text);font-family:var(--font-body);font-size:14px;padding:10px;border-radius:2px;"/>

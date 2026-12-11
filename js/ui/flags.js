@@ -134,7 +134,9 @@ function countryFlag(code){
   const cc = code.toUpperCase();
   const svg = FLAG_SVG[cc];
   if(svg){
-    return `<svg viewBox="0 0 30 20" width="16" height="11" class="flag-img" style="vertical-align:middle;border-radius:1px;">${svg}</svg>`;
+    // bandeira com nome pro leitor de tela (role="img" + aria-label com o país)
+    const nome = (typeof countryName==="function" ? countryName(cc) : cc) || cc;
+    return `<svg viewBox="0 0 30 20" width="16" height="11" class="flag-img" role="img" aria-label="${String(nome).replace(/"/g,"")}" focusable="false" style="vertical-align:middle;border-radius:1px;">${svg}</svg>`;
   }
-  return `<span class="flag-fallback" style="display:inline-block;">${cc}</span>`;
+  return `<span class="flag-fallback" style="display:inline-block;" aria-label="${cc}">${cc.replace(/[^A-Z]/g,"")}</span>`;
 }

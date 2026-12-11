@@ -160,7 +160,9 @@ async function ascensaoLoadSaveMeta(){
   try{
     const raw = await storageGetValue(ASCENSAO_SAVE_KEY);
     if(!raw) return;
-    ascensaoSaveMeta = JSON.parse(raw).meta || null;
+    const m = JSON.parse(raw).meta || null;
+    // o save fica no localStorage e pode ter sido alterado: tudo que vai pra tela vira texto puro
+    ascensaoSaveMeta = m ? {nome:sanitizeUserText(m.nome,20), time:sanitizeUserText(m.time,40), temporada:Math.max(1,Math.min(16,parseInt(m.temporada,10)||1)), nacionalidade:/^[A-Z]{2}$/.test(m.nacionalidade)?m.nacionalidade:"BR"} : null;
     if(state.screen==="intro") render();
   } catch(e){ ascensaoSaveMeta = null; }
 }

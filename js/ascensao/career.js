@@ -45,6 +45,9 @@ function ascensaoAttrOverall(c){
 // então ninguém perde força ao continuar.
 function ascensaoEnsureCareerFields(c){
   if(!c) return c;
+  // o save vem do localStorage e pode ter sido mexido: o nome só pode ser texto
+  if(c.nome!==undefined) c.nome = sanitizeUserText(c.nome, 20);
+  if(c.noticias) c.noticias.forEach(n=>{ n.texto = String(n.texto||"").replace(/[<>]/g,""); });
   if(!c.atributos){
     const legacy = ascensaoLegacyOverall(c);
     c.atributos = {}; ASC_ATTRS.forEach(k=>c.atributos[k]=legacy);

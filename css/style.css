@@ -561,7 +561,8 @@ button:focus:not(:focus-visible){outline:none;}
 .asc-cal-item{flex:1 0 92px;border:1px solid var(--line);padding:6px 8px;background:var(--bg-panel);}
 .asc-cal-item.done{border-color:var(--teal);}
 .asc-cal-item.next{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold);}
-.asc-cal-item.muted{opacity:.55;}
+.asc-cal-item.muted{border-style:dashed;background:transparent;}
+.asc-cal-item.muted .asc-cal-name{color:var(--muted);}
 .asc-cal-name{font-family:var(--font-display);font-weight:700;font-size:12px;}
 .asc-cal-st{font-size:10px;color:var(--muted);margin-top:2px;}
 .asc-wire{margin-top:14px;text-align:left;border-top:2px solid var(--line);padding-top:8px;}

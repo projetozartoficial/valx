@@ -4,8 +4,17 @@
    em PT / EN / ES. Responsável: Grupo Zart.
    ========================================================== */
 
+/* ---------------- SEGURANÇA: texto digitado pelo usuário ---------------- */
+// Tudo que a pessoa digita (nome do jogador, apelido) vira só texto: tira os caracteres que
+// formariam HTML (< > & " ' `) e os de controle, e limita o tamanho. Assim nada vira código na tela.
+function sanitizeUserText(s, max){
+  return String(s==null?"":s).replace(/[<>&"'`\u0000-\u001F\u007F]/g, "").replace(/\s+/g," ").slice(0, max||40);
+}
+// Para exibir com segurança qualquer texto vindo de fora (escapa em vez de remover).
+function escapeHTML(s){ return String(s==null?"":s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
 function LG(pt,en,es){ return state.lang==="en" ? en : state.lang==="es" ? es : pt; }
-const LEGAL_UPDATED = "29/11/2026";
+const LEGAL_UPDATED = "11/12/2026";
 const CONSENT_KEY = "zart_cookie_consent";
 const FONTS_URL = "https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap";
 // Dados de contato do Grupo Zart. Sem CPF/CNPJ: o responsável aparece só como "Grupo Zart".
@@ -110,7 +119,7 @@ function updateFooter(){
   const set = (id, html)=>{ const el = document.getElementById(id); if(el) el.innerHTML = html; };
   set("ft-zart", LG("Um projeto do grupo Zart.","A Grupo Zart project.","Un proyecto del grupo Zart."));
   set("ft-resp", `${LG("Responsável","Responsible","Responsable")}: ${ZART_RESPONSIBLE} · ${lgContactHTML()}`);
-  const labels = {privacy:LG("Política de Privacidade","Privacy Policy","Política de Privacidad"), terms:LG("Termos de Uso","Terms of Use","Términos de Uso"), refund:LG("Política de Reembolso","Refund Policy","Política de Reembolso"), cookies:LG("Cookies","Cookies","Cookies")};
+  const labels = {privacy:LG("Política de Privacidade","Privacy Policy","Política de Privacidad"), terms:LG("Termos de Uso","Terms of Use","Términos de Uso"), refund:LG("Política de Reembolso","Refund Policy","Política de Reembolso"), cookies:LG("Cookies","Cookies","Cookies"), accessibility:LG("Acessibilidade","Accessibility","Accesibilidad")};
   document.querySelectorAll("#site-footer [data-legal]").forEach(b=>{ b.textContent = labels[b.dataset.legal]; b.onclick = ()=>openLegal(b.dataset.legal); });
   const prefs = document.getElementById("cookie-prefs-btn");
   if(prefs){ prefs.textContent = LG("Preferências de cookies","Cookie preferences","Preferencias de cookies"); prefs.onclick = openConsentPrefs; }
@@ -260,6 +269,27 @@ function legalPages(){
          LG(`<p>Dúvidas: ${lgContactHTML()}.</p>`, `<p>Questions: ${lgContactHTML()}.</p>`, `<p>Dudas: ${lgContactHTML()}.</p>`)]
       ]
     },
+    accessibility:{
+      title: LG("Acessibilidade","Accessibility","Accesibilidad"),
+      sections:[
+        [LG("Nosso compromisso","Our commitment","Nuestro compromiso"),
+         LG(`<p>O Grupo Zart busca que o VALX possa ser jogado por todo mundo, seguindo como referência as diretrizes WCAG 2.1, nível AA.</p>`,
+            `<p>Grupo Zart aims for VALX to be playable by everyone, using the WCAG 2.1 level AA guidelines as a reference.</p>`,
+            `<p>El Grupo Zart busca que VALX pueda jugarlo todo el mundo, usando como referencia las pautas WCAG 2.1, nivel AA.</p>`)],
+        [LG("O que já funciona","What already works","Lo que ya funciona"),
+         LG(`<ul><li>Tudo pode ser jogado só com o teclado (Tab, Enter e Esc pra voltar), com o foco sempre visível.</li><li>Link "Pular para o conteúdo" no começo da página.</li><li>Leitores de tela recebem o aviso de cada troca de tela e dos resultados importantes.</li><li>Textos com contraste mínimo de 4,5:1 e zoom do navegador liberado.</li><li>Bandeiras e ícones têm nome pro leitor de tela, e os decorativos são ignorados.</li></ul>`,
+            `<ul><li>Everything can be played with the keyboard alone (Tab, Enter and Esc to go back), with focus always visible.</li><li>A "Skip to content" link at the top of the page.</li><li>Screen readers are told about each screen change and important results.</li><li>Text has at least 4.5:1 contrast, and browser zoom is allowed.</li><li>Flags and icons have names for screen readers; decorative ones are skipped.</li></ul>`,
+            `<ul><li>Todo se puede jugar solo con el teclado (Tab, Enter y Esc para volver), con el foco siempre visible.</li><li>Enlace "Saltar al contenido" al inicio de la página.</li><li>Los lectores de pantalla reciben el aviso de cada cambio de pantalla y de los resultados importantes.</li><li>Textos con contraste mínimo de 4,5:1 y zoom del navegador permitido.</li><li>Banderas e íconos tienen nombre para el lector de pantalla; los decorativos se ignoran.</li></ul>`)],
+        [LG("Limitações conhecidas","Known limitations","Limitaciones conocidas"),
+         LG(`<p>O card de imagem que você baixa na Reconstrução é uma imagem: as mesmas informações aparecem em texto na tela antes do download. A barra de tempo do Leilão também mostra o tempo restante em texto.</p>`,
+            `<p>The image card you download in Rebuild mode is a picture: the same information is shown as text on screen before the download. The Auction timer bar also shows the time left as text.</p>`,
+            `<p>La tarjeta de imagen que descargas en Reconstrucción es una imagen: la misma información aparece en texto en la pantalla antes de la descarga. La barra de tiempo de la Subasta también muestra el tiempo restante en texto.</p>`)],
+        [LG("Encontrou uma barreira?","Found a barrier?","¿Encontraste una barrera?"),
+         LG(`<p>Conte pra gente o que aconteceu e em qual tela: ${lgContactHTML()}. Respondemos em até 15 dias.</p>`,
+            `<p>Tell us what happened and on which screen: ${lgContactHTML()}. We reply within 15 days.</p>`,
+            `<p>Cuéntanos qué pasó y en qué pantalla: ${lgContactHTML()}. Respondemos en hasta 15 días.</p>`)]
+      ]
+    },
     cookies:{
       title: LG("Cookies e armazenamento local","Cookies and local storage","Cookies y almacenamiento local"),
       sections:[
@@ -280,17 +310,22 @@ function legalPages(){
   };
 }
 
+// Todo link que leva pra outro site ganha a seta ↗ e o aviso "abre outro site em nova aba".
+function lgMarkExternal(html){
+  const aviso = LG("(abre outro site em nova aba)","(opens another site in a new tab)","(abre otro sitio en una pestaña nueva)");
+  return html.replace(/(<a [^>]*target="_blank"[^>]*>)(.*?)<\/a>/g, `$1$2<span aria-hidden="true"> ↗</span><span class="sr-only"> ${aviso}</span></a>`);
+}
 function legalHTML(){
   const pages = legalPages();
   const key = pages[state.legalPage] ? state.legalPage : "privacy";
   const pg = pages[key];
-  const tabs = ["privacy","terms","refund","cookies"].map(k=>`<button type="button" class="legal-tab ${k===key?"active":""}" data-legal="${k}" ${k===key?'aria-current="page"':""}>${pages[k].title}</button>`).join("");
+  const tabs = ["privacy","terms","refund","cookies","accessibility"].map(k=>`<button type="button" class="legal-tab ${k===key?"active":""}" data-legal="${k}" ${k===key?'aria-current="page"':""}>${pages[k].title}</button>`).join("");
   return `
   <div class="panel angle">
     <nav class="legal-tabs" aria-label="${LG("Páginas legais","Legal pages","Páginas legales")}">${tabs}</nav>
     <h1 class="hero" style="font-size:24px;">${pg.title}</h1>
     <p class="muted mono" style="font-size:11px;margin:-4px 0 14px;">${LG("Atualizada em","Updated on","Actualizada el")} ${LEGAL_UPDATED} · ${LG("Responsável","Responsible","Responsable")}: ${ZART_RESPONSIBLE}</p>
-    ${pg.sections.map(([h,b])=>`<section class="rules-section legal-section"><h2>${h}</h2>${b}</section>`).join("")}
+    ${pg.sections.map(([h,b])=>`<section class="rules-section legal-section"><h2>${h}</h2>${lgMarkExternal(b)}</section>`).join("")}
     <div class="btn-row" style="margin-top:6px;">
       <button class="btn" id="legal-back-btn">${t("rulesBackBtn")}</button>
     </div>
